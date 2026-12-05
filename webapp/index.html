@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng quan lý thuyết EB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<style>
+/* VOICE work: a literature review a student defends in front of a supervisor, dense and exact
+   IDEA a research model sheet: the path diagram is the page, every arrow opens its evidence
+   PICTURE the EB → fit → four-faceted performance diagram, live: breach and ownership toggles redraw it
+   COLOUR stone ground, white panels, ink; blue = bright outcomes, brick = dark outcomes
+   TYPE Be Vietnam Pro 700 + Be Vietnam Pro (built for Vietnamese diacritics)
+   LAYOUT title across the top, diagram 62% + hypothesis panel; phone: title, diagram, controls, panel */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211f1c);--ink:light-dark(#121212,#ece8e2);--mute:light-dark(#57524b,#a8a198);--line:light-dark(#cdc7be,#3b3732);--dk:light-dark(#c8371e,#ff6d52);--br:light-dark(#1d5fa0,#72b2f2);--hl:light-dark(#ffd84a,#6b5a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--br)}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--ink);max-width:62ch}
+.mute{color:var(--mute)}
+small,.sm{font-size:13px}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+nav.scroll a:hover{background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.figcard{padding:14px 14px 8px;display:flex;flex-direction:column}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:0 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.seg button:focus-visible,.hb:focus-visible,.chip:focus-visible,button:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+.lbl{font-size:13px;color:var(--mute);margin-right:6px}
+.fig{position:relative;min-height:440px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-family:inherit}
+.hrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hb{font:inherit;font-size:14px;font-weight:700;min-height:40px;min-width:46px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer;padding:0 10px}
+.hb[aria-pressed=true]{background:var(--hl);border-color:var(--hl);color:light-dark(#121212,#fff)}
+.panel{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.panel .tag{display:inline-block;font-weight:700;font-size:14px;padding:2px 8px;border-radius:6px;background:var(--hl);color:light-dark(#121212,#fff)}
+.panel h3{font-size:22px;line-height:1.2;margin:4px 0 0}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill.u{border-color:color-mix(in srgb,var(--br) 50%,var(--line))}
+.pill.p{border-color:var(--dk);color:var(--dk)}
+.btn{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--panel);cursor:pointer;align-self:flex-start}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.ev{display:grid;grid-template-columns:3.2em minmax(0,13em) minmax(0,1fr) 5.5em;gap:8px 12px;align-items:center;font-size:15px}
+.ev .h{font-weight:700}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--line) 45%,transparent)}
+.bar i{display:block;height:100%}
+.bar .eb{background:var(--br)}.bar .ot{background:color-mix(in srgb,var(--br) 40%,var(--panel))}.bar .ag{background:var(--dk)}
+.ev .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.paradox{display:grid;gap:10px;counter-reset:p}
+.paradox div{padding:12px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.paradox b.b{color:var(--br)}.paradox b.d{color:var(--dk)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink)}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0}
+select,input[type=search]{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:0 12px}
+input[type=search]{width:min(100%,260px)}
+.chip{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+label.ck{display:inline-flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+label.ck input{width:20px;height:20px;accent-color:var(--br)}
+.ptitle{font-weight:700}.ptitle a{color:var(--ink)}
+.q{white-space:nowrap;font-size:13px;color:var(--mute)}
+.st{font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.st.n{background:color-mix(in srgb,var(--ink) 12%,transparent)}.st.u{background:color-mix(in srgb,var(--br) 18%,transparent);color:var(--br)}.st.p{background:color-mix(in srgb,var(--dk) 16%,transparent);color:var(--dk)}.st.d{background:var(--hl);color:light-dark(#121212,#fff)}.st.b{background:color-mix(in srgb,var(--mute) 20%,transparent)}
+.model{font-size:14px}.model b{font-weight:500}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+ul.ctx{padding-left:20px;margin:0}ul.ctx li{margin-bottom:10px}
+.todo{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);cursor:pointer;min-height:44px}
+.todo input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--br)}
+.todo input:checked+span{color:var(--mute);text-decoration:line-through}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.drop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 18px;font-size:15px;margin-top:10px}
+.drop div:nth-child(odd){font-weight:500}
+footer{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.edge{transition:stroke-width .25s,opacity .25s,stroke .25s}}
+@media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}.ev{grid-template-columns:2.6em minmax(0,1fr) 4.6em}.ev .path{grid-column:2/4;order:-1}.ev .path{display:none}.drop{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="scroll" aria-label="Mục lục">
+  <a href="#mo-hinh">Mô hình</a><a href="#bang-chung">Bằng chứng</a><a href="#khoang-trong">Khoảng trống</a><a href="#ly-thuyet">Lý thuyết</a><a href="#thu-vien">Thư viện bài</a><a href="#boi-canh">Bối cảnh</a><a href="#do-luong">Đo lường</a><a href="#viec-can-lam">Việc cần làm</a><a href="#da-loc">Đã lọc bỏ</a>
+</nav>
+
+<section class="band" id="mo-hinh"><div class="wrap">
+  <h1>Employer branding có mặt tối, và nó đi qua P-O fit</h1>
+  <p class="lead">EB là biến độc lập. P-O fit dẫn tới cả OCB lẫn UPB; P-J fit chỉ dẫn tới task performance. Khi lời hứa của thương hiệu bị phá vỡ (breach), tác động của EB lên CWB đảo chiều. JS đã được bỏ khỏi mô hình.</p>
+  <div class="hero">
+    <div class="card figcard">
+      <div class="ctrls">
+        <span><span class="lbl">Psychological contract breach</span><span class="seg" role="group" aria-label="Mức breach"><button id="brLo" aria-pressed="true">Thấp</button><button id="brHi" aria-pressed="false">Cao</button></span></span>
+        <span><span class="lbl">Nhóm ngân hàng (MGA)</span><span class="seg" role="group" aria-label="Nhóm ngân hàng"><button id="owAll" aria-pressed="true">Tất cả</button><button id="owSoe" aria-pressed="false">Nhà nước</button><button id="owPvt" aria-pressed="false">Tư nhân</button></span></span>
+      </div>
+      <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Mô hình: EB tác động lên P-O fit và P-J fit; P-O fit dẫn tới OCB và UPB; P-J fit dẫn tới task performance; breach điều tiết tác động của EB lên CWB"></svg></div>
+      <div class="hrow" id="hrow" role="group" aria-label="Chọn giả thuyết"></div>
+      <p class="sm mute" id="figNote" style="margin:8px 0 4px"></p>
+    </div>
+    <aside class="card panel" id="panel" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="band" id="bang-chung" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap grid2">
+  <div>
+    <h2>Bằng chứng mỏng nhất ở chính hai đường làm nên đề tài</h2>
+    <p class="mute">Số bài Q1/Q2 trong thư viện (đã lọc) ủng hộ hoặc trái chiều với từng đường dẫn. Phần xanh đậm là bài có EB trực tiếp là biến độc lập.</p>
+    <div class="ev" id="ev"></div>
+    <div class="key"><span><i style="background:var(--br)"></i>Ủng hộ, EB là biến độc lập</span><span><i style="background:color-mix(in srgb,var(--br) 40%,var(--panel))"></i>Ủng hộ, biến độc lập khác hoặc bài nền tảng</span><span><i style="background:var(--dk)"></i>Trái chiều hoặc không có ý nghĩa</span></div>
+  </div>
+  <div id="khoang-trong">
+    <h2>Khoảng trống là một nghịch lý, không chỉ là “ít ai làm”</h2>
+    <div class="paradox">
+      <div>Nhân viên càng thấy mình hợp với thương hiệu tuyển dụng mạnh thì càng sẵn sàng làm thêm việc vì tổ chức: <b class="b">OCB tăng</b>.</div>
+      <div>Cũng chính họ sẵn sàng bẻ cong quy tắc để bảo vệ tổ chức: <b class="d">UPB tăng</b>. Meta-analysis cho thấy OI–UPB dương, r ≈ 0,19 (Dadaboyev et al., 2023).</div>
+      <div>Khi trải nghiệm không khớp lời hứa, thương hiệu mạnh lại khiến họ phản ứng mạnh hơn: <b class="d">CWB tăng</b>. Chưa có bài Q1/Q2 nào đo EB → CWB.</div>
+    </div>
+    <p class="note" style="margin-top:14px">Đối thủ gần nhất: Tran Huy et al. (2026), mẫu 464 nhân viên Việt Nam, cho thấy cảm nhận EB dẫn tới cả OCB-O lẫn UPB. Bài này chưa tách hai loại fit, chưa đo CWB và task performance, và không có điều kiện biên.</p>
+  </div>
+</div>
+<div class="wrap" style="margin-top:22px">
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Câu hỏi còn bỏ ngỏ</th><th>Vì sao Tran Huy et al. (2026) chưa trả lời</th><th>Đề tài trả lời bằng</th></tr></thead>
+    <tbody>
+      <tr><td><b>Mặt tối đi qua đường nào?</b></td><td>EB được xử lý như một cơ chế duy nhất</td><td>Tách P-O fit và P-J fit; kỳ vọng UPB chỉ đi qua P-O fit (H4, H7b)</td></tr>
+      <tr><td><b>Khi nào EB phản tác dụng?</b></td><td>Không có biến điều tiết về khoảng cách lời hứa và thực tế</td><td>Breach điều tiết EB → CWB (H6)</td></tr>
+      <tr><td><b>Performance có bị ảnh hưởng?</b></td><td>Chỉ đo hành vi đạo đức</td><td>JP bốn chiều trong một mô hình: task, OCB, CWB, UPB</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:22px">Đóng góp lý thuyết dự kiến</h3>
+  <ol style="margin:0;padding-left:20px;max-width:75ch">
+    <li>P-O fit và P-J fit là hai kênh có hệ quả đạo đức khác nhau; đây là lý do giữ cả hai.</li>
+    <li>Đưa điều kiện biên (breach) vào EB: từ “EB luôn tốt” sang “EB tốt có điều kiện”.</li>
+    <li>Mở rộng đầu ra của EB từ thái độ và giữ chân sang hành vi đa chiều, cả sáng lẫn tối.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="ly-thuyet"><div class="wrap">
+  <h2>Mỗi mũi tên có đúng một lý thuyết giải thích</h2>
+  <p class="mute">Bấm một dòng để xem đường dẫn tương ứng trên mô hình.</p>
+  <div class="tbl"><table class="stack" id="thTbl">
+    <thead><tr><th>Mũi tên</th><th>Lý thuyết</th><th>Lập luận cốt lõi</th><th>Nguồn chính</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">Mở rộng tùy chọn: P-O fit → OCB/UPB có thể có dạng cong “too much of a good thing” (Pierce &amp; Aguinis, 2013; Vleugels &amp; Flatau-Harrison, 2023). Kiểm định thêm P-O fit² và tương tác P-O × P-J (Lee et al., 2026) nếu cỡ mẫu đủ.</p>
+</div></section>
+
+<section class="band" id="thu-vien" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Thư viện bài báo đã lọc</h2>
+  <p class="mute">Chỉ Q1/Q2. Bài ghi “kiểm tra SJR” nằm sát ngưỡng Q1/Q2, cần xác minh trên scimagojr.com trước khi nộp.</p>
+  <div class="filters">
+    <select id="fH" aria-label="Lọc theo đường dẫn"><option value="">Mọi đường dẫn</option></select>
+    <input type="search" id="fQ" placeholder="Tìm tác giả, biến, tạp chí" aria-label="Tìm kiếm">
+    <span id="fS" role="group" aria-label="Lọc theo vai trò" style="display:flex;flex-wrap:wrap;gap:6px"></span>
+    <label class="ck"><input type="checkbox" id="fEB"> EB là biến độc lập</label>
+    <label class="ck"><input type="checkbox" id="fVN"> Việt Nam hoặc ngân hàng</label>
+  </div>
+  <p class="sm mute" id="fCount"></p>
+  <div class="tbl"><table class="stack" id="pTbl">
+    <thead><tr><th>Bài</th><th>Mô hình</th><th>Phát hiện</th><th>Dùng cho đề tài</th><th>Đường dẫn</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="boi-canh"><div class="wrap grid2">
+  <div>
+    <h2>Ngân hàng Việt Nam là nơi mặt tối đã lộ ra</h2>
+    <ul class="ctx">
+      <li><b>Tập thể, nhạy cảm với danh tiếng.</b> Đồng nhất với tổ chức mạnh hơn bối cảnh phương Tây, nên cả OCB lẫn UPB được kỳ vọng cao hơn (Tran Huy et al., 2026; Li, 2023: văn hóa điều tiết OI → UPB).</li>
+      <li><b>Khoảng cách quyền lực cao.</b> Nhân viên ít phản đối công khai khi lời hứa bị phá vỡ, nên phản ứng chuyển sang CWB kín đáo thay vì nghỉ việc. Vì vậy đo CWB, không chỉ turnover intention.</li>
+      <li><b>UPB có bằng chứng công khai.</b> Thanh tra bancassurance 2022–2023: kiến nghị xử lý tài chính khoảng 21.000 tỷ đồng; sai phạm nặng nhất ở khâu tư vấn của nhân viên ngân hàng (<a href="https://thanhtra.com.vn/kinh-te/tai-chinh-ngan-hang/phat-hien-nhieu-vi-pham-ban-bao-hiem-qua-ngan-hang-kien-nghi-xu-ly-21-000-ty-dong-221612.html">Báo Thanh tra</a>, <a href="https://vneconomy.vn/phat-hien-nhieu-sai-pham-trong-hoat-dong-bancassurance.htm">VnEconomy</a>). Cần đối chiếu với văn bản kết luận gốc.</li>
+      <li><b>Đã có bằng chứng khác biệt theo sở hữu.</b> Nguyen et al. (2025): tác động lên UPB mạnh hơn ở ngân hàng tư nhân.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>So sánh nhóm (giả thuyết khám phá, kiểm bằng MGA trong PLS-SEM)</h3>
+    <div class="tbl"><table class="stack">
+      <thead><tr><th>Khía cạnh</th><th>Vốn nhà nước chi phối</th><th>TMCP tư nhân</th></tr></thead>
+      <tbody>
+        <tr><td>Nội dung EB nổi bật</td><td>Ổn định, uy tín, an toàn việc làm (symbolic)</td><td>Thu nhập, thăng tiến nhanh, văn hóa hiệu suất (instrumental)</td></tr>
+        <tr><td>Kênh fit kỳ vọng mạnh hơn</td><td>EB → P-O fit</td><td>EB → P-J fit</td></tr>
+        <tr><td>Áp lực dẫn tới UPB</td><td>Thấp hơn</td><td>Cao hơn do chỉ tiêu doanh số</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="band" id="do-luong" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Đo JP bốn chiều riêng, không gộp điểm</h2>
+  <p class="mute">Task, citizenship và counterproductive đều là thành phần của performance (Rotundo &amp; Sackett, 2002); OCB và CWB không phải hai đầu một thang (Dalal, 2005). Task và OCB do cấp trên đánh giá; CWB và UPB nhân viên tự đánh giá ẩn danh, để giảm common method bias.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Biến</th><th>Vai trò</th><th>Thang đo</th><th>Số mục</th><th>Người trả lời</th></tr></thead>
+    <tbody>
+      <tr><td>Employer branding</td><td>Biến độc lập</td><td>EmpAt, Berthon et al. (2005), hoặc Tanwar &amp; Prasad (2017)</td><td>25</td><td>Nhân viên</td></tr>
+      <tr><td>P-O fit</td><td>Trung gian</td><td>Cable &amp; DeRue (2002)</td><td>3</td><td>Nhân viên</td></tr>
+      <tr><td>P-J fit (needs–supplies, demands–abilities)</td><td>Trung gian</td><td>Cable &amp; DeRue (2002)</td><td>3 + 3</td><td>Nhân viên</td></tr>
+      <tr><td>Task performance</td><td>Kết quả sáng</td><td>Williams &amp; Anderson (1991)</td><td>7</td><td>Cấp trên</td></tr>
+      <tr><td>OCB (OCB-O, OCB-I)</td><td>Kết quả sáng</td><td>Lee &amp; Allen (2002)</td><td>16</td><td>Cấp trên</td></tr>
+      <tr><td>UPB</td><td>Kết quả tối</td><td>Umphress et al. (2010)</td><td>6</td><td>Nhân viên, ẩn danh</td></tr>
+      <tr><td>CWB</td><td>Kết quả tối</td><td>Bennett &amp; Robinson (2000)</td><td>19</td><td>Nhân viên, ẩn danh</td></tr>
+      <tr><td>Psychological contract breach</td><td>Điều tiết</td><td>Robinson &amp; Morrison (2000)</td><td>5</td><td>Nhân viên</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">Thiết kế nên học theo: ba đợt thu thập và dữ liệu cặp nhân viên–quản lý (Griep et al., 2022; Nguyen et al., 2025; Tsai, 2023).</p>
+</div></section>
+
+<section class="band" id="viec-can-lam"><div class="wrap grid2">
+  <div>
+    <h2>Việc cần làm cho proposal</h2>
+    <p class="sm mute">Đánh dấu được lưu trong trình duyệt này.</p>
+    <ul class="todo" id="todo"></ul>
+  </div>
+  <div id="da-loc">
+    <h2>Đã lọc bỏ khỏi tổng quan</h2>
+    <p class="mute">Các phần dưới đây vẫn còn trong Claude Doc, nhưng không còn dùng cho mô hình hiện tại.</p>
+    <details open><summary>Phần mô hình cũ</summary><div class="drop" id="dropM"></div></details>
+    <details style="margin-top:10px"><summary>Bài báo đã bỏ (<span id="dropN"></span>)</summary><div class="drop" id="dropP"></div></details>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Tổng hợp từ tài liệu “Tổng quan” trên Claude Docs và tóm tắt bài báo trên OpenAlex, cập nhật 05/12/2026. Hạng tạp chí theo SJR, có thể thay đổi theo năm.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HY={
+H1:{t:'EB → P-O fit (+)',e:[['EB','PO']],th:'Signaling theory (thuộc tính symbolic)',why:'EB là tín hiệu về giá trị tổ chức; nhân viên so giá trị của mình với tín hiệu đó để đánh giá mức độ hợp.',risk:'Kết quả trái chiều: Bonkoski 2026 thấy chỉ chiều biểu tượng dự báo P-O fit; Jaffari 2024 thấy đường qua P-O fit không có ý nghĩa.'},
+H2:{t:'EB → P-J fit (+)',e:[['EB','PJ']],th:'Signaling theory (thuộc tính instrumental); needs–supplies fit',why:'Lương, đào tạo, cơ hội phát triển là “nguồn cung” đáp ứng nhu cầu và năng lực công việc của nhân viên.',risk:'Khoảng trống thật: chỉ một bài Q1/Q2 kiểm tra trực tiếp (Al-Romeedy et al., 2024).'},
+H3:{t:'P-O fit → OCB (+)',e:[['PO','OCB']],th:'Social identity theory; target similarity model',why:'Hợp giá trị làm nhân viên đồng nhất với tổ chức; thái độ hướng về tổ chức dự báo hành vi hướng về tổ chức.',risk:'Quan hệ có thể cong (Vleugels & Flatau-Harrison, 2023) và kèm citizenship fatigue (Zugay et al., 2025).'},
+H4:{t:'P-O fit → UPB (+)',e:[['PO','UPB']],th:'Social identity theory; moral disengagement',why:'Đồng nhất cao làm nhân viên nới lỏng lập luận đạo đức và sẵn sàng làm sai “vì công ty”.',risk:'Văn hóa điều tiết (Li, 2023); gắn bó với khách hàng làm giảm UPB (Yan et al., 2023), nên cân nhắc biến kiểm soát.'},
+H5:{t:'P-J fit → task performance (+)',e:[['PJ','TP']],th:'P-E fit (demands–abilities); target similarity model',why:'Năng lực đáp ứng yêu cầu công việc dự báo hiệu quả trong vai trò, không dự báo hành vi hướng tổ chức.',risk:'Cần chứng minh P-J fit không dẫn tới UPB, để kênh P-O là kênh duy nhất của mặt tối.'},
+H6:{t:'Breach điều tiết EB → CWB',e:[['EB','CWB'],['BR','EB-CWB']],th:'Psychological contract theory; social exchange',why:'EB là một tập lời hứa. Breach thấp: EB làm giảm CWB. Breach cao: lời hứa càng lớn thì cảm giác bị phản bội càng nặng, EB làm tăng CWB.',risk:'Chưa có bài Q1/Q2 đo trực tiếp EB × breach → CWB; đây là phần mới nhất của đề tài.'},
+H7:{t:'Trung gian qua hai kênh fit',e:[['EB','PO'],['PO','OCB'],['PO','UPB'],['EB','PJ'],['PJ','TP']],th:'Tổng hợp H1–H5',why:'(a) EB → P-O fit → OCB; (b) EB → P-O fit → UPB; (c) EB → P-J fit → task performance. Kiểm định thêm: so sánh EB → UPB qua P-O fit với qua P-J fit.',risk:'Nếu chỉ kênh P-O có ý nghĩa với UPB, đó là bằng chứng trực tiếp cho việc phải tách hai loại fit.'}
+};
+const ST={n:'Nền tảng',u:'Ủng hộ',p:'Trái chiều',d:'Đối thủ gần',b:'Bối cảnh'};
+// a,j,q,y,doi,iv,me,mo,dv,f(finding),u(use),h,s,eb,vn
+const P=[
+['Tran Huy et al. 2026','Management Research Review','Q2, kiểm tra SJR',2026,'10.1108/mrr-09-2025-0696','Lãnh đạo chuyển đổi, gia trưởng','Employer brand perception','—','OCB-O; UPB','Cảm nhận EB dẫn tới cả OCB-O lẫn UPB; cơ chế bản sắc “trung tính về đạo đức”. 464 nhân viên Việt Nam, PLS-SEM.','Đối thủ trực tiếp. Thiếu fit, CWB, task performance và breach.',['H3','H4'],'d',1,1],
+['Nguyen, Thai, Le & Nguyen 2025','J. Asia Business Studies','Q2',2025,'10.1108/jabs-01-2025-0002','Socially responsible HRM','Perceived external prestige','Loại ngân hàng','UPB','SRHRM giảm UPB (β = −0,21) qua uy tín bên ngoài; mạnh hơn ở ngân hàng tư nhân. 3 đợt, 250 nhân viên và quản lý, 8 ngân hàng TP.HCM.','Cơ sở cho MGA nhà nước và tư nhân; mẫu thiết kế 3 đợt chống CMV.',['MGA','H4'],'b',0,1],
+['Kanwal & Van Hoye 2023','Human Resource Management','Q1',2023,'10.1002/hrm.22187','Thuộc tính nội dung và quá trình của EB','—','—','Attractiveness; organizational identification; ambassadorship','Thuộc tính quá trình (nhất quán, đồng thuận, khác biệt) giải thích thêm ngoài nội dung, đặc biệt với identification. 2 đợt, 254 nhân viên.','EB → bản sắc; gợi ý đo EB kèm thuộc tính quá trình.',['H1'],'u',1,0],
+['Zografou & Galanaki 2026','Employee Relations','Q1–Q2, kiểm tra SJR',2026,'10.1108/er-11-2025-1001','EB orientation','HRM practices; ideal EB deviation','—','Hiệu suất nhân viên và tổ chức','Khoảng cách giữa thương hiệu lý tưởng và trải nghiệm thực trung gian tác động lên hiệu suất. Multilevel SEM, 55 SME.','“Brand gap” gần với breach: căn cứ cho H6.',['H6'],'u',1,0],
+['Bonkoski et al. 2026','IJPPM','Q1–Q2, kiểm tra SJR',2026,'10.1108/ijppm-01-2026-0063','5 chiều EB','P-O fit; organizational identification','—','Retention','Chiều biểu tượng và cảm xúc–xã hội dự báo P-O fit; lương và đào tạo không. PLS-SEM, 189 nhân viên.','Ủng hộ H1; chiều instrumental không dẫn tới P-O fit, gợi ý nó đi qua P-J fit (H2).',['H1'],'u',1,0],
+['Bharadwaj 2023','J. Economic and Administrative Sciences','Q2, kiểm tra SJR',2023,'10.1108/jeas-04-2023-0093','CSR employer branding','Organizational identification; P-O fit','—','Retention','EB tác động trực tiếp và qua OI, P-O fit (trung gian kép). 348 nhân viên Ấn Độ.','Ủng hộ H1; bản sắc và fit là hai cơ chế song song từ EB.',['H1'],'u',1,0],
+['Jaffari et al. 2024','Employee Relations','Q1–Q2, kiểm tra SJR',2024,'10.1108/er-02-2024-0076','EB (thêm phát triển, công bằng)','Commitment; satisfaction; P-O fit; retention','—','Employer of choice; hiệu suất tổ chức','EB → hiệu suất tổ chức qua satisfaction và hiệu suất nhân viên; đường qua P-O fit không có ý nghĩa. 544 nhân viên dịch vụ.','Kết quả trái chiều cho H1, dùng để nói kết quả chưa nhất quán.',['H1'],'p',1,0],
+['Al-Romeedy et al. 2024','J. Hospitality and Tourism Insights','Q1–Q2, kiểm tra SJR',2024,'10.1108/jhti-05-2024-0418','EB','P-J fit; work engagement; internal communication','—','Employee performance','EB → P-J fit, engagement → hiệu suất (trung gian một phần). 746 nhân viên lữ hành.','Bài Q1/Q2 rõ nhất cho EB → P-J fit → hiệu suất.',['H2','H5'],'u',1,0],
+['Salameh et al. 2022','Int. J. Hospitality Management','Q1',2022,'10.1016/j.ijhm.2022.103414','EB','Organizational identification; psychological involvement','Employee loyalty','Retention','EB → bản sắc và gắn bó tâm lý → giữ chân nhân viên y tế. Không có abstract công khai, cần đọc toàn văn.','Ủng hộ cơ chế bản sắc từ EB.',['H1'],'u',1,0],
+['Alzaid & Dukhaykh 2023','Sustainability (MDPI)','Q1–Q2, dùng thận trọng',2023,'10.3390/su15076115','EB','Relational psychological contract','—','Retention','EB → hợp đồng tâm lý quan hệ → giữ chân. 459 nhân viên ngân hàng Ả Rập Xê Út.','EB tạo ra lời hứa: căn cứ cho breach là điều kiện biên.',['H6'],'u',1,1],
+['Hoppe 2018','J. Product & Brand Management','Q1',2018,'10.1108/jpbm-12-2016-1374','Employer brand image (symbolic)','Corporate brand identification','—','Brand citizenship behaviour','EB image → hành vi công dân thương hiệu, 70% qua identification. 366 nhân viên bệnh viện.','Cơ sở cho H1 (symbolic) và H3.',['H1','H3'],'u',1,0],
+['Löhndorf & Diamantopoulos 2014','J. Service Research','Q1',2014,'10.1177/1094670514522098','Internal branding','Organizational identification','POS × OI','Hành vi xây dựng thương hiệu','OI là cơ chế trung gian chính của internal branding. Ngân hàng bán lẻ.','Cùng ngành ngân hàng; kết hợp SIT và SET.',['H1','H3'],'u',1,1],
+['Ngo et al. 2019','J. Product & Brand Management','Q1',2019,'10.1108/jpbm-10-2018-2068','Internal brand knowledge','Brand identification → BCB, customer orientation','—','Employee performance','Brand knowledge dẫn tới hiệu suất qua identification và hành vi. 697 nhân viên dịch vụ Việt Nam, hiệu suất đo khách quan.','Bối cảnh Việt Nam; cách đo task performance khách quan.',['H3','H5'],'u',1,1],
+['Umphress, Bingham & Mitchell 2010','J. Applied Psychology','Q1',2010,'10.1037/a0019214','Organizational identification','—','Positive reciprocity beliefs','UPB','OI → UPB khi niềm tin có đi có lại cao.','Bài gốc của UPB và nguồn thang đo 6 mục.',['H4'],'n',0,0],
+['Chen, Chen & Sheldon 2016','J. Applied Psychology','Q1',2016,'10.1037/apl0000111','Organizational identification','Moral disengagement','Cạnh tranh ngành','UPB','OI → moral disengagement → UPB, mạnh hơn khi cạnh tranh cao.','Cơ chế cho H4; hợp với áp lực chỉ tiêu ở ngân hàng.',['H4'],'n',0,0],
+['Dadaboyev, Paek & Choi 2023','Baltic J. Management','Q2, kiểm tra SJR',2023,'10.1108/bjm-12-2022-0480','Organizational identification','—','Giới tính, tuổi, thâm niên','UPB','Meta-analysis 31 mẫu (N = 8.861): r hiệu chỉnh = 0,188; mạnh hơn ở nam.','Con số tổng hợp cho H4.',['H4'],'u',0,0],
+['Li 2023','Ethics & Behavior','Q1–Q2',2023,'10.1080/10508422.2023.2219356','Organizational identification','—','Văn hóa quốc gia','UPB','Meta-analysis 54 nghiên cứu: OI → UPB không nhất quán; văn hóa giải thích chênh lệch.','Lập luận bối cảnh Việt Nam (tập thể, quyền lực cao).',['H4'],'u',0,0],
+['Yan, Solnet & Okimoto 2023','J. Services Marketing','Q1',2023,'10.1108/jsm-01-2023-0004','Organizational identification','Hạ thấp khách hàng','Customer identification','UPB','OI → UPB khi có cơ hội; nhân viên gắn bó với khách hàng thì kiềm chế.','Sát với bán chéo bảo hiểm ở ngân hàng.',['H4'],'u',0,0],
+['Mishra, Sharma & Uppal 2024','Int. J. Manpower','Q1–Q2, kiểm tra SJR',2024,'10.1108/ijm-06-2023-0343','Moral identity','—','Organizational identification','UPB','Quan hệ chữ U ngược; OI tăng UPB ở người moral identity thấp, kìm ở người cao.','Gợi ý biến kiểm soát moral identity.',['H4'],'u',0,0],
+['Jiang, Liang & Wang 2022','J. Business Ethics','Q1',2022,'10.1007/s10551-021-05034-5','UPB','Tự điều chỉnh đạo đức (theo từ khóa)','Moral attentiveness','OCB; work effort','UPB có hiệu ứng hai lưỡi lên OCB và nỗ lực. Không có abstract công khai.','OCB và UPB liên quan nhau, nên mô hình hóa cùng lúc.',['H3','H4'],'u',0,0],
+['Tsai 2023','Ethics & Behavior','Q1–Q2, kiểm tra SJR',2023,'10.1080/10508422.2022.2162521','Ethical leadership','P-J fit; P-O fit','—','Proactive behavior; unethical behavior','P-J và P-O fit trung gian lên cả hành vi chủ động lẫn phi đạo đức; P-O fit quan trọng với hành vi hướng tổ chức. 3 đợt, 414 nhân viên.','Hiếm bài đặt PO và PJ cạnh nhau với kết quả sáng và tối.',['H3','H4','H5'],'u',0,0],
+['Griep et al. 2022','J. Business Research','Q1',2022,'10.1016/j.jbusres.2022.113537','PC breach; PC fulfillment','Negative / positive reciprocity','—','Organizational deviance; UPB','Breach → deviance; fulfillment cao → UPB. Hai nghiên cứu 3 đợt và 2 đợt.','Bài then chốt: “đối xử tốt” vẫn đẩy UPB; breach đẩy deviance.',['H6','H4'],'u',0,0],
+['Shaffakat et al. 2022','J. Applied Psychology','Q1',2022,'10.1037/apl0000878','PC breach','Hostility','Mindfulness','Deviance','Breach → thù địch → lệch chuẩn; mindfulness làm yếu cả hai giai đoạn. 4 nghiên cứu, 872 người.','Cơ chế cảm xúc cho H6.',['H6'],'u',0,0],
+['Zhao et al. 2007','Personnel Psychology','Q1',2007,'10.1111/j.1744-6570.2007.00087.x','PC breach','Violation; mistrust','Loại hợp đồng','Thái độ, OCB, in-role performance','Meta-analysis: breach liên quan tới hầu hết kết quả qua cảm xúc.','Nền cho H6.',['H6'],'n',0,0],
+['Bordia, Restubog & Tang 2008','J. Applied Psychology','Q1',2008,'10.1037/0021-9010.93.5.1104','PC breach','Violation → revenge cognitions','Self-control','Workplace deviance','Chuỗi breach → violation → trả đũa → deviance.','Giải thích vì sao breach biến EB thành CWB.',['H6'],'n',0,0],
+['Restubog et al. 2013','J. Applied Social Psychology','Q1–Q2',2013,'10.1111/j.1559-1816.2013.01046.x','PC breach','Violation','Workplace familism','Organizational deviance','Violation trung gian; familism cao làm giảm tác động lên deviance. 168 cặp cấp trên–nhân viên.','Gần văn hóa Việt Nam: lý do CWB có thể kín đáo hơn.',['H6'],'u',0,0],
+['Mostafa, Boon et al. 2022','European Management Review','Q1–Q2',2022,'10.1111/emre.12542','High-commitment HRM','Organizational engagement','P-O fit','Deviance','HRM → engagement → giảm deviance chỉ khi P-O fit thấp. Đa cấp, đa nguồn.','HRM tốt chưa chắc giảm hành vi xấu: tinh thần của H6.',['H6'],'u',0,0],
+['Stone et al. 2019','Australian J. Career Development','Q2, sát Q3',2019,'10.1177/1038416219870205','P-O fit','Job satisfaction','—','OCB; CWB','Fit → OCB; CWB chỉ giảm khi nhân viên hài lòng. 392 nhân viên.','Fit tự nó không kéo CWB xuống, cần điều kiện biên.',['H6','H3'],'u',0,0],
+['Kristof-Brown, Zimmerman & Johnson 2005','Personnel Psychology','Q1',2005,'10.1111/j.1744-6570.2005.00672.x','P-J, P-O, P-G, P-S fit','—','Cách đo fit','Thái độ, performance, withdrawal','Meta-analysis 172 nghiên cứu: mỗi loại fit có quan hệ riêng với từng nhóm kết quả.','Cơ sở chính để tách PO và PJ.',['H3','H5'],'n',0,0],
+['Greguras & Diefendorff 2009','J. Applied Psychology','Q1',2009,'10.1037/a0014068','P-O, P-G, D-A fit','Thỏa mãn nhu cầu (SDT)','—','Commitment; performance (cấp trên)','Mỗi loại fit thỏa mãn một nhu cầu khác nhau. 3 thời điểm, đa nguồn.','Khung lập luận PO → kết quả tổ chức, PJ → task.',['H3','H5'],'n',0,0],
+['Kristof-Brown, Schneider & Su 2023','Personnel Psychology','Q1',2023,'10.1111/peps.12581','P-O fit (tổng quan)','—','Văn hóa, cách đo','Thái độ, nghỉ việc, hiệu suất','Sáu “nan đề” của P-O fit; misfit có thể có lợi; kêu gọi tách P-O khỏi các loại fit khác.','Trích để biện minh việc tách fit và mặt tối của fit.',['H1','H3'],'n',0,0],
+['Vleugels & Flatau-Harrison 2023','J. Occup. & Organizational Psychology','Q1',2023,'10.1111/joop.12432','P-O, D-A, N-S fit','—','—','Satisfaction, commitment; OCB','Fit → thái độ tuyến tính, fit → hành vi dạng cong. 2 đợt, 212 nhân viên.','Thách thức giả định “càng fit càng tốt”; căn cứ kiểm P-O fit².',['H3'],'p',0,0],
+['Lee, Kim, Chen & Zanata 2026','J. Business and Psychology','Q1',2026,'10.1007/s10869-026-10126-y','Các loại P-E fit','—','Tương tác giữa các loại fit','Performance, OCB (theo từ khóa)','Các loại fit tương tác, không cộng dồn đơn giản. Không có abstract công khai.','Căn cứ kiểm thêm P-O × P-J.',['H5','H3'],'u',0,0],
+['Zugay et al. 2025','J. Management & Organization','Q2, kiểm tra SJR',2025,'10.1017/jmo.2025.10037','P-O fit','Citizenship fatigue','—','Commitment; turnover intention','Người fit cao làm nhiều OCB rồi kiệt sức, giảm gắn kết. 2 đợt, 206 nhân viên.','Mặt tối của OCB: lưu ý khi diễn giải H3.',['H3'],'p',0,0]
+];
+const DROP_M=[['Job satisfaction (JS)','Biến cũ, đưa vào chỉ để có serial mediation; GVHD đề nghị bỏ.'],['Phương án B: thay JS bằng Thriving at work','Vẫn là trung gian thứ hai; không trả lời được ý “đầu ra ngược chiều”. Thang Porath et al. (2012) và W-BNS cũng bỏ.'],['Serial mediation EB → fit → JS → JP','Thay bằng hai kênh fit song song.'],['JP gộp một điểm; proactive, innovative behavior','Thay bằng JP bốn chiều: task, OCB, CWB, UPB.'],['Bảng tổng quan EB cũ (thu hút ứng viên, giữ chân)','Lệch trọng tâm: đề tài đo nhân viên hiện tại, không đo ứng viên.']];
+const DROP_P=[['Goodman & Svyantek 1999; Lauver & Kristof-Brown 2001; Hoffman & Woehr 2006','Cũ, kết quả đã nằm trong Kristof-Brown et al. (2005, 2023).'],['Chiu & Peng 2008; Chao et al. 2011','Breach → CWB đã có Zhao 2007, Bordia 2008, Griep 2022, Shaffakat 2022.'],['Do & Truong 2007','Bối cảnh hợp đồng tâm lý Việt Nam quá cũ.'],['Chung 2015; Junaedi & Wulani 2021; Düşmezkalender et al. 2020','Biến độc lập không liên quan tới EB (ostracism, stress, đạo đức Hồi giáo).'],['Charbonnier-Voirin et al. 2017','Chiều nhân quả ngược (fit → EB).'],['Ghielen et al. 2021','Đo employer attractiveness, gần với ứng viên hơn nhân viên.'],['Buil et al. 2016; Matherne et al. 2017','Không có abstract, chưa xác minh được biến.'],['Sturm et al. 2022; Kiefer et al. 2022; Jahanzeb et al. 2022; De Clercq 2024; Story & Neves 2024','Biến độc lập không phải EB, trùng lập luận với các bài đã giữ.'],['14 bài ngoài Q1/Q2 (Ergün & Tatar 2018, Lee & Jeon 2018, Umama 2025…)','Không đạt tiêu chí Q1/Q2.']];
+const TH=[['H1','EB → P-O fit, EB → P-J fit','Signaling theory','EB là tín hiệu về giá trị tổ chức (symbolic) và về đặc điểm công việc (instrumental); nhân viên dùng tín hiệu này để đánh giá mức độ hợp.','Spence (1973); Connelly et al. (2011); Lievens & Highhouse (2003)'],['H7','Phân biệt P-O fit và P-J fit','P-E fit theory','P-O fit là supplementary fit (giống nhau về giá trị); P-J fit là complementary fit (năng lực đáp ứng yêu cầu, công việc đáp ứng nhu cầu).','Cable & Edwards (2004); Cable & DeRue (2002); Kristof-Brown et al. (2005)'],['H5','P-O fit → OCB, UPB; P-J fit → task','Target similarity model','Thái độ hướng về đối tượng nào dự báo hành vi hướng về đúng đối tượng đó: lý do phải giữ cả hai loại fit.','Lavelle et al. (2007)'],['H4','P-O fit → OCB và UPB','Social identity theory','Hợp giá trị làm nhân viên đồng nhất với tổ chức; đồng nhất cao thúc đẩy cả hành vi có lợi lẫn hành vi phi đạo đức “vì công ty”.','Ashforth & Mael (1989); Umphress et al. (2010); Chen et al. (2016)'],['H6','Breach điều tiết EB → CWB','Psychological contract theory + social exchange','EB là tập lời hứa; khi lời hứa vỡ, nhân viên đáp trả bằng hành vi tiêu cực, càng mạnh khi lời hứa càng lớn.','Rousseau (1989); Robinson & Morrison (2000); Bordia et al. (2008); Zhao et al. (2007)']];
+const TODO=['Gửi GVHD mô hình phương án A (EB là biến độc lập, bỏ JS) và mục Lý thuyết nền','Đọc toàn văn Tran Huy et al. (2026), viết đoạn định vị đề tài','Đọc toàn văn 3 bài chưa có abstract: Jiang 2022, Salameh 2022, Lee et al. 2026','Kiểm tra hạng SJR các bài ghi “kiểm tra SJR”','Đối chiếu số liệu thanh tra bancassurance với văn bản kết luận gốc của Bộ Tài chính','Dịch xuôi–ngược thang đo UPB, CWB, breach; khảo sát thử 30–50 người','Tìm ngân hàng hỗ trợ dữ liệu cặp nhân viên–quản lý, ở cả hai nhóm sở hữu','Soạn proposal: vấn đề và khoảng trống → lý thuyết → mô hình → phương pháp → tài liệu tham khảo'];
+
+const S={sel:'H4',br:'lo',ow:'all',fH:'',fS:'',fEB:false,fVN:false,fQ:''};
+const NODES={EB:['Employer branding','EB','m'],PO:['P-O fit','P-O','m'],PJ:['P-J fit','P-J','m'],OCB:['OCB','OCB','b'],TP:['Task performance','Task','b'],UPB:['UPB','UPB','d'],CWB:['CWB','CWB','d'],BR:['Breach','Breach','x']};
+const svg=document.getElementById('svg'),fig=document.getElementById('fig');
+function layout(W,H){
+  if(W>=600){const ow=Math.min(.24*W,190),fw=Math.min(.18*W,140),ew=Math.min(.17*W,160);
+    return{EB:[.11*W,.5*H,ew],PO:[.44*W,.27*H,fw],PJ:[.44*W,.6*H,fw],OCB:[W-ow/2-6,.1*H,ow],UPB:[W-ow/2-6,.35*H,ow],TP:[W-ow/2-6,.6*H,ow],CWB:[W-ow/2-6,.86*H,ow],BR:[.5*W,H-26,Math.min(.16*W,130)],cwb:[[.12*W,.5*H+22],[.17*W,.9*H],[W-ow-6,.86*H]],wide:1}}
+  const q=(W-16)/4;
+  return{EB:[.34*W,.07*H,.52*W],BR:[.84*W,.07*H,.27*W],PJ:[.19*W,.36*H,.33*W],PO:[.56*W,.36*H,.33*W],TP:[8+q*.5,.72*H,q-6],OCB:[8+q*1.5,.72*H,q-6],UPB:[8+q*2.5,.72*H,q-6],CWB:[8+q*3.5,.72*H,q-6],cwb:[[.6*W,.07*H],[.86*W,.22*H],[8+q*3.5,.72*H-21]],wide:0}}
+function bx(L,k){const[x,y,w]=L[k];return{x,y,w,h:42}}
+function clip(a,b){const dx=b.x-a.x,dy=b.y-a.y,sx=a.w/2/Math.abs(dx||1e-9),sy=a.h/2/Math.abs(dy||1e-9),s=Math.min(sx,sy);return[a.x+dx*s,a.y+dy*s]}
+function edgeOn(k){return HY[S.sel].e.some(([a,b])=>a+'-'+b===k||(b==='EB-CWB'&&k==='BR'))}
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;const L=layout(W,H);
+  const cs=getComputedStyle(document.documentElement);
+  const wt={'EB-PO':S.ow==='soe'?5:S.ow==='pvt'?1.6:2.6,'EB-PJ':S.ow==='pvt'?5:S.ow==='soe'?1.6:2.6,'PO-UPB':S.ow==='pvt'?4.2:2.6};
+  const ES=[['EB','PO','H1','b'],['EB','PJ','H2','b'],['PO','OCB','H3','b'],['PO','UPB','H4','d'],['PJ','TP','H5','b']];
+  let o='<defs>'+['b','d','m'].map(c=>`<marker id="ar${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--${c==='b'?'br':c==='d'?'dk':'mute'})"/></marker>`).join('')+'</defs>';
+  const lab=(x,y,t,h,col)=>{const w=t.length*8+16;return `<g class="hlab" data-h="${h}" tabindex="0" role="button" aria-label="Giả thuyết ${h}" style="cursor:pointer"><rect x="${x-w/2}" y="${y-12}" width="${w}" height="24" rx="12" fill="${S.sel===h||(S.sel==='H7'&&HY.H7.e.length&&['H1','H2','H3','H4','H5'].includes(h))?'var(--hl)':'var(--panel)'}" stroke="${col}" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)" style="stroke-width:0">${t}</text></g>`};
+  let labs='';
+  for(const[a,b,h,c] of ES){const A=bx(L,a),B=bx(L,b),p=clip(A,B),q2=clip(B,A),on=edgeOn(a+'-'+b);const col=c==='b'?'var(--br)':'var(--dk)';
+    o+=`<line class="edge" x1="${p[0]}" y1="${p[1]}" x2="${q2[0]}" y2="${q2[1]}" stroke="${col}" stroke-width="${(wt[a+'-'+b]||2.6)+(on?1.6:0)}" opacity="${on?1:.3}" marker-end="url(#ar${c})" data-h="${h}" style="cursor:pointer"/>`;
+    const mx=(p[0]+q2[0])/2,my=(p[1]+q2[1])/2;labs+=lab(mx,my,h,h,col)}
+  const [c0,c1,c2]=L.cwb,hi=S.br==='hi',col6=hi?'var(--dk)':'var(--br)',on6=edgeOn('EB-CWB');
+  o+=`<path class="edge" d="M${c0[0]} ${c0[1]}Q${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]}" fill="none" stroke="${col6}" stroke-width="${on6?4:2.6}" opacity="${on6?1:.3}" marker-end="url(#ar${hi?'d':'b'})" data-h="H6" style="cursor:pointer"/>`;
+  const mx=.25*c0[0]+.5*c1[0]+.25*c2[0],my=.25*c0[1]+.5*c1[1]+.25*c2[1];
+  const R=bx(L,'BR');const rp=clip(R,{x:mx,y:my,w:0,h:0});
+  o+=`<line class="edge" x1="${rp[0]}" y1="${rp[1]}" x2="${mx}" y2="${my}" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arm)" opacity="${on6?1:.45}"/>`;
+  labs+=lab(L.wide?mx:mx-4,L.wide?my-16:my,`H6 ${hi?'+':'−'}`,'H6',col6);
+  for(const k in NODES){const[t,s,kind]=NODES[k],B=bx(L,k);const txt=B.w>=t.length*8+18?t:s;
+    const fill=kind==='b'?'color-mix(in srgb,var(--br) 16%,var(--panel))':kind==='d'?'color-mix(in srgb,var(--dk) 16%,var(--panel))':kind==='x'?'var(--panel)':'var(--ink)';
+    const stroke=kind==='b'?'var(--br)':kind==='d'?'var(--dk)':kind==='x'?'var(--mute)':'var(--ink)';
+    o+=`<g><rect x="${B.x-B.w/2}" y="${B.y-21}" width="${B.w}" height="42" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.5" ${kind==='x'?'stroke-dasharray="5 4"':''}/><text x="${B.x}" y="${B.y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${kind==='m'?'var(--panel)':'var(--ink)'}" style="stroke-width:0">${esc(txt)}</text></g>`}
+  svg.innerHTML=o+labs;
+  if(L.wide){svg.insertAdjacentHTML('beforeend',`<text x="${W-6}" y="${H-6}" text-anchor="end" font-size="13" fill="var(--mute)">xanh: kết quả có lợi · đỏ: kết quả gây hại</text>`)}
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-h]');if(g)pick(g.dataset.h)});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-h]');if(g){e.preventDefault();pick(g.dataset.h)}}});
+const hrow=document.getElementById('hrow');
+hrow.innerHTML=Object.keys(HY).map(h=>`<button class="hb" data-h="${h}" aria-pressed="${h===S.sel}">${h}</button>`).join('');
+hrow.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.h)});
+function papersFor(h){return P.filter(p=>p[11].includes(h))}
+function panel(){
+  const h=HY[S.sel],ps=S.sel==='H7'?P.filter(p=>p[11].some(x=>['H1','H2'].includes(x))&&/fit/i.test(p[6])):papersFor(S.sel);
+  let extra='';
+  if(S.sel==='H6')extra=`<p class="note">Đang xem breach <b>${S.br==='hi'?'cao':'thấp'}</b>: EB ${S.br==='hi'?'làm tăng':'làm giảm'} CWB. Đổi nút “Breach” để thấy chiều đảo.</p>`;
+  document.getElementById('panel').innerHTML=`<div><span class="tag">${S.sel}</span><h3>${esc(h.t)}</h3></div>
+  <dl class="kv"><dt>Lý thuyết</dt><dd>${esc(h.th)}</dd><dt>Lập luận</dt><dd>${esc(h.why)}</dd><dt>Lưu ý</dt><dd>${esc(h.risk)}</dd></dl>${extra}
+  <div><div class="sm mute" style="margin-bottom:6px">${ps.length} bài liên quan</div><div class="pills">${ps.map(p=>`<span class="pill ${p[12]}">${esc(p[0])}</span>`).join('')}</div></div>
+  <button class="btn" id="goLib">Xem các bài trong thư viện</button>`;
+  document.getElementById('goLib').onclick=()=>{S.fH=S.sel==='H7'?'':S.sel;document.getElementById('fH').value=S.fH;renderLib();document.getElementById('thu-vien').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+}
+function fnote(){document.getElementById('figNote').textContent=S.ow==='soe'?'Nhà nước: kỳ vọng EB → P-O fit mạnh hơn (EB nhấn uy tín, ổn định). Giả thuyết khám phá, kiểm bằng MGA.':S.ow==='pvt'?'Tư nhân: kỳ vọng EB → P-J fit và P-O fit → UPB mạnh hơn (thu nhập, chỉ tiêu doanh số; Nguyen et al., 2025). Giả thuyết khám phá.':'Bấm một mũi tên hoặc một nút H để xem lý thuyết và bằng chứng. Độ dày mũi tên đổi theo nhóm ngân hàng.'}
+function pick(h){S.sel=h;for(const b of hrow.children)b.setAttribute('aria-pressed',b.dataset.h===h);draw();panel()}
+function seg(ids,key,vals){ids.forEach((id,i)=>{document.getElementById(id).onclick=()=>{S[key]=vals[i];ids.forEach((j,k)=>document.getElementById(j).setAttribute('aria-pressed',k===i));if(key==='br'&&S.sel!=='H6')S.sel='H6',[...hrow.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==='H6'));draw();panel();fnote()}})}
+seg(['brLo','brHi'],'br',['lo','hi']);seg(['owAll','owSoe','owPvt'],'ow',['all','soe','pvt']);
+// evidence map
+const EVR=[['H1','EB → P-O fit'],['H2','EB → P-J fit'],['H3','P-O fit → OCB'],['H4','P-O fit → UPB'],['H5','P-J fit → task'],['H6','Breach × EB → CWB']];
+const mx=Math.max(...EVR.map(([h])=>papersFor(h).length));
+document.getElementById('ev').innerHTML=EVR.map(([h,t])=>{const ps=papersFor(h),ag=ps.filter(p=>p[12]==='p').length,direct=h==='H6'?0:ps.filter(p=>p[12]!=='p'&&p[13]).length,ot=ps.length-ag-direct;
+ return `<div class="h">${h}</div><div class="path">${t}</div><div class="bar" title="${direct} bài EB trực tiếp, ${ot} bài khác, ${ag} trái chiều">${direct?`<i class="eb" style="width:${direct/mx*100}%"></i>`:''}${ot?`<i class="ot" style="width:${ot/mx*100}%"></i>`:''}${ag?`<i class="ag" style="width:${ag/mx*100}%"></i>`:''}</div><div class="n">${direct} EB · ${ps.length}</div>`}).join('');
+// theory table
+const tb=document.querySelector('#thTbl tbody');
+tb.innerHTML=TH.map(r=>`<tr data-h="${r[0]}" tabindex="0" style="cursor:pointer"><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="sm">${esc(r[4])}</td></tr>`).join('');
+tb.addEventListener('click',e=>{const r=e.target.closest('tr');if(r){pick(r.dataset.h);document.getElementById('mo-hinh').scrollIntoView()}});
+tb.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('tr');if(r){pick(r.dataset.h);document.getElementById('mo-hinh').scrollIntoView()}}});
+// library
+const fH=document.getElementById('fH');fH.insertAdjacentHTML('beforeend',['H1','H2','H3','H4','H5','H6','MGA'].map(h=>`<option value="${h}">${h}${HY[h]?': '+HY[h].t:': nhà nước và tư nhân'}</option>`).join(''));
+const fS=document.getElementById('fS');fS.innerHTML=Object.entries(ST).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="false">${v}</button>`).join('');
+fS.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.fS=S.fS===b.dataset.s?'':b.dataset.s;for(const c of fS.children)c.setAttribute('aria-pressed',c.dataset.s===S.fS);renderLib()};
+fH.onchange=()=>{S.fH=fH.value;renderLib()};
+document.getElementById('fQ').oninput=e=>{S.fQ=e.target.value.trim().toLowerCase();renderLib()};
+document.getElementById('fEB').onchange=e=>{S.fEB=e.target.checked;renderLib()};
+document.getElementById('fVN').onchange=e=>{S.fVN=e.target.checked;renderLib()};
+function renderLib(){
+  const rows=P.filter(p=>(!S.fH||p[11].includes(S.fH))&&(!S.fS||p[12]===S.fS)&&(!S.fEB||p[13])&&(!S.fVN||p[14]||/ngân hàng|bank/i.test(p.join(' ')))&&(!S.fQ||p.join(' ').toLowerCase().includes(S.fQ))).sort((a,b)=>b[3]-a[3]);
+  document.getElementById('fCount').textContent=`Hiển thị ${rows.length} / ${P.length} bài`;
+  document.querySelector('#pTbl tbody').innerHTML=rows.length?rows.map(p=>`<tr><td><div class="ptitle"><a href="https://doi.org/${esc(p[4])}">${esc(p[0])}</a></div><div class="sm">${esc(p[1])}</div><div class="q">${esc(p[2])}</div><span class="st ${p[12]}">${ST[p[12]]}</span></td>
+  <td class="model"><b>${esc(p[5])}</b> → ${p[6]!=='—'?esc(p[6])+' → ':''}<b>${esc(p[8])}</b>${p[7]!=='—'?`<div class="sm mute">Điều tiết: ${esc(p[7])}</div>`:''}</td>
+  <td>${esc(p[9])}</td><td>${esc(p[10])}</td><td><div class="pills">${p[11].map(h=>`<span class="pill">${h}</span>`).join('')}</div></td></tr>`).join(''):`<tr><td colspan="5" class="empty">Không có bài nào khớp bộ lọc. Thử bỏ bớt một điều kiện.</td></tr>`;
+}
+// todo
+let done={};try{done=JSON.parse(localStorage.getItem('eb-todo')||'{}')}catch(e){}
+const td=document.getElementById('todo');
+td.innerHTML=TODO.map((t,i)=>`<li><label><input type="checkbox" id="t${i}" ${done[i]?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
+td.onchange=e=>{const i=e.target.id.slice(1);done[i]=e.target.checked;try{localStorage.setItem('eb-todo',JSON.stringify(done))}catch(_){}};
+// dropped
+document.getElementById('dropM').innerHTML=DROP_M.map(([a,b])=>`<div>${esc(a)}</div><div class="mute">${esc(b)}</div>`).join('');
+document.getElementById('dropP').innerHTML=DROP_P.map(([a,b])=>`<div>${esc(a)}</div><div class="mute">${esc(b)}</div>`).join('');
+document.getElementById('dropN').textContent='khoảng 30 bài';
+draw();panel();fnote();renderLib();
+}
+</script>
+</body>
+</html>
