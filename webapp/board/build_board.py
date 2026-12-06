@@ -14,6 +14,8 @@ N3=len(B)
 exec(open(os.path.join(D,'extra4_models.py')).read())
 N4=len(B)
 exec(open(os.path.join(D,'extra5_models.py')).read())
+N5=len(B)
+exec(open(os.path.join(D,'extra6_models.py')).read())
 DVS=['OCB','CWB','UPB']
 DVN=dict(OCB='OCB',CWB='CWB',UPB='UPB')
 def lanes_for(dv):
@@ -56,7 +58,7 @@ for x in L:
   Q=pe[2].split(',')[0].strip()+('*' if (',' in pe[2]) else '')
   cards.append(dict(cap=cap(x['k'],pe[3]),y=pe[3],t='Kết quả: '+pe[9],j=pe[1],Q=Q,doi=pe[4],a='nv',q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=1))
 for bi,x in enumerate(B):
-  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5))
+  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5 if bi<N5 else 6))
 cards.sort(key=lambda c:(-c['y'],c['cap']))
 from collections import Counter
 _dc=Counter(c['cap'] for c in cards);_seen=Counter()
@@ -116,9 +118,21 @@ def chain2(c,a,m,z):
 PM['ser']=ev(lambda c:chain2(c,'FIT','OI',['OCB','UPB','CWB','PERF','RET','BRAND','ADV','X']))
 PM['ebOIx']=ev(lambda c:chain2(c,'EB','OI',['OCB','UPB','CWB','PERF','RET','BRAND','ADV','X']))
 PM['par']=ev(lambda c:edge(c,['EB','CSR'],['FIT']) and edge(c,['EB','CSR'],['OI']) and not edge(c,['FIT'],['OI']))
+PM['serEB']=ev(lambda c:edge(c,['EB'],['FIT']) and edge(c,['FIT'],['OI']) and edge(c,['OI'],['OCB','UPB','CWB','PERF','RET','BRAND','ADV','X']))
+_cap={c['cap']:c['i'] for c in cards}
+def pick(*n):
+  miss=[x for x in n if x not in _cap]
+  assert not miss,miss
+  return [c['i'] for c in sorted([cards[_cap[x]] for x in n],key=qk)]
+PM['W']=dict(
+ MI=dict(d=pick('Johnson & Umphress, 2019','Shaw & Liao, 2020','Mishra et al., 2024','Holmes & Howard, 2022'),o=pick('Xu & Lv, 2018','Cheng et al., 2022b','Wang et al., 2022d','Lu et al., 2021','Ahmed & Khan, 2024','Ahmed & Khan, 2023','Chen & Chen, 2021','Xiao et al., 2026')),
+ PP=dict(d=pick('Chen et al., 2016','Graham et al., 2019'),o=pick('Chen & Chen, 2021','Resick et al., 2023')),
+ EL=dict(d=pick('Baek & Han, 2026','Zagenczyk et al., 2021'),o=pick('Zhang & He, 2024','Yin et al., 2021','Lee et al., 2020','Dou et al., 2018')),
+ PRB=dict(d=pick('Umphress et al., 2010'),o=pick('Zhang et al., 2021','Chhabra & Srivastava, 2022')),
+ CL=dict(d=[],o=pick('Ghielen et al., 2020')))
 PM['fitENG']=sum(1 for c in cards if edge(c,['FIT','PJ'],['ENG']))
 PM['fitJS']=sum(1 for c in cards if edge(c,['FIT','PJ'],['JS']))
-data=dict(cards=cards,lanes=LNS,pm=PM,nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5))
+data=dict(cards=cards,lanes=LNS,pm=PM,nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6))
 out=open(os.path.join(D,'board.src.html')).read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))
 open(os.path.join(D,'..','board.html'),'w').write(out)
 for dv in DVS:
