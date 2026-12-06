@@ -12,6 +12,8 @@ N2=len(B)
 exec(open(os.path.join(D,'extra3_models.py')).read())
 N3=len(B)
 exec(open(os.path.join(D,'extra4_models.py')).read())
+N4=len(B)
+exec(open(os.path.join(D,'extra5_models.py')).read())
 DVS=['OCB','CWB','UPB']
 DVN=dict(OCB='OCB',CWB='CWB',UPB='UPB')
 def lanes_for(dv):
@@ -54,7 +56,7 @@ for x in L:
   Q=pe[2].split(',')[0].strip()+('*' if (',' in pe[2]) else '')
   cards.append(dict(cap=cap(x['k'],pe[3]),y=pe[3],t='Kết quả: '+pe[9],j=pe[1],Q=Q,doi=pe[4],a='nv',q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=1))
 for bi,x in enumerate(B):
-  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4))
+  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5))
 cards.sort(key=lambda c:(-c['y'],c['cap']))
 from collections import Counter
 _dc=Counter(c['cap'] for c in cards);_seen=Counter()
@@ -105,13 +107,22 @@ for dv in DVS:
   X['mods']=ev(lambda c:any(fam(c,m[0]) in ('FIT','PJ') and fam(c,m[2])==dv for m in c['m']))
 PM['fitOI']=sum(1 for c in cards if edge(c,['FIT','PJ'],['OI']))
 PM['poOI']=ev(lambda c:edge(c,['FIT'],['OI']));PM['pjOI']=ev(lambda c:edge(c,['PJ'],['OI']))
+PM['ebOI']=ev(lambda c:edge(c,['EB'],['OI']))
+for dv in DVS:
+  PM['dv'][dv]['oi']=ev(lambda c:edge(c,['OI'],[dv]));PM['dv'][dv]['po']=ev(lambda c:edge(c,['FIT'],[dv]))
+def chain2(c,a,m,z):
+  A=[x for x in c['v'] if fam(c,x)==a];M=[x for x in fwd(c,A) if fam(c,x)==m and x not in A]
+  return any(fam(c,x) in z for x in fwd(c,M)-set(M)-set(A))
+PM['ser']=ev(lambda c:chain2(c,'FIT','OI',['OCB','UPB','CWB','PERF','RET','BRAND','ADV','X']))
+PM['ebOIx']=ev(lambda c:chain2(c,'EB','OI',['OCB','UPB','CWB','PERF','RET','BRAND','ADV','X']))
+PM['par']=ev(lambda c:edge(c,['EB','CSR'],['FIT']) and edge(c,['EB','CSR'],['OI']) and not edge(c,['FIT'],['OI']))
 PM['fitENG']=sum(1 for c in cards if edge(c,['FIT','PJ'],['ENG']))
 PM['fitJS']=sum(1 for c in cards if edge(c,['FIT','PJ'],['JS']))
-data=dict(cards=cards,lanes=LNS,pm=PM,nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4))
+data=dict(cards=cards,lanes=LNS,pm=PM,nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5))
 out=open(os.path.join(D,'board.src.html')).read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))
 open(os.path.join(D,'..','board.html'),'w').write(out)
 for dv in DVS:
   print('==',dv,{k:(len(v) if isinstance(v,list) else v) for k,v in PM['dv'][dv].items() if k!='br'},PM['dv'][dv]['br'])
   for l in LNS[dv]:
     k=l['k'];print(' ',k,'direct:',sum(1 for c in cards if k in c['A'][dv][0]),'| support:',sum(1 for c in cards if k in c['A'][dv][1]),'| primary:',sum(1 for c in cards if c['A'][dv][2]==k))
-print('poOI',[cards[i]['cap'] for i in PM['poOI']],'pjOI',[cards[i]['cap'] for i in PM['pjOI']]);print('H1',len(PM['H1']),'H2',len(PM['H2']),PM['fitOI'],PM['fitENG'],PM['fitJS'])
+print('ebOI',len(PM['ebOI']),'ser',[cards[i]['cap'] for i in PM['ser']],'par',[cards[i]['cap'] for i in PM['par']],{dv:(len(PM['dv'][dv]['oi']),len(PM['dv'][dv]['po'])) for dv in DVS});print('poOI',[cards[i]['cap'] for i in PM['poOI']],'pjOI',[cards[i]['cap'] for i in PM['pjOI']]);print('H1',len(PM['H1']),'H2',len(PM['H2']),PM['fitOI'],PM['fitENG'],PM['fitJS'])
