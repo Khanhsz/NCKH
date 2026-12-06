@@ -18,6 +18,8 @@ N5=len(B)
 exec(open(os.path.join(D,'extra6_models.py')).read())
 N6=len(B)
 exec(open(os.path.join(D,'extra7_models.py')).read())
+N7=len(B)
+exec(open(os.path.join(D,'extra8_models.py')).read())
 DVS=['FIN']
 OUT=['OCB','UPB']
 FINL=[dict(k='H1',t='EB → P-O fit',c='EB → P-O fit',s=['EB'],d=['FIT']),
@@ -28,9 +30,7 @@ FINL=[dict(k='H1',t='EB → P-O fit',c='EB → P-O fit',s=['EB'],d=['FIT']),
  dict(k='K1',t='EB → OI (đường kiểm soát a2)',c='EB → OI',s=['EB'],d=['OI']),
  dict(k='K2',t='P-O fit → OCB / UPB (đường kiểm soát b1)',c='P-O fit → OCB/UPB',s=['FIT'],d=OUT),
  dict(k='K3',t='EB → OCB / UPB (đường kiểm soát c′)',c='EB → OCB/UPB',s=['EB'],d=OUT),
- dict(k='S',t='Căn cứ khác về OCB, UPB: biến trung gian, điều tiết, bối cảnh',c='Căn cứ khác về OCB, UPB',s=[],d=OUT),
- dict(k='O',t='Mô hình EB khác: thu hút, giữ chân, gắn kết',c='EB → đầu ra khác'),
- dict(k='N',t='Bài nền khác (không có EB, OCB, UPB)',c='Bài nền khác')]
+]
 LNS={'FIN':FINL}
 def cap(auth,year):
   a=re.sub(r'\s*\d{4}$','',auth).strip()
@@ -56,7 +56,7 @@ for x in L:
   Q=pe[2].split(',')[0].strip()+('*' if (',' in pe[2]) else '')
   cards.append(dict(cap=cap(x['k'],pe[3]),y=pe[3],t='Kết quả: '+pe[9],j=pe[1],Q=Q,doi=pe[4],a='nv',q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=1))
 for bi,x in enumerate(B):
-  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5 if bi<N5 else 6 if bi<N6 else 7))
+  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5 if bi<N5 else 6 if bi<N6 else 7 if bi<N7 else 8))
 cards.sort(key=lambda c:(-c['y'],c['cap']))
 from collections import Counter
 _dc=Counter(c['cap'] for c in cards);_seen=Counter()
@@ -77,20 +77,18 @@ def chain2(c,a,m,z):
 OUTF=['OCB','UPB','CWB','PERF','RET','BRAND','ADV','X']
 ORD=[l['k'] for l in FINL]
 for i,c in enumerate(cards): c['i']=i
-CH={c['i'] for c in cards if chain2(c,'FIT','OI',OUTF)}
+for c in cards: c['ch']=chain2(c,'FIT','OI',OUTF)
 for c in cards:
   hasEB=any(v[1]=='EB' for v in c['v'].values());hasDV=any(v[1] in OUT for v in c['v'].values())
   d=[l['k'] for l in FINL if l['k'] not in ('H4','S','O','N') and reach(c['v'],c['e'],l['s'],l['d'])]
-  if c['i'] in CH: d.append('H4')
+  if c['ch']: d.append('H4')
   s=['H1'] if 'H1' in c['hs'] and 'H1' not in d else []
   for m in c['m']:
     if fam(c,m[0])=='FIT' and fam(c,m[2]) in OUT and 'K2' not in d: s.append('K2')
   s=sorted(set(s))
   if d: p,ps=sorted(d,key=ORD.index)[0],0
   elif s: p,ps=s[0],1
-  else: p,ps=('S' if hasDV else 'O' if hasEB else 'N'),0
-  if hasDV and not any(k in d for k in ('H3a','H3b','K2','K3')): d.append('S')
-  if p in ('O','N'): d.append(p)
+  else: p,ps=None,0
   c['A']={'FIN':[d,s,p,ps]}
   del c['hs']
 def qk(c):return (0 if c['Q'].startswith('Q1') and '*' not in c['Q'] else 1 if '*' not in c['Q'] else 2,-c['y'])
@@ -101,29 +99,35 @@ def pick(*n):
   assert not miss,miss
   return [cards[_cap[x]]['i'] for x in n]
 EBC=[c for c in cards if any(v[1]=='EB' for v in c['v'].values())]
+# corpus-wide gap statistics, computed before pruning
+GAP=dict(nCorpus=len(cards),nEB=len(EBC),ebOut={f:sum(1 for c in EBC if any(v[1]==f for v in c['v'].values())) for f in ('APPLY','RET','COM','ENG','JS','PERF','OI','FIT','OCB','UPB','CWB')},
+ full=sum(1 for c in cards if edge(c,['EB'],['FIT']) and edge(c,['FIT'],['OI']) and edge(c,['OI'],OUT)))
+# keep only cards that test or support a path of the locked model
+cards=[c for c in cards if c['A']['FIN'][2]]
+for i,c in enumerate(cards): c['i']=i
+_cap={c['cap']:c['i'] for c in cards}
 PM=dict(H1=ev(lambda c:'H1' in c['A']['FIN'][0]),poOI=ev(lambda c:edge(c,['FIT'],['OI'])),ebOI=ev(lambda c:edge(c,['EB'],['OI'])),pjOI=ev(lambda c:edge(c,['PJ'],['OI'])),
  oi={k:ev(lambda c,k=k:edge(c,['OI'],[k])) for k in OUT},po={k:ev(lambda c,k=k:edge(c,['FIT'],[k])) for k in OUT},eb={k:ev(lambda c,k=k:edge(c,['EB'],[k])) for k in OUT},
- ser=ev(lambda c:c['i'] in CH),serEB=ev(lambda c:c['i'] in CH and edge(c,['EB'],['FIT'])),
+ ser=ev(lambda c:c['ch']),serEB=ev(lambda c:c['ch'] and edge(c,['EB'],['FIT'])),
  par=ev(lambda c:edge(c,['EB','CSR'],['FIT']) and edge(c,['EB','CSR'],['OI']) and not edge(c,['FIT'],['OI'])),
  ebOIx=ev(lambda c:chain2(c,'EB','OI',OUTF)),
  full=ev(lambda c:edge(c,['EB'],['FIT']) and edge(c,['FIT'],['OI']) and edge(c,['OI'],OUT)),
- nEB=len(EBC),ebOut={f:sum(1 for c in EBC if any(v[1]==f for v in c['v'].values())) for f in ('APPLY','RET','COM','ENG','JS','PERF','OI','FIT','OCB','UPB','CWB')},
+ nEB=GAP['nEB'],ebOut=GAP['ebOut'],nCorpus=GAP['nCorpus'],
  h1uv=sum(1 for c in cards if 'H1' in c['A']['FIN'][0] and c['a']=='uv'),
  meta=pick('Dadaboyev et al., 2023','Li, 2023'))
 P0=lambda L:len(L)
 NN=dict(H1=f"{P0(PM['H1'])} bài kiểm định EB → P-O fit ({PM['h1uv']} bài trên ứng viên). Bonkoski et al. (2026): chỉ chiều biểu tượng và cảm xúc – xã hội của EB dự báo P-O fit. Rai & Nandy (2021) là bài duy nhất đi tiếp EB → P-O fit → OI. Phần lớn dừng ở thu hút hoặc giữ chân, chưa bài nào ở ngân hàng Việt Nam.",
  H2=f"{P0(PM['poOI'])} bài có đường P-O fit → OI. Nền lý thuyết: Cable & DeRue (2002) và Edwards & Cable (2009), đều trên JAP. Straatmann et al. (2020): OI trung gian hoàn toàn P-O fit → cam kết. Schneider et al. (2026): phù hợp giá trị dự báo OI, mạnh hơn khi lãnh đạo xây bản sắc nhóm. Chưa bài nào ở Việt Nam.",
- H3a=f"{P0(PM['oi']['OCB'])} bài OI → OCB, gồm phân tích gộp của Peng & Kim (2020). Đường vững, dùng làm căn cứ chính cho H3a.",
- H3b=f"{P0(PM['oi']['UPB'])} bài OI → UPB, gồm hai phân tích gộp: Dadaboyev et al. (2023, r = 0,188) và Li (2023, kết quả không nhất quán, văn hoá giải thích chênh lệch). Đường vững nhưng cần bối cảnh mới để giải thích chênh lệch: đây là lý do kiểm định ở Việt Nam.",
+ H3a=f"{P0(PM['oi']['OCB'])} bài OI → OCB, gồm hai phân tích gộp: Peng & Kim (2020) và Sidorenkov et al. (2022). Các bài trên JAP, Human Relations, IJHRM cho thấy OI là cơ chế trung gian ổn định giữa nhiều tiền tố khác nhau (bị cô lập, vi phạm hợp đồng tâm lý, SR-HRM, bầu không khí đạo đức) và OCB. Buil et al. (2016) lưu ý: OI dự báo OCB hướng tới tổ chức, nhưng hành vi giúp khách hàng và đồng nghiệp đi qua gắn kết công việc.",
+ H3b=f"{P0(PM['oi']['UPB'])} bài OI → UPB, gồm ba phân tích gộp: Dadaboyev et al. (2023, r = 0,188), Li (2023, khác nhau theo văn hoá) và Liu et al. (2026, 410 nghiên cứu: OI là kênh chính dẫn các yếu tố tổ chức tích cực tới UPB, còn các yếu tố gây áp lực đi qua sự buông lỏng đạo đức (moral disengagement)). Đường vững nhưng hệ số chênh theo bối cảnh: đây là lý do kiểm định ở Việt Nam.",
  H4=f"{P0(PM['ser'])} bài có chuỗi fit → OI → đầu ra. Chỉ Rai & Nandy (2021) có EB đứng trước, và đầu ra là ý định ở lại. Chưa bài nào đi tới OCB hoặc UPB: đây là khoảng trống chính của đề tài.",
  K1=f"{P0(PM['ebOI'])} bài EB → OI, có Vo et al. (2025, Việt Nam) và Bravo et al. (2021, ngân hàng Tây Ban Nha). Trong mô hình, đường này được ước lượng để kiểm soát, không đặt giả thuyết.",
  K2=f"P-O fit → OCB: {P0(PM['po']['OCB'])} bài. P-O fit → UPB: {P0(PM['po']['UPB'])} bài Q1/Q2 (chỉ có bài ngoài Q1/Q2: Lee & Jeon, 2018; Umama et al., 2025).",
- K3=f"EB → OCB: {P0(PM['eb']['OCB'])} bài, đều Q2. EB → UPB: {P0(PM['eb']['UPB'])} bài (Tran Huy et al., 2026, Việt Nam). Hiệu ứng trực tiếp c′ được ước lượng để biết OI và P-O fit trung gian toàn phần hay một phần.",
- S="Bài có OCB hoặc UPB nhưng không đi qua đúng các đường trên: dùng cho phần biến kiểm soát, đo lường và bàn luận.",
- O="Bài EB với đầu ra khác (thu hút ứng viên, giữ chân, gắn kết): dùng để chứng minh EB hiếm khi được nối với hành vi ngoài vai trò và hành vi phi đạo đức.")
+ K3=f"EB → OCB trực tiếp: {P0(PM['eb']['OCB'])} bài, gồm hai phân tích gộp về xây dựng thương hiệu nội bộ → hành vi công dân với thương hiệu (Afshardoost et al., 2021; Chhibber et al., 2024). Hai bài Việt Nam: Nguyen et al. (2019) và Tong & Kang (2025). Lưu ý: hành vi công dân với thương hiệu (BCB) là dạng OCB hướng vào thương hiệu, không trùng hẳn với OCB. EB → UPB: {P0(PM['eb']['UPB'])} bài (Tran Huy et al., 2026, Việt Nam).")
 for l in FINL:
   if NN.get(l['k']): l['n']=NN[l['k']]
-data=dict(cards=cards,lanes=LNS,pm=PM,nAll=len(cards),nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6),nB7=sum(1 for c in cards if c.get('b')==7))
+for c in cards: c.pop('ch',None)
+data=dict(cards=cards,lanes=LNS,pm=PM,nAll=len(cards),nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6),nB7=sum(1 for c in cards if c.get('b')==7),nB8=sum(1 for c in cards if c.get('b')==8),nCorpus=GAP['nCorpus'])
 out=open(os.path.join(D,'board.src.html')).read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))
 open(os.path.join(D,'..','board.html'),'w').write(out)
 for l in FINL:
