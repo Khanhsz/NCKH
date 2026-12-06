@@ -92,6 +92,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .hyp .rl{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:4px;white-space:nowrap}
 .tbl td.on{background:var(--soft)}
 .tbl .z{color:var(--red);font-weight:700}
+.steps{max-width:90ch;padding-left:22px;margin:8px 0 0;font-size:15px}.steps li{margin:0 0 12px}
+.pm pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);padding:10px 12px;margin:8px 0 0}
 footer{font-size:14px;color:var(--mute);padding:20px 0 40px;max-width:80ch}
 @media(max-width:600px){.tag{font-size:19px}}
 </style>
@@ -100,30 +102,34 @@ footer{font-size:14px;color:var(--mute);padding:20px 0 40px;max-width:80ch}
 <header class="wrap top">
   <a class="back" href="https://claude.ai/artifact/P93WgHk4rBkBhmdjsR6Yvy">← Tổng quan lý thuyết EB</a><br>
   <h1 class="banner">Research Model</h1>
-  <p class="lead">Mô hình đề xuất của đề tài và mô hình nghiên cứu của từng bài làm căn cứ. Thẻ bên dưới xếp theo giả thuyết H1–H5 của mô hình đề xuất; mũi tên đỏ trong hình là đúng mối quan hệ của nhóm đang xem, chữ đỏ dưới hình là tác giả, năm.</p>
+  <p class="lead">Mô hình nghiên cứu đã chốt của đề tài, khoảng trống nghiên cứu và mô hình của từng bài làm căn cứ. Thẻ bên dưới xếp theo giả thuyết H1–H4 và các đường kiểm soát K1–K3; mũi tên đỏ trong hình là đúng mối quan hệ của nhóm đang xem, chữ đỏ dưới hình là tác giả, năm.</p>
   <p class="stat" id="stat"></p>
   <div class="key"><span><i></i>Quan hệ trong bài</span><span><i class="r"></i>Đúng mối quan hệ của nhóm</span><span><i class="m"></i>Biến điều tiết</span><span>Thẻ viền liền: bài kiểm định · viền đứt: bài làm căn cứ</span></div>
 </header>
 <section class="wrap" aria-labelledby="pmh"><div class="pm" id="model">
-  <div class="pmhead"><h2 class="tag" id="pmh">Mô hình đề xuất</h2><span class="lab" id="dvl">Biến phụ thuộc:</span><span class="seg" role="group" aria-labelledby="dvl" id="dvsel"></span></div>
-  <p class="lnote" id="pmlead"></p>
+  <div class="pmhead"><h2 class="tag" id="pmh">Mô hình nghiên cứu</h2><span class="lab">Trung gian nối tiếp · đã chốt</span></div>
+  <p class="lnote">EB → P-O fit → OI → <b>OCB</b> và <b>UPB</b>, kiểm định riêng cho ngân hàng nhà nước và ngân hàng tư nhân. Số trên mỗi mũi tên là số bài Q1/Q2 trong kho có đúng đường đó; chữ đỏ là bài tiêu biểu (ưu tiên Q1 và bài mới); ô đỏ là chưa có bài Q1/Q2.</p>
   <div class="pmfig" id="pmfig"></div>
   <h3>Giả thuyết và căn cứ</h3>
   <ol class="hyp" id="hyp"></ol>
-  <h3>So sánh ba phương án biến phụ thuộc</h3>
-  <div class="tbl"><table id="cmp"></table></div>
-  <p class="rec" id="rec"></p>
-  <h3 id="oih">Mở rộng: OI làm trung gian và biến điều tiết gợi ý</h3>
-  <p class="lnote" id="oilead"></p>
-  <div class="pmhead"><span class="lab" id="oil">Cấu trúc:</span><span class="seg" role="group" aria-labelledby="oil" id="oisel"></span></div>
-  <div class="pmfig" id="oifig"></div>
-  <ol class="hyp" id="oihyp"></ol>
-  <h4 class="sub">So sánh nối tiếp và song song</h4>
-  <div class="tbl"><table id="oicmp"></table></div>
-  <p class="rec" id="oirec"></p>
-  <h4 class="sub">Biến điều tiết gợi ý</h4>
-  <div class="tbl"><table id="wcmp"></table></div>
-  <p class="rec" id="wrec"></p>
+  <h3>Khoảng trống nghiên cứu</h3>
+  <div class="tbl"><table id="gap"></table></div>
+  <ol class="hyp" id="gaps" style="margin-top:14px"></ol>
+  <h3>Cách chứng minh đây là khoảng trống</h3>
+  <ol class="steps">
+   <li><b>Tìm kiếm có hệ thống, ghi lại số liệu.</b> Chạy trên Scopus và Web of Science (2010–2026, bài báo, tiếng Anh), lưu ngày tìm, chuỗi từ khoá và số kết quả từng bước theo sơ đồ PRISMA 2020. Bốn chuỗi tìm theo thứ tự hẹp dần; chuỗi 1 dự kiến ra 0 bài, đó là bằng chứng trực tiếp cho G1:
+<pre>1. TITLE-ABS-KEY(("employer brand*" OR "internal brand*") AND ("person-organi*ation fit" OR "value congruence") AND "organi*ational identification" AND ("citizenship behavio*" OR "unethical pro-organi*ational"))
+2. TITLE-ABS-KEY(("employer brand*" OR "internal brand*") AND ("person-organi*ation fit" OR "value congruence") AND "organi*ational identification")
+3. TITLE-ABS-KEY(("employer brand*" OR "internal brand*") AND ("unethical pro-organi*ational" OR "unethical behavio*"))
+4. TITLE-ABS-KEY(("person-organi*ation fit" OR "value congruence") AND "unethical pro-organi*ational")</pre></li>
+   <li><b>Lọc theo hạng Q1/Q2 và lập ma trận khoảng trống.</b> Đối chiếu từng tạp chí trên scimagojr.com. Ma trận ghi mỗi bài một dòng, với các cột: EB, P-O fit, OI, OCB, UPB, mẫu, quốc gia, ngành, thiết kế (cắt ngang hay nhiều đợt). Bảng ở trên là bản rút gọn để đưa vào chương tổng quan.</li>
+   <li><b>Trích nguyên văn phần “hướng nghiên cứu tiếp theo” của các bài tổng quan</b> ở bảng dưới, kèm số trang. Lời kêu gọi từ bài tổng quan Q1 mạnh hơn lời tự nhận của nhóm.</li>
+   <li><b>Dùng phân tích gộp để chỉ ra kết quả trái chiều</b> (G6): hệ số OI → UPB nhỏ và khác nhau giữa các nền văn hoá, nên bối cảnh Việt Nam là đóng góp có lý do, không chỉ là “chưa ai làm ở đây”.</li>
+   <li><b>Chứng minh bằng thiết kế, không chỉ bằng lời.</b> So sánh mô hình nối tiếp với mô hình song song (cho d21 = 0) và mô hình đảo chiều (OI → P-O fit). Kiểm tra giá trị phân biệt giữa P-O fit và OI (HTMT &lt; 0,85). Thu dữ liệu hai hoặc ba đợt (EB và P-O fit, rồi OI, rồi OCB và UPB). Kiểm định bất biến đo lường (MICOM) trước khi chạy MGA.</li>
+   <li><b>Viết câu đóng góp theo ba vế:</b> (1) chưa nghiên cứu nào kiểm định EB → P-O fit → OI → OCB và UPB (G1, G4); (2) nếu bước 1 xác nhận, đề tài là nghiên cứu đầu tiên nối EB với hành vi phi đạo đức vì tổ chức qua cơ chế bản sắc (G2, G3); (3) đề tài kiểm định trong ngân hàng Việt Nam và so sánh sở hữu nhà nước – tư nhân, nơi kết quả OI → UPB còn trái chiều (G5, G6).</li>
+  </ol>
+  <h4 class="sub">Bài tổng quan và phân tích gộp nên trích</h4>
+  <div class="tbl"><table id="rev"></table></div>
 </div></section>
 <div class="bar"><div class="wrap">
   <div class="chips" id="chips" role="group" aria-label="Chọn mối quan hệ"></div>
@@ -133,13 +139,13 @@ footer{font-size:14px;color:var(--mute);padding:20px 0 40px;max-width:80ch}
   </div>
 </div></div>
 <main class="wrap" id="board"></main>
-<footer class="wrap">Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mô hình chép từ tóm tắt trên OpenAlex; thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn. Hạng Q theo hiểu biết hiện có, dấu * là tạp chí cần kiểm tra trên scimagojr.com. Bài khái niệm không có mô hình nên không có thẻ; vài bài định tính hoặc tổng hợp được vẽ theo chủ đề chính và đều gắn “chỉ có tóm tắt”. Mô hình đề xuất: số bài trên mỗi mũi tên đếm các bài có đường đi từ biến đầu tới biến cuối trong mô hình của chính bài đó (nối thẳng hoặc qua biến trung gian); bài chỉ dùng fit làm biến điều tiết được tính là căn cứ, không tính là kiểm định. Thẻ “mới bổ sung · đợt 2” là 100 bài “đợt 3” là 251 bài thêm vào tháng 12/2026 (2019–2026, tạp chí Q1/Q2), “đợt 4” là 18 bài tìm riêng cho các mũi tên còn thiếu của mô hình đề xuất (2015–2026, Q1/Q2), “đợt 5” là 4 bài nền Q1/Q2 cho phần OI trung gian (Cable &amp; DeRue, 2002; Edwards &amp; Cable, 2009; Demir et al., 2014; Lievens et al., 2007); mã hoá mô hình từ tóm tắt. “đợt 6” là 3 bài Q1/Q2 cho biến điều tiết và chuỗi EB → P-O fit → OI (Rai &amp; Nandy, 2021; Johnson &amp; Umphress, 2019; Zagenczyk et al., 2021). Phần OI trung gian dùng ký hiệu đường của PROCESS Model 6 (Hayes): a1, a2, d21, b1, b2, c′.</footer>
+<footer class="wrap">Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mô hình chép từ tóm tắt trên OpenAlex; thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn. Hạng Q theo hiểu biết hiện có, dấu * là tạp chí cần kiểm tra trên scimagojr.com. Bài khái niệm không có mô hình nên không có thẻ; vài bài định tính hoặc tổng hợp được vẽ theo chủ đề chính và đều gắn “chỉ có tóm tắt”. Mô hình đề xuất: số bài trên mỗi mũi tên đếm các bài có đường đi từ biến đầu tới biến cuối trong mô hình của chính bài đó (nối thẳng hoặc qua biến trung gian); bài chỉ dùng fit làm biến điều tiết được tính là căn cứ, không tính là kiểm định. Thẻ “mới bổ sung · đợt 2” là 100 bài “đợt 3” là 251 bài thêm vào tháng 12/2026 (2019–2026, tạp chí Q1/Q2), “đợt 4” là 18 bài tìm riêng cho các mũi tên còn thiếu của mô hình đề xuất (2015–2026, Q1/Q2), “đợt 5” là 4 bài nền Q1/Q2 cho phần OI trung gian (Cable &amp; DeRue, 2002; Edwards &amp; Cable, 2009; Demir et al., 2014; Lievens et al., 2007); mã hoá mô hình từ tóm tắt. “đợt 6” là 3 bài Q1/Q2 cho biến điều tiết và chuỗi EB → P-O fit → OI (Rai &amp; Nandy, 2021; Johnson &amp; Umphress, 2019; Zagenczyk et al., 2021). “đợt 7” là 2 bài Q1 cho H2 (Straatmann et al., 2020; Schneider et al., 2026). Ký hiệu đường theo PROCESS Model 6 (Hayes): a1, a2, d21, b1, b2, c′.</footer>
 <script>
 const DATA=/*DATA*/;
 {
-const C=DATA.cards,PM=DATA.pm,DVS=['OCB','CWB','UPB'],AUD={nv:'Nhân viên',uv:'Ứng viên',dn:'Doanh nghiệp'};
+const C=DATA.cards,PM=DATA.pm,AUD={nv:'Nhân viên',uv:'Ứng viên',dn:'Doanh nghiệp'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const F={lane:'',q:'',a:'',dv:'OCB',oi:'A'};let LN=DATA.lanes.OCB;
+const F={lane:'',q:'',a:''};let LN=DATA.lanes.FIN;
 function wrap(t,maxw,fs){const cw=fs*.55,L=[];let cur='';for(const w of String(t).split(/\s+/)){const nx=cur?cur+' '+w:w;if(nx.length*cw>maxw&&cur){L.push(cur);cur=w}else cur=nx}if(cur)L.push(cur);return L}
 function fit(t,maxw,big){for(let fs=big;fs>=9.5;fs-=.5){const L=wrap(t,maxw,fs);if(L.length<=3&&L.every(l=>l.length*fs*.55<=maxw+2))return[L,fs]}return[wrap(t,maxw,9.5),9.5]}
 function layers(md){const ns=[...new Set(md.e.flat())],lay={};ns.forEach(n=>lay[n]=0);
@@ -180,7 +186,7 @@ function draw(md,W,H){const cols=layers(md),nl=cols.length,maxn=Math.max(...cols
  return`<svg viewBox="0 ${y0.toFixed(1)} ${W} ${(y1-y0).toFixed(1)}" width="${W}" height="${(y1-y0).toFixed(0)}" role="img" aria-label="${esc(md.e.map(([a,b])=>md.v[a][0]+' → '+md.v[b][0]).join('; '))}"><defs>${mk('ak','var(--ink)')}${mk('ar','var(--red)')}${mk('am','#2b6cb0')}</defs>${s}${lab}</svg>`}
 function relText(md){const g=new Map();for(const[a,b] of md.e){if(!g.has(a))g.set(a,[]);g.get(a).push(md.v[b][0])}
  return [...g].map(([a,bs])=>`<li>${esc(md.v[a][0])} → ${esc(bs.join(', '))}</li>`).join('')}
-function card(c,ln,sup){const tags=LN.filter(l=>l.k.startsWith('H')&&(c.d.includes(l.k)||c.s.includes(l.k))).map(l=>`<button class="${c.d.includes(l.k)?'':'s'}" data-l="${l.k}" title="${esc(l.t)}">${l.k} · ${c.d.includes(l.k)?'kiểm định':'căn cứ'}</button>`).join('');
+function card(c,ln,sup){const tags=LN.filter(l=>/^[HK]/.test(l.k)&&(c.d.includes(l.k)||c.s.includes(l.k))).map(l=>`<button class="${c.d.includes(l.k)?'':'s'}" data-l="${l.k}" title="${esc(l.t)}">${l.k} · ${c.d.includes(l.k)?'kiểm định':'căn cứ'}</button>`).join('');
  return`<article class="card${sup?' sup':''}" data-i="${c.i}" data-l="${ln?ln.k:''}"><div class="fig"></div><p class="cap">${esc(c.cap)}</p><p class="ttl">${esc(c.t)}</p>
  <div class="rel"><b>Nghiên cứu mối quan hệ</b><ul>${relText(c)}</ul>${c.m.length?`<p class="md">Điều tiết: ${c.m.map(m=>`${esc(c.v[m[0]][0])} (${esc(c.v[m[1]][0])} → ${esc(c.v[m[2]][0])})`).join('; ')}</p>`:''}</div>
  ${tags?`<div class="hs">${tags}</div>`:''}<p class="meta">${esc(c.j)} · ${esc(c.Q)} · <a href="https://doi.org/${esc(c.doi)}">DOI</a>${c.a?' · '+AUD[c.a]:''}${c.q==='t'?' · <span class="warn">chỉ có tóm tắt</span>':''}${c.lib===1?' · bài nền':c.lib===2?' · <span class="new">mới bổ sung · đợt '+c.b+'</span>':''}</p></article>`}
@@ -190,162 +196,88 @@ function render(){const bd=document.getElementById('board');let h='',shown=new S
   const dir=C.filter(c=>match(c)&&(F.lane?c.d.includes(ln.k):c.p===ln.k&&!c.ps)),sup=C.filter(c=>match(c)&&(F.lane?c.s.includes(ln.k)&&!c.d.includes(ln.k):c.p===ln.k&&c.ps));
   if(!dir.length&&!sup.length&&!F.lane)continue;dir.concat(sup).forEach(c=>shown.add(c.i));
   const nD=C.filter(c=>c.d.includes(ln.k)).length,nS=C.filter(c=>c.s.includes(ln.k)&&!c.d.includes(ln.k)).length;
-  h+=`<section class="lane" id="${ln.k.toLowerCase()}"><div class="lh"><h2 class="tag">${ln.k.startsWith('H')?ln.k+' · ':''}${esc(ln.t)}</h2><span class="n">${ln.k.startsWith('H')?`${nD} bài kiểm định · ${nS} bài làm căn cứ`:`${nD} bài`}</span></div>${ln.n?`<p class="lnote">${ln.n}</p>`:''}${!F.lane&&ln.k.startsWith('H')?'<p class="lnote">Đang xếp mỗi bài vào nhóm đầu tiên nó thuộc về. Bấm chip ở trên để xem đủ mọi bài của nhóm này.</p>':''}
+  h+=`<section class="lane" id="${ln.k.toLowerCase()}"><div class="lh"><h2 class="tag">${/^[HK]/.test(ln.k)?ln.k+' · ':''}${esc(ln.t)}</h2><span class="n">${/^[HK]/.test(ln.k)?`${nD} bài kiểm định · ${nS} bài làm căn cứ`:`${nD} bài`}</span></div>${ln.n?`<p class="lnote">${ln.n}</p>`:''}${!F.lane&&/^[HK]/.test(ln.k)?'<p class="lnote">Đang xếp mỗi bài vào nhóm đầu tiên nó thuộc về. Bấm chip ở trên để xem đủ mọi bài của nhóm này.</p>':''}
   <div class="grid">${dir.map(c=>card(c,ln,0)).join('')}${sup.map(c=>card(c,ln,1)).join('')}</div>${!dir.length&&!sup.length?'<p class="empty">Không có bài nào khớp bộ lọc.</p>':''}</section>`}
  bd.innerHTML=h||'<p class="empty">Không có bài nào khớp bộ lọc. Thử bỏ bớt từ khóa.</p>';
- document.getElementById('stat').textContent=`Đang hiện ${shown.size} / ${C.length} mô hình · ${DATA.nEb} bài EB gốc, ${DATA.nLib} bài nền và ${DATA.nNew} bài mới bổ sung (đợt 2: ${DATA.nB2}, đợt 3: ${DATA.nB3}, đợt 4: ${DATA.nB4}, đợt 5: ${DATA.nB5}, đợt 6: ${DATA.nB6}; Q1/Q2)`;figs()}
+ document.getElementById('stat').textContent=`Đang hiện ${shown.size} / ${C.length} mô hình · ${DATA.nEb} bài EB gốc, ${DATA.nLib} bài nền và ${DATA.nNew} bài mới bổ sung (đợt 2: ${DATA.nB2}, đợt 3: ${DATA.nB3}, đợt 4: ${DATA.nB4}, đợt 5: ${DATA.nB5}, đợt 6: ${DATA.nB6}, đợt 7: ${DATA.nB7}; Q1/Q2)`;figs()}
 let lastW=0;
 function figs(){const f=document.querySelector('.card .fig');if(!f)return;const W=Math.floor(f.clientWidth);if(!W)return;lastW=W;
  for(const el of document.querySelectorAll('.card')){const c=C[+el.dataset.i],ln=LN.find(l=>l.k===el.dataset.l);el.querySelector('.fig').innerHTML=draw(c,W,hlEdges(c,ln,el.classList.contains('sup')))}}
 new ResizeObserver(()=>{const f=document.querySelector('.card .fig');if(f&&Math.floor(f.clientWidth)!==lastW)figs()}).observe(document.getElementById('board'));
 const chips=document.getElementById('chips');
-const DVF={OCB:['Organizational','Citizenship','Behavior (OCB)'],CWB:['Counterproductive','Work Behavior','(CWB)'],UPB:['Unethical','Pro-organizational','Behavior (UPB)']};
-const SG={OCB:'+',CWB:'−',UPB:'+'};
 const cp=i=>C[i].cap;
-// indirect support shown when a path has no direct Q1/Q2 test
-const BR={OCB:{H5:'',H4:''},
- CWB:{H5:['Gián tiếp: EB → identification (13 bài)','và identification → CWB (9 bài)']},
- UPB:{H3:[`Cầu nối: P-O fit → identification (${PM.poOI.length} bài)`,`và identification → UPB (${PM.dv.UPB.br[0][1]} bài)`],H4:[`Cầu nối yếu: P-J fit → identification (${PM.pjOI.length} bài)`,`hoặc qua hài lòng, gắn kết → UPB`]}};
-const CTX={OCB:'Tran Huy et al. (2026, Việt Nam), Tran (2024a, 2024b, Việt Nam), Nguyen Thi Thanh Thuy & Phinaitrup (2021, khu vực công Việt Nam), Kaur et al. (2020, ngân hàng tư nhân Ấn Độ), Haerani et al. (2020, doanh nghiệp nhà nước Indonesia)',
- CWB:'Bari et al. (2020, ngân hàng Pakistan), Ma et al. (2019, tập đoàn nhà nước Trung Quốc), Hattab et al. (2022, khu vực công Indonesia); chưa bài nào ở Việt Nam',
- UPB:'Nguyen et al. (2025, ngân hàng Việt Nam: mạnh hơn ở ngân hàng tư nhân), Tran Huy et al. (2026, Việt Nam), Gigol (2021, sở hữu nhà nước), Kim et al. (2021, công chức Hàn Quốc), Miao et al. (2019, cơ quan nhà nước Trung Quốc)'};
-function paths(dv){const X=PM.dv[dv];return[
- {k:'H1',a:'EB',b:'P-O fit',sg:'+',L:PM.H1},{k:'H2',a:'EB',b:'P-J fit',sg:'+',L:PM.H2},
- {k:'H3',a:'P-O fit',b:dv,sg:SG[dv],L:X.H3,nd:X.H3d},{k:'H4',a:'P-J fit',b:dv,sg:SG[dv],L:X.H4,nd:X.H4d},
- {k:'H5',a:'EB',b:dv,sg:SG[dv],L:X.H5}]}
 function cites(L,n){const t=L.slice(0,n).map(cp);if(L.length>n)t.push(`+${L.length-n} bài khác`);return t}
-function drawModel(dv,W){const P=Object.fromEntries(paths(dv).map(p=>[p.k,p])),wide=W>=760,br=BR[dv]||{};
- const mk=`<marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker><marker id="pd" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker>`;
- const box=(cx,cy,w,h,L,fs)=>`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/>`+L.map((l,j)=>`<text x="${cx}" y="${cy+(j-(L.length-1)/2)*fs*1.25+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--ink)">${esc(l)}</text>`).join('');
- const ar=(x1,y1,x2,y2)=>`<path d="M${x1},${y1}L${x2},${y2}" stroke="var(--ink)" stroke-width="2" marker-end="url(#pa)"/>`;
- const tg=(x,y,t,fs)=>{const w=t.length*fs*.6+12;return`<rect x="${x-w/2}" y="${y-fs*.8}" width="${w}" height="${fs*1.6}" rx="3" fill="var(--tab)"/><text x="${x}" y="${y+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--tabink)">${esc(t)}</text>`};
- const ct=(x,y,anc,p,dir)=>{let L=p.L.length?cites(p.L,3):['Chưa có bài Q1/Q2 kiểm định'],g=[];if(!p.L.length&&br[p.k])g=br[p.k];
-  const lines=L.map(t=>[t,'r']).concat(g.map(t=>[t,'g'])),lh=19,y0=dir<0?y-(lines.length-1)*lh:y;
-  return lines.map(([t,c],j)=>`<text class="ct" x="${x}" y="${y0+j*lh}" text-anchor="${anc}" font-size="${c==='g'?13.5:16}" ${c==='g'?'fill="var(--mute)" font-style="italic"':'fill="var(--red)"'}${!p.L.length&&c==='r'?' font-style="italic"':''}>${esc(t)}</text>`).join('')};
- if(wide){const D=DVF[dv];let s='';
-  s+=`<rect x="8" y="8" width="984" height="512" fill="none" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="7 5"/>`;
-  s+=`<path d="M214,236L372,146L628,146L786,236" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#pd)"/><path d="M214,284L372,374L628,374L786,284" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#pd)"/>`;
-  s+=ar(200,218,383,104)+ar(200,302,383,416)+ar(617,104,800,218)+ar(617,416,800,302)+ar(232,260,768,260);
-  s+=box(130,260,200,86,['Employer','Branding (EB)'],18)+box(500,90,230,70,['Person–Organization','Fit (P-O fit)'],17)+box(500,430,230,70,['Person–Job','Fit (P-J fit)'],17)+box(870,260,210,86,D,16);
-  s+=tg(292,160,'H1 (+)',14)+tg(292,360,'H2 (+)',14)+tg(708,160,`H3 (${SG[dv]})`,14)+tg(708,360,`H4 (${SG[dv]})`,14)+tg(330,260,`H5 (${SG[dv]})`,14);
-  s+=`<text x="500" y="168" text-anchor="middle" font-size="13.5" fill="var(--mute)">H6a: EB → P-O fit → ${dv} (trung gian)</text><text x="500" y="362" text-anchor="middle" font-size="13.5" fill="var(--mute)">H6b: EB → P-J fit → ${dv} (trung gian)</text>`;
-  s+=ct(276,138,'end',P.H1,-1)+ct(276,398,'end',P.H2,1)+ct(724,138,'start',P.H3,-1)+ct(724,398,'start',P.H4,1)+ct(560,244,'middle',P.H5,-1);
-  s+=`<rect x="250" y="500" width="500" height="34" fill="var(--card)" stroke="var(--mute)" stroke-dasharray="7 5"/><text x="500" y="522" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">H7 · MGA: ngân hàng nhà nước vs ngân hàng tư nhân</text>`;
-  return`<svg viewBox="0 0 1000 540" role="img" aria-label="Mô hình đề xuất: EB tác động tới P-O fit và P-J fit, hai loại fit tác động tới ${dv}, EB tác động trực tiếp tới ${dv}; so sánh ngân hàng nhà nước và tư nhân">${mk}${s}</svg>`}
- let s='';const n=k=>P[k].L.length;
- s+=`<rect x="4" y="4" width="352" height="446" fill="none" stroke="var(--mute)" stroke-dasharray="6 4"/>`;
- s+=ar(140,74,96,186)+ar(220,74,264,186)+ar(96,254,146,364)+ar(264,254,214,364)+ar(180,74,180,364);
- s+=box(180,44,200,58,['Employer Branding','(EB)'],14)+box(88,220,150,64,['P-O fit'],15)+box(272,220,150,64,['P-J fit'],15)+box(180,396,220,60,DVF[dv],12.5);
- const t2=(x,y,k)=>tg(x,y,`${k} · ${n(k)} bài`,11.5);
- s+=t2(92,128,'H1')+t2(268,128,'H2')+t2(92,306,'H3')+t2(268,306,'H4')+t2(180,300,'H5');
- s+=`<text x="180" y="474" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">H7 · MGA: NH nhà nước vs NH tư nhân</text>`;
- return`<svg viewBox="0 0 360 484" style="max-width:460px" role="img" aria-label="Mô hình đề xuất: EB tới P-O fit và P-J fit, tới ${dv}">${mk}${s}</svg>`}
-function renderModel(){const dv=F.dv,X=PM.dv[dv],br=BR[dv]||{};
- document.getElementById('dvsel').innerHTML=DVS.map(k=>`<button data-v="${k}" aria-pressed="${k===dv}">${k}${k==='OCB'?' · khuyến nghị':''}</button>`).join('');
- document.getElementById('pmlead').innerHTML=`EB → P-O fit &amp; P-J fit → <b>${dv}</b>, kiểm định riêng cho ngân hàng nhà nước và ngân hàng tư nhân. Chữ đỏ cạnh mỗi mũi tên là bài Q1/Q2 đã kiểm định đúng đường đó (ưu tiên Q1 và bài mới). Đổi biến phụ thuộc thì hình, căn cứ và các nhóm thẻ bên dưới đổi theo.`;
- const fg=document.getElementById('pmfig');fg.innerHTML=drawModel(dv,fg.clientWidth||1000);
- const li=paths(dv).map(p=>{const z=!p.L.length;return`<li class="${z||p.L.length===1?'gap':''}"><span class="hk">${p.k} (${p.sg})</span> ${esc(p.a)} → ${esc(p.b)} · <span class="cnt${z?' z':''}">${z?'chưa có bài Q1/Q2 kiểm định':p.L.length+' bài kiểm định'+(p.nd!=null&&p.nd!==p.L.length?` (${p.nd} nối thẳng)`:'')}</span>${p.L.length?`<span class="ci">${esc(cites(p.L,10).join('; '))}</span>`:''}${z&&br[p.k]?`<span class="br">${esc(br[p.k].join(' '))}</span>`:''}<button data-l="${p.k}">Xem mô hình các bài ${p.k}</button></li>`}).join('');
- const med=['a','b'].map((s,j)=>{const f=j?'P-J fit':'P-O fit',L=X['H6'+s],up=j?'H2 + H4':'H1 + H3';return`<li class="gap"><span class="hk">H6${s}</span> EB → ${f} → ${dv} (trung gian) · <span class="cnt z">${L.length?L.length+' bài':'chưa bài nào kiểm định trọn chuỗi'}</span><span class="br">Căn cứ ghép từ ${up}. Đây là đóng góp chính của đề tài.</span></li>`}).join('');
- const mga=`<li><span class="hk">H7</span> Các đường H1–H6 khác nhau giữa ngân hàng nhà nước và ngân hàng tư nhân (phân tích đa nhóm) · <span class="cnt">bối cảnh gần nhất</span><span class="br">${esc(CTX[dv])}</span></li>`;
- document.getElementById('hyp').innerHTML=li+med+mga;
- const rows=[['Số bài có biến này trong kho',k=>PM.dv[k].n],['H3 P-O fit → biến phụ thuộc',k=>PM.dv[k].H3.length+(PM.dv[k].H3d!==PM.dv[k].H3.length?` (${PM.dv[k].H3d} nối thẳng)`:'')],['H4 P-J fit → biến phụ thuộc',k=>PM.dv[k].H4.length+(PM.dv[k].H4d!==PM.dv[k].H4.length?` (${PM.dv[k].H4d} nối thẳng)`:'')],['H5 EB → biến phụ thuộc',k=>PM.dv[k].H5.length],
-  ['Đường gián tiếp mạnh nhất trong kho',k=>PM.dv[k].br.slice().sort((a,b)=>b[1]-a[1]).slice(0,2).map(([m,c])=>({OI:'identification',ENG:'gắn kết',JS:'hài lòng',COM:'cam kết',PC:'hợp đồng tâm lý'}[m])+' → '+k+': '+c+' bài').join('; ')],
-  ['Bối cảnh Việt Nam, ngân hàng, khu vực công',k=>({OCB:'Tốt: 4 bài ở Việt Nam, 1 ngân hàng tư nhân, 1 DNNN',CWB:'Yếu: 1 ngân hàng, 1 DNNN, chưa có Việt Nam',UPB:'Tốt: ngân hàng Việt Nam (so sánh nhà nước – tư nhân), sở hữu nhà nước, khu vực công'})[k]],
-  ['Đo lường',k=>({OCB:'Thang quen thuộc (Lee & Allen, 2002); tự báo cáo ít nhạy cảm',CWB:'Nhạy cảm, dễ bị khai thấp; ngân hàng kiểm soát chặt nên phương sai nhỏ',UPB:'Nhạy cảm nhất (Umphress et al., 2010, 6 mục); rủi ro thiên lệch mong muốn xã hội cao'})[k]],
-  ['Độ mới',k=>({OCB:'Thấp: fit → OCB đã nhiều bài; mới ở chỗ đặt EB trước fit',CWB:'Trung bình',UPB:'Cao: chưa có bài fit → UPB nào'})[k]],
-  ['Đánh giá',k=>({OCB:'An toàn nhất, mọi đường đều có bài làm căn cứ',CWB:'Yếu nhất: thiếu H5, H3 chỉ có bài Q2',UPB:'Mới nhất nhưng H3, H4 phải dựa vào lập luận gián tiếp'})[k]]];
- const zc=v=>/^0\b/.test(String(v))?' z':'';
- document.getElementById('cmp').innerHTML=`<colgroup><col>${DVS.map(k=>`<col class="${k===dv?'on':''}">`).join('')}</colgroup><thead><tr><th scope="col">Tiêu chí</th>${DVS.map(k=>`<th scope="col">${k}</th>`).join('')}</tr></thead><tbody>`+rows.map(([h,f],i)=>`<tr><th scope="row">${h}</th>${DVS.map(k=>{const v=f(k);return`<td class="${i<4?'num':''}${zc(v)}">${esc(v)}</td>`}).join('')}</tr>`).join('')+'</tbody>';
- document.getElementById('rec').innerHTML=`<b>Khuyến nghị: chọn OCB.</b> Đây là phương án duy nhất mà mọi mũi tên (trừ H2, giống nhau ở cả ba phương án) đều có bài Q1/Q2 kiểm định, có bài ở Việt Nam và ở ngân hàng, và có sẵn 6 bài đo cả P-O fit lẫn P-J fit trong cùng mô hình. Phần mới của đề tài là chuỗi EB → fit → OCB (H6a, H6b) và phân tích đa nhóm (H7), chưa bài nào làm. UPB là phương án thay thế nếu muốn đề tài mới hơn: Nguyen et al. (2025) đã cho thấy khác biệt nhà nước – tư nhân ở ngân hàng Việt Nam, nhưng H3, H4 chưa có bài kiểm định và UPB khó đo trung thực ở ngân hàng. CWB không nên chọn: thiếu H5 và chỉ có bài Q2 cho H3.`}
-// OI as mediator: serial (A: EB → P-O fit → OI → OCB & UPB) vs parallel (B: EB → P-O fit & OI → OCB & UPB).
-// role per structure: 1 = hypothesised path, 2 = estimated as control (dashed), 0 = not in the model
-function oiPaths(){return[
- {k:'a1',a:'EB',b:'P-O fit',L:PM.H1,A:1,B:1},
- {k:'a2',a:'EB',b:'OI',L:PM.ebOI,A:2,B:1},
- {k:'d21',a:'P-O fit',b:'OI',L:PM.poOI,A:1,B:0},
- {k:'b1',dv:'OCB',a:'P-O fit',b:'OCB',L:PM.dv.OCB.po,A:2,B:1},
- {k:'b1',dv:'UPB',a:'P-O fit',b:'UPB',L:PM.dv.UPB.po,A:2,B:1},
- {k:'b2',dv:'OCB',a:'OI',b:'OCB',L:PM.dv.OCB.oi,A:1,B:1},
- {k:'b2',dv:'UPB',a:'OI',b:'UPB',L:PM.dv.UPB.oi,A:1,B:1}]}
-const OIH={A:[['H1','a1'],['H2','d21'],['H3a','b2','OCB'],['H3b','b2','UPB']],
- B:[['H1','a1'],['H2','a2'],['H3a','b1','OCB'],['H3b','b1','UPB'],['H4a','b2','OCB'],['H4b','b2','UPB']]};
-function oiFind(k,dv){return oiPaths().find(p=>p.k===k&&(!dv||p.dv===dv))}
-function drawOI(m,W){const P=oiPaths(),wide=W>=760;
+// final model: serial mediation EB → P-O fit → OI → OCB & UPB; r 1 = hypothesised path, 2 = estimated as control (dashed)
+function fpaths(){return[
+ {k:'a1',a:'EB',b:'P-O fit',L:PM.H1,r:1},{k:'a2',a:'EB',b:'OI',L:PM.ebOI,r:2},{k:'d21',a:'P-O fit',b:'OI',L:PM.poOI,r:1},
+ {k:'b1',dv:'OCB',a:'P-O fit',b:'OCB',L:PM.po.OCB,r:2},{k:'b1',dv:'UPB',a:'P-O fit',b:'UPB',L:PM.po.UPB,r:2},
+ {k:'b2',dv:'OCB',a:'OI',b:'OCB',L:PM.oi.OCB,r:1},{k:'b2',dv:'UPB',a:'OI',b:'UPB',L:PM.oi.UPB,r:1}]}
+function drawFinal(W){const P=fpaths(),wide=W>=760;
  const mk=`<marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker><marker id="od" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker>`;
  const box=(cx,cy,w,h,L,fs,hi)=>`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" fill="var(--card)" stroke="${hi?'var(--red)':'var(--ink)'}" stroke-width="${hi?2.4:1.6}"/>`+L.map((l,j)=>`<text x="${cx}" y="${cy+(j-(L.length-1)/2)*fs*1.25+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--ink)">${esc(l)}</text>`).join('');
- const ln=(p,[x1,y1,x2,y2])=>{const r=p[m];if(!r)return'';return r===1?`<path d="M${x1},${y1}L${x2},${y2}" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#oa)"/>`:`<path d="M${x1},${y1}L${x2},${y2}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#od)"/>`};
- const tag=(p,x,y,fs,short)=>{if(!p[m])return'';const n=p.L.length,t=short?`${p.k} · ${n}`:`${p.k} · ${n} bài`,w=t.length*fs*.6+12,z=!n,ctl=p[m]===2;
+ const ln=(p,[x1,y1,x2,y2])=>p.r===1?`<path d="M${x1},${y1}L${x2},${y2}" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#oa)"/>`:`<path d="M${x1},${y1}L${x2},${y2}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#od)"/>`;
+ const tag=(p,x,y,fs,short)=>{const n=p.L.length,t=short?`${p.k} · ${n}`:`${p.k} · ${n} bài`,w=t.length*fs*.6+12,z=!n,ctl=p.r===2;
   return`<rect x="${x-w/2}" y="${y-fs*.8}" width="${w}" height="${fs*1.6}" rx="3" fill="${z?'var(--red)':ctl?'var(--card)':'var(--tab)'}" stroke="${ctl&&!z?'var(--mute)':'none'}"/><text x="${x}" y="${y+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${z?'#fff':ctl?'var(--mute)':'var(--tabink)'}">${esc(t)}</text>`};
- const ct=(p,x,y,anc,dir,head)=>{if(!p[m])return'';let L=p.L.length?cites(p.L,2):['chưa có bài Q1/Q2'];if(head)L=[head].concat(L);const lh=18,y0=dir<0?y-(L.length-1)*lh:y;
+ const ct=(p,x,y,anc,dir,head)=>{let L=p.L.length?cites(p.L,2):['chưa có bài Q1/Q2'];if(head)L=[head].concat(L);const lh=18,y0=dir<0?y-(L.length-1)*lh:y;
   return L.map((t,j)=>`<text class="ct" x="${x}" y="${y0+j*lh}" text-anchor="${anc}" font-size="${head&&!j?13:15}" ${head&&!j?'fill="var(--mute)"':'fill="var(--red)"'}${!p.L.length&&j===L.length-1?' font-style="italic"':''}>${esc(t)}</text>`).join('')};
  const [a1,a2,d,b1o,b1u,b2o,b2u]=P;
- if(wide){let s=`<rect x="8" y="8" width="984" height="684" fill="none" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="7 5"/>`;
+ if(wide){let s=`<rect x="8" y="8" width="984" height="584" fill="none" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="7 5"/>`;
   s+=ln(a1,[210,250,325,142])+ln(a2,[210,310,325,418])+ln(d,[430,143,430,415])+ln(b1o,[535,108,758,152])+ln(b1u,[535,132,758,370])+ln(b2o,[535,428,758,192])+ln(b2u,[535,452,758,412]);
-  s+=box(115,280,190,84,['Employer','Branding (EB)'],18)+box(430,110,210,66,['Person–Organization','Fit (P-O fit)'],16,m==='A')+box(430,450,210,66,['Organizational','Identification (OI)'],16,1)+box(870,165,220,76,['Organizational','Citizenship (OCB)'],16)+box(870,395,220,76,['Unethical Pro-org.','Behavior (UPB)'],16);
-  s+=tag(a1,268,196,14)+tag(a2,268,364,14)+tag(d,430,262,14)+tag(b1o,646,130,14)+tag(b1u,608,214,14)+tag(b2o,608,346,14)+tag(b2u,590,442,14);
-  s+=ct(a1,252,150,'end',-1)+ct(a2,252,410,'end',1)+(m==='A'?ct(d,414,300,'end',1):'')+ct(b1o,646,100,'middle',-1);
-  s+=ct(b2o,870,226,'middle',1,'b2 · OI → OCB:')+ct(b1u,870,300,'middle',1,'b1 · P-O fit → UPB:')+ct(b2u,870,458,'middle',1,'b2 · OI → UPB:');
-  s+=modsOI();
-  const cap=m==='A'?['Gián tiếp chính (H4a, H4b): EB → P-O fit → OI → OCB / UPB = a1 × d21 × b2','Nét đứt: a2, b1 và EB → OCB/UPB (c′) vẫn được ước lượng để kiểm soát; nếu d21 = 0 mô hình trở về B']:['Gián tiếp (H5, H6): EB → P-O fit → OCB / UPB = a1 × b1 · EB → OI → OCB / UPB = a2 × b2','Không có đường P-O fit → OI: hai cơ chế được coi là độc lập'];
-  s+=cap.map((t,j)=>`<text x="500" y="${656+j*22}" text-anchor="middle" font-size="13.5" fill="${j?'var(--mute)':'var(--ink)'}" font-weight="${j?400:700}">${esc(t)}</text>`).join('');
-  return`<svg viewBox="0 0 1000 700" role="img" aria-label="${m==='A'?'Mô hình nối tiếp: EB tới P-O fit, P-O fit tới OI, OI tới OCB và UPB':'Mô hình song song: EB tới P-O fit và OI, cả hai tới OCB và UPB'}">${mk}${s}</svg>`}
- let s=`<rect x="4" y="4" width="352" height="452" fill="none" stroke="var(--mute)" stroke-dasharray="6 4"/>`;
+  s+=box(115,280,190,84,['Employer','Branding (EB)'],18)+box(430,110,210,66,['Person–Organization','Fit (P-O fit)'],16,1)+box(430,450,210,66,['Organizational','Identification (OI)'],16,1)+box(870,165,220,76,['Organizational','Citizenship (OCB)'],16)+box(870,395,220,76,['Unethical Pro-org.','Behavior (UPB)'],16);
+  s+=tag(a1,268,196,14)+tag(a2,268,364,14)+tag(d,430,262,14)+tag(b1o,646,130,14)+tag(b1u,608,214,14)+tag(b2o,608,346,14)+tag(b2u,646,432,14);
+  s+=ct(a1,252,150,'end',-1)+ct(a2,252,410,'end',1)+ct(d,414,300,'end',1)+ct(b1o,646,100,'middle',-1)+ct(b2u,646,470,'middle',1);
+  s+=ct(b2o,870,226,'middle',1,'b2 · OI → OCB:')+ct(b1u,870,300,'middle',1,'b1 · P-O fit → UPB:');
+  const cap=['Gián tiếp chính (H4a, H4b): EB → P-O fit → OI → OCB / UPB = a1 × d21 × b2','Nét đứt: a2, b1 và EB → OCB/UPB (c′) vẫn được ước lượng để kiểm soát · H5: so sánh ngân hàng nhà nước và tư nhân (MGA)'];
+  s+=cap.map((t,j)=>`<text x="500" y="${556+j*22}" text-anchor="middle" font-size="13.5" fill="${j?'var(--mute)':'var(--ink)'}" font-weight="${j?400:700}">${esc(t)}</text>`).join('');
+  return`<svg viewBox="0 0 1000 600" role="img" aria-label="Mô hình nghiên cứu: EB tới P-O fit, P-O fit tới OI, OI tới OCB và UPB; đường kiểm soát EB tới OI, P-O fit tới OCB và UPB">${mk}${s}</svg>`}
+ let s=`<rect x="4" y="4" width="352" height="422" fill="none" stroke="var(--mute)" stroke-dasharray="6 4"/>`;
  s+=ln(a1,[150,66,104,140])+ln(a2,[210,66,256,140])+ln(d,[162,172,196,172])+ln(b1o,[90,200,90,290])+ln(b1u,[120,200,244,290])+ln(b2o,[240,200,116,290])+ln(b2u,[270,200,270,290]);
- s+=box(180,40,190,50,['EB'],16)+box(90,172,140,54,['P-O fit'],15,m==='A')+box(270,172,140,54,['OI'],15,1)+box(90,320,140,56,['OCB'],15)+box(270,320,140,56,['UPB'],15);
+ s+=box(180,40,190,50,['EB'],16)+box(90,172,140,54,['P-O fit'],15,1)+box(270,172,140,54,['OI'],15,1)+box(90,320,140,56,['OCB'],15)+box(270,320,140,56,['UPB'],15);
  s+=tag(a1,112,102,11.5,1)+tag(a2,248,102,11.5,1)+tag(d,180,150,11.5,1)+tag(b1o,62,246,11.5,1)+tag(b1u,150,226,11.5,1)+tag(b2o,210,266,11.5,1)+tag(b2u,298,246,11.5,1);
- s+=`<text x="180" y="376" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${m==='A'?'Chính: a1 × d21 × b2':'Chính: a1 × b1 và a2 × b2'}</text><text x="180" y="394" text-anchor="middle" font-size="11.5" fill="var(--mute)">Số trên mũi tên = số bài Q1/Q2</text><text x="180" y="420" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6cb0">W1 Moral identity (−), W2 Áp lực chỉ tiêu (+)</text><text x="180" y="438" text-anchor="middle" font-size="11.5" fill="#2b6cb0">điều tiết b2: OI → UPB</text>`;
- return`<svg viewBox="0 0 360 460" style="max-width:460px" role="img" aria-label="${m==='A'?'Mô hình nối tiếp EB, P-O fit, OI, OCB và UPB':'Mô hình song song EB, P-O fit và OI, OCB và UPB'}">${mk}${s}</svg>`}
-// suggested moderators of b2 (OI → UPB); W.d = moderates an identification → UPB path, W.o = moderates another antecedent of UPB
-const WM=[{k:'MI',w:'W1',n:'Moral identity',vn:'bản sắc đạo đức',sg:'−',on:1,p:'b2 · OI → UPB',why:'Người coi đạo đức là phần cốt lõi của bản thân khó tự bào chữa cho hành vi phi đạo đức, nên OI cao ít chuyển thành UPB. Biến cá nhân, thang đo 10 mục (Aquino &amp; Reed, 2002).',v:'Khuyến nghị chính'},
- {k:'PP',w:'W2',n:'Áp lực chỉ tiêu',vn:'performance pressure',sg:'+',on:1,p:'b2 · OI → UPB',why:'Áp lực doanh số và cạnh tranh khiến người gắn bó với ngân hàng dễ “phá luật vì ngân hàng”. Hợp bối cảnh ngân hàng và có thể khác giữa ngân hàng nhà nước và tư nhân, nên nối được với MGA.',v:'Tuỳ chọn, hợp ngân hàng'},
- {k:'EL',w:'',n:'Lãnh đạo / bầu không khí đạo đức',vn:'ethical leadership, ethical climate',sg:'−',p:'b2 · OI → UPB (và EB/POS → OI)',why:'Thay thế cho W2 nếu muốn biến bối cảnh theo hướng làm yếu. Baek &amp; Han (2026) kiểm định đúng OI × ethical leadership → UPB.',v:'Phương án thay W2'},
- {k:'PRB',w:'',n:'Niềm tin có đi có lại',vn:'positive reciprocity beliefs',sg:'+',p:'b2 · OI → UPB',why:'Bài gốc của UPB (Umphress et al., 2010), nhưng đã cũ và ít bài lặp lại.',v:'Không ưu tiên'},
- {k:'CL',w:'',n:'Độ rõ của thương hiệu tuyển dụng / thâm niên',vn:'employer brand clarity, tenure',sg:'+',p:'a1 · EB → P-O fit',why:'Chưa có bài Q1/Q2 kiểm định điều tiết đúng đường EB → P-O fit. Ghielen et al. (2020) chỉ điều tiết P-O fit → sức hút nhà tuyển dụng. Nửa đầu mô hình đã có MGA nhà nước – tư nhân.',v:'Không khuyến nghị'}];
-const wn=x=>x.d.length+x.o.length;
-function modsOI(){const B='#2b6cb0',bx=(cx,cy,w,L)=>`<rect x="${cx-w/2}" y="${cy-28}" width="${w}" height="56" fill="var(--card)" stroke="${B}" stroke-width="1.6" stroke-dasharray="6 4"/>`+L.map((l,j)=>`<text x="${cx}" y="${cy+(j-(L.length-1)/2)*19+5}" text-anchor="middle" font-size="${j?13:15}" font-weight="${j?400:700}" fill="${B}">${esc(l)}</text>`).join('');
- const ar=(x1,y1,x2,y2)=>`<path d="M${x1},${y1}L${x2},${y2}" stroke="${B}" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#om)"/>`;
- const tg=(x,y,t)=>{const w=t.length*13*.6+12;return`<rect x="${x-w/2}" y="${y-10}" width="${w}" height="20" rx="3" fill="${B}"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${esc(t)}</text>`};
- const [mi,pp]=[PM.W.MI,PM.W.PP];
- return`<marker id="om" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0L10,5L0,10z" fill="${B}"/></marker>`+ar(590,582,660,432)+ar(782,582,722,421)+bx(570,610,210,['W1 · Moral identity','(bản sắc đạo đức)'])+bx(805,610,230,['W2 · Áp lực chỉ tiêu','(performance pressure, tuỳ chọn)'])+tg(625,506,`W1 (−) · ${wn(mi)} bài`)+tg(760,536,`W2 (+) · ${wn(pp)} bài`)+
-  `<text class="ct" x="455" y="604" text-anchor="end" font-size="14" fill="var(--red)">${esc(cp(mi.d[0]))}</text><text class="ct" x="455" y="622" text-anchor="end" font-size="14" fill="var(--red)">${esc(cp(mi.d[1]))}</text>`}
-function renderOI(){const m=F.oi,P=oiPaths(),n=k=>oiFind(...k).L.length;
- document.getElementById('oisel').innerHTML=[['A','A · Nối tiếp (khuyến nghị)'],['B','B · Song song']].map(([k,t])=>`<button data-v="${k}" aria-pressed="${k===m}">${t}</button>`).join('');
- document.getElementById('oilead').innerHTML=`Hai cách đặt <b>OI</b> sau EB, với hai biến phụ thuộc <b>OCB</b> và <b>UPB</b>. A: P-O fit dẫn tới OI rồi mới tới hành vi. B: P-O fit và OI là hai trung gian độc lập. Số trên mũi tên là số bài Q1/Q2 trong kho có đúng đường đó; chữ đỏ là bài tiêu biểu. Ô đỏ = chưa có bài Q1/Q2. Khung xanh nét đứt là biến điều tiết gợi ý cho nhánh OI → UPB (W1 khuyến nghị, W2 tuỳ chọn).`;
- const fg=document.getElementById('oifig');fg.innerHTML=drawOI(m,fg.clientWidth||1000);
- const li=OIH[m].map(([h,k,dv])=>{const p=oiFind(k,dv),z=!p.L.length;return`<li class="${z||p.L.length<3?'gap':''}"><span class="hk">${h} (+)</span> ${esc(p.a)} → ${esc(p.b)} <span class="rl">${p.k}</span> · <span class="cnt${z?' z':''}">${z?'chưa có bài Q1/Q2 kiểm định':p.L.length+' bài'}</span>${p.L.length?`<span class="ci">${esc(cites(p.L,9).join('; '))}</span>`:''}${z?`<span class="br">Không có bài nào nối thẳng P-O fit với UPB; chỉ có lập luận qua OI (${PM.dv.UPB.oi.length} bài OI → UPB).</span>`:''}</li>`}).join('');
- const ind=m==='A'?['a','b'].map((x,j)=>{const dv=j?'UPB':'OCB';return`<li class="gap"><span class="hk">H4${x}</span> EB → P-O fit → OI → ${dv} (nối tiếp, a1 × d21 × b2) · <span class="cnt">${PM.serEB.length} bài kiểm định trọn chuỗi EB → P-O fit → OI (${esc(PM.serEB.map(cp).join('; '))}, đầu ra là ý định ở lại); chưa bài nào với ${dv}</span><span class="br">Căn cứ ghép: chuỗi fit → OI → hành vi đã có ở ${PM.ser.length} bài (${esc(PM.ser.map(cp).join('; '))}); gần nhất là Duarte &amp; Mouro (2022): CSR môi trường → P-O fit → OI → hành vi. Chuỗi EB → OI → hành vi đã có ở ${PM.ebOIx.length} bài.</span></li>`}).join('')
-  :['5','6'].map((x,j)=>`<li class="gap"><span class="hk">H${x}a, H${x}b</span> EB → ${j?'OI':'P-O fit'} → OCB / UPB (${j?'a2 × b2':'a1 × b1'}) · <span class="cnt${j?'':' z'}">${j?PM.ebOIx.length+' bài có chuỗi EB → OI → hành vi':'nhánh UPB chưa có bài Q1/Q2'}</span><span class="br">${j?esc(cites(PM.ebOIx,6).join('; ')):`Nhánh OCB dựa trên ${PM.H1.length} bài a1 và ${PM.dv.OCB.po.length} bài b1; nhánh UPB thiếu b1.`}</span></li>`).join('');
- const ctl=m==='A'?`<li><span class="hk">Kiểm soát</span> a2 EB → OI (${n(['a2'])} bài), b1 P-O fit → OCB (${n(['b1','OCB'])} bài) và → UPB (${n(['b1','UPB'])} bài), c′ EB → OCB/UPB · <span class="cnt">ước lượng nhưng không đặt giả thuyết</span><span class="br">Giữ các đường này để mô hình B nằm trong mô hình A. Bài a2: ${esc(cites(PM.ebOI,6).join('; '))}.</span></li>`:`<li><span class="hk">Cấu trúc gốc</span> EB → P-O fit &amp; OI song song · <span class="cnt">${PM.par.length} bài</span><span class="br">${esc(PM.par.map(cp).join('; '))}: cả hai đo giữ chân nhân viên, không đo hành vi.</span></li>`;
- const h0=m==='A'?5:7,wl=WM.filter(x=>x.on).map((x,j)=>{const W=PM.W[x.k];return`<li class="${j?'':'gap'}"><span class="hk">H${h0+j} (${x.sg})</span> ${x.w} ${esc(x.n)} điều tiết OI → UPB <span class="rl">${x.sg==='−'?'làm yếu':'làm mạnh'}</span> · <span class="cnt">${W.d.length} bài kiểm định đúng đường identification → UPB, ${W.o.length} bài điều tiết đường khác vào UPB${j?' · tuỳ chọn':''}</span><span class="ci">${esc(W.d.map(cp).concat(cites(W.o,4)).join('; '))}</span><span class="br">Kiểm định bằng chỉ số moderated mediation cho ${m==='A'?'a1 × d21 × b2':'a2 × b2'} ở mức ${esc(x.n)} thấp và cao.</span></li>`}).join('');
- const mga=`<li><span class="hk">${m==='A'?'H7':'H9'}</span> Các đường khác nhau giữa ngân hàng nhà nước và ngân hàng tư nhân (MGA) · <span class="cnt">bối cảnh gần nhất</span><span class="br">OI → UPB ở sở hữu nhà nước: Gigol (2021); ngân hàng Việt Nam: Nguyen et al. (2025); EB → OI ở ngân hàng: Bravo et al. (2021, Tây Ban Nha), Vo et al. (2025, Việt Nam).</span></li>`;
- document.getElementById('oihyp').innerHTML=li+ind+ctl+wl+mga;
- document.getElementById('wcmp').innerHTML=`<thead><tr><th scope="col">Biến điều tiết</th><th scope="col">Điều tiết đường</th><th scope="col">Chiều</th><th scope="col">Bài Q1/Q2</th><th scope="col">Lý do</th><th scope="col">Đánh giá</th></tr></thead><tbody>`+WM.map(x=>{const W=PM.W[x.k];return`<tr><th scope="row">${x.w?x.w+' · ':''}${esc(x.n)}<br><span style="font-weight:400;color:var(--mute)">${esc(x.vn)}</span></th><td>${esc(x.p)}</td><td class="num">${x.sg}</td><td><span class="${W.d.length?'':'z'}">${W.d.length} bài đúng đường</span>${W.d.length?': '+esc(W.d.map(cp).join('; ')):''}<br>${W.o.length} bài đường khác${W.o.length?': '+esc(cites(W.o,3).join('; ')):''}</td><td>${x.why}</td><td class="${x.on?'':''}"><b>${esc(x.v)}</b></td></tr>`}).join('')+'</tbody>';
- document.getElementById('wrec').innerHTML=`<b>Khuyến nghị: thêm W1 Moral identity vào nhánh OI → UPB; W2 Áp lực chỉ tiêu chỉ thêm nếu cỡ mẫu đủ lớn.</b> Moral identity có nhiều bài nhất (${wn(PM.W.MI)} bài Q1/Q2, trong đó ${PM.W.MI.d.length} bài kiểm định đúng đường identification → UPB) và cho thông điệp thực tiễn rõ: tuyển và đào tạo người có bản sắc đạo đức cao để giữ mặt tốt của EB (OCB) mà giảm mặt xấu (UPB). Đặt điều tiết ở b2 thì toàn bộ chuỗi a1 × d21 × b2 thành moderated mediation, ước lượng bằng PLS-SEM có biến tương tác hoặc PROCESS mô hình tự khai báo. Không nên thêm điều tiết ở nửa đầu (EB → P-O fit → OI): chưa có bài Q1/Q2 và MGA nhà nước – tư nhân đã đóng vai biến điều tiết ở đó. Mỗi biến điều tiết thêm một số hạng tương tác cho mỗi nhóm của MGA, nên với 2 nhóm cần khoảng 200–300 phiếu mỗi nhóm.`;
- const rows=[['Cấu trúc','EB → P-O fit → OI → OCB &amp; UPB','EB → P-O fit &amp; OI → OCB &amp; UPB'],
-  ['Lý thuyết','Bản sắc xã hội và tự phân loại: fit là đánh giá “giá trị của tôi giống ngân hàng”, OI là bước nhận ngân hàng thành một phần bản thân nên đi sau (Cable &amp; DeRue, 2002; Edwards &amp; Cable, 2009)','Hai cơ chế độc lập: tín hiệu và fit; bản sắc xã hội. Không giải thích vì sao fit và OI lại không liên quan'],
-  ['Đường bắt buộc phải có ý nghĩa','a1, d21, b2','a1, a2, b1, b2'],
-  ['Đường yếu nhất',`d21 P-O fit → OI: ${n(['d21'])} bài (2 bài JAP)`,`<span class="z">b1 P-O fit → UPB: 0 bài</span>`],
-  ['Bài đã kiểm định đúng cấu trúc',`${esc(PM.ser.map(cp).join('; '))} (fit → OI → đầu ra; ${esc(PM.serEB.map(cp).join('; '))} có cả EB)`,`${esc(PM.par.map(cp).join('; '))} (có EB, nhưng đầu ra là giữ chân)`],
-  ['Giải thích UPB',`Tốt: UPB đi qua OI (${PM.dv.UPB.oi.length} bài OI → UPB, gồm Umphress et al., 2010; Chen et al., 2016)`,'Yếu: phải giả định fit tự gây UPB, chưa có bài Q1/Q2'],
-  ['Câu chuyện “hai mặt”','Một chuỗi dẫn tới cả OCB và UPB: EB tốt làm nhân viên vừa giúp ngân hàng vừa sẵn sàng phá chuẩn mực vì ngân hàng','Hai nhánh tách rời, khó chỉ ra nhánh nào gây UPB'],
-  ['Rủi ro thống kê','P-O fit và OI tương quan cao: cần HTMT &lt; 0,85; chuỗi ba bước cần mẫu lớn hơn cho MGA','Thấp hơn: hai trung gian song song'],
-  ['Cách ước lượng','PROCESS Model 6 hoặc PLS-SEM đầy đủ; B nằm trong A (khi d21 = 0) nên kiểm tra được cả hai','PROCESS Model 4 với hai trung gian'],
-  ['Độ mới',`Cao: chuỗi EB → P-O fit → OI mới có ${esc(PM.serEB.map(cp).join('; '))} với ý định ở lại; chưa bài nào với OCB/UPB`,'Trung bình: lặp cấu trúc Bonkoski et al. (2026), chỉ đổi đầu ra']];
- document.getElementById('oicmp').innerHTML=`<thead><tr><th scope="col">Tiêu chí</th><th scope="col">A · Nối tiếp</th><th scope="col">B · Song song</th></tr></thead><tbody>`+rows.map(([h,a,b])=>`<tr><th scope="row">${h}</th><td class="${m==='A'?'on':''}">${a}</td><td class="${m==='B'?'on':''}">${b}</td></tr>`).join('')+'</tbody>';
- document.getElementById('oirec').innerHTML=`<b>Khuyến nghị: chọn A (nối tiếp), ước lượng như mô hình đầy đủ.</b> A có thứ tự lý thuyết rõ (fit đi trước identification) và mọi giả thuyết chính đều có bài Q1/Q2, kể cả nhánh UPB vốn không có bài fit → UPB nào. B đòi đường P-O fit → UPB mà chưa có bài kiểm định. Khi chạy, vẫn ước lượng a2, b1 và c′ rồi báo cáo ba hiệu ứng gián tiếp riêng: a1 × b1, a2 × b2 và a1 × d21 × b2. Nếu d21 không có ý nghĩa, kết quả tự trở về B, nên đề tài không mất gì. Hai điểm cần nói rõ trong bài: dữ liệu cắt ngang không chứng minh được thứ tự fit → OI, nên thu theo hai đợt hoặc so với mô hình đảo chiều; và P-J fit, nếu giữ, nên đặt song song tới OCB/UPB chứ không nối vào OI (P-J fit → OI chỉ có ${PM.pjOI.length} bài: ${esc(PM.pjOI.map(cp).join('; '))}). Nếu đổi sang CWB, cấu trúc giữ nguyên với dấu âm: OI → CWB có ${PM.dv.CWB.oi.length} bài.`}
-function applyDV(k){F.dv=k;LN=DATA.lanes[k];for(const c of C)[c.d,c.s,c.p,c.ps]=c.A[k];
- chips.innerHTML=`<button data-l="" aria-pressed="${!F.lane}">Tất cả</button>`+LN.map(l=>`<button data-l="${l.k}" aria-pressed="${F.lane===l.k}">${l.k.startsWith('H')?`<b>${l.k}</b> `:''}${esc(l.c)}</button>`).join('');renderModel()}
-let lastMW=0;new ResizeObserver(()=>{const w=document.getElementById('pmfig').clientWidth;if((w>=760)!==(lastMW>=760)){lastMW=w;renderModel();renderOI()}lastMW=w}).observe(document.getElementById('pmfig'));
-document.getElementById('dvsel').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===F.dv)return;applyDV(b.dataset.v);setLane(LN.some(l=>l.k===F.lane)?F.lane:'',0)};
+ s+=`<text x="180" y="376" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Chính: a1 × d21 × b2 · H5: MGA nhà nước – tư nhân</text><text x="180" y="396" text-anchor="middle" font-size="11.5" fill="var(--mute)">Số trên mũi tên = số bài Q1/Q2</text><text x="180" y="414" text-anchor="middle" font-size="11.5" fill="var(--mute)">Nét đứt = đường kiểm soát</text>`;
+ return`<svg viewBox="0 0 360 430" style="max-width:460px" role="img" aria-label="Mô hình nghiên cứu EB, P-O fit, OI, OCB và UPB">${mk}${s}</svg>`}
+const st=n=>n===0?['Trống','z']:n<4?['Mỏng','w']:n<10?['Có căn cứ','']:['Vững',''];
+const REV=[['Theurer, Tumasjan, Welpe & Lievens (2018)','International Journal of Management Reviews · Q1','10.1111/ijmr.12121','G2','Tổng quan 187 bài EB, dựng chuỗi giá trị EB và đề xuất hướng nghiên cứu. Truy phần hướng nghiên cứu về EB với nhân viên đang làm việc.'],
+ ['Lievens & Slaughter (2016)','Annual Review of Organizational Psychology and Organizational Behavior','10.1146/annurev-orgpsych-041015-062501','G1, G4','Tổng quan EB từ 2001, bàn riêng cơ chế trung gian và biến điều tiết của hình ảnh nhà tuyển dụng, có mục đề xuất nghiên cứu.'],
+ ['Van Vianen (2018)','Annual Review of Organizational Psychology and Organizational Behavior','10.1146/annurev-orgpsych-032117-104702','G4','Tổng quan nguyên lý của P-E fit: dùng để lập luận fit là đánh giá nhận thức đi trước thái độ.'],
+ ['Ashforth, Harrison & Corley (2008)','Journal of Management · Q1','10.1177/0149206308316059','G4','Bốn câu hỏi nền về identification, trong đó có identification hình thành thế nào: cơ sở cho thứ tự P-O fit → OI.'],
+ ['Conroy, Henle, Shore & Stelman (2017)','Journal of Organizational Behavior · Q1','10.1002/job.2164','G3','Tổng quan mặt tối của OI: OI cao có thể dẫn tới hành vi phi đạo đức. Căn cứ để nối EB với UPB qua OI.'],
+ ['Mishra, Ghosh & Sharma (2022)','Journal of Business Ethics · Q1','10.1007/s10551-021-04764-w','G3, G5','Tổng quan hệ thống UPB và chương trình nghiên cứu tiếp theo. Tìm trong phần chương trình nghiên cứu các đề xuất về tiền tố cấp tổ chức, thực tiễn nhân sự và bối cảnh văn hoá.'],
+ ['Ahmad, Nejati, Farr-Wharton & Bentley (2024)','Journal of Leadership & Organizational Studies','10.1177/15480518241265399','G5','Tổng quan lãnh đạo và UPB, có phân tích bối cảnh và thiết kế nghiên cứu: lấy tỷ lệ bài cắt ngang và phân bố quốc gia trong bài này để lập luận cho G5.'],
+ ['Li (2023); Dadaboyev et al. (2023)','Ethics & Behavior; Baltic Journal of Management','10.1080/10508422.2023.2219356','G6','Hai phân tích gộp OI → UPB: hệ số nhỏ (r = 0,188) và không nhất quán giữa các nền văn hoá, nên cần kiểm định ở bối cảnh mới.']];
+function renderFinal(){
+ const fg=document.getElementById('pmfig');fg.innerHTML=drawFinal(fg.clientWidth||1000);
+ const P=fpaths(),f=(k,dv)=>P.find(p=>p.k===k&&(!dv||p.dv===dv));
+ const H=[['H1','a1',null,'H1'],['H2','d21',null,'H2'],['H3a','b2','OCB','H3a'],['H3b','b2','UPB','H3b']];
+ let h=H.map(([hk,k,dv,lane])=>{const p=f(k,dv),z=!p.L.length;return`<li class="${p.L.length<4?'gap':''}"><span class="hk">${hk} (+)</span> ${esc(p.a)} → ${esc(p.b)} <span class="rl">${p.k}</span> · <span class="cnt${z?' z':''}">${p.L.length} bài Q1/Q2</span><span class="ci">${esc(cites(p.L,9).join('; '))}</span><button data-l="${lane}">Xem mô hình các bài ${hk}</button></li>`}).join('');
+ h+=['a','b'].map((x,j)=>{const dv=j?'UPB':'OCB';return`<li class="gap"><span class="hk">H4${x} (+)</span> EB → P-O fit → OI → ${dv} (nối tiếp, a1 × d21 × b2) · <span class="cnt z">chưa bài nào kiểm định trọn chuỗi</span><span class="br">Gần nhất: ${esc(PM.serEB.map(cp).join('; '))} (EB → P-O fit → OI → ý định ở lại). Chuỗi fit → OI → đầu ra có ở ${PM.ser.length} bài: ${esc(PM.ser.map(cp).join('; '))}.</span>${j?'':'<button data-l="H4">Xem mô hình các bài có chuỗi fit → OI</button>'}</li>`}).join('');
+ h+=`<li><span class="hk">Kiểm soát</span> a2 EB → OI (${PM.ebOI.length} bài), b1 P-O fit → OCB (${PM.po.OCB.length} bài) và → UPB (${PM.po.UPB.length} bài), c′ EB → OCB (${PM.eb.OCB.length}) và → UPB (${PM.eb.UPB.length}) · <span class="cnt">ước lượng nhưng không đặt giả thuyết</span><span class="br">Giữ các đường này để biết trung gian toàn phần hay một phần, và để mô hình song song (d21 = 0) nằm trong mô hình nối tiếp.</span><button data-l="K1">a2 · EB → OI</button> <button data-l="K2">b1 · P-O fit → OCB/UPB</button> <button data-l="K3">c′ · EB → OCB/UPB</button></li>`;
+ h+=`<li><span class="hk">H5</span> Các đường H1–H4 khác nhau giữa ngân hàng nhà nước và ngân hàng tư nhân (MGA) · <span class="cnt z">chưa bài nào so sánh cho chuỗi EB</span><span class="br">Bối cảnh gần nhất: Nguyen et al. (2025, UPB ở ngân hàng Việt Nam, khác giữa nhà nước và tư nhân); Gigol (2021, sở hữu nhà nước và UPB); Vo et al. (2025, EB → OI ở Việt Nam); Bravo et al. (2021, EB → OI ở ngân hàng).</span></li>`;
+ document.getElementById('hyp').innerHTML=h;
+ const R=[['EB → P-O fit','H1 · a1',PM.H1],['P-O fit → OI','H2 · d21',PM.poOI],['OI → OCB','H3a · b2',PM.oi.OCB],['OI → UPB','H3b · b2',PM.oi.UPB],['EB → P-O fit → OI (nửa đầu chuỗi)','H4',PM.serEB],['EB → P-O fit → OI → OCB / UPB (trọn chuỗi)','H4a, H4b',PM.full],
+  ['EB → OI','kiểm soát a2',PM.ebOI],['P-O fit → OCB','kiểm soát b1',PM.po.OCB],['P-O fit → UPB','kiểm soát b1',PM.po.UPB],['EB → OCB','kiểm soát c′',PM.eb.OCB],['EB → UPB','kiểm soát c′',PM.eb.UPB],['Chuỗi EB so sánh NH nhà nước – tư nhân','H5 · MGA',[]]];
+ document.getElementById('gap').innerHTML=`<thead><tr><th scope="col">Mối quan hệ</th><th scope="col">Vai trò</th><th scope="col">Bài Q1/Q2</th><th scope="col">Bài tiêu biểu</th><th scope="col">Mức căn cứ</th></tr></thead><tbody>`+R.map(([a,r,L])=>{const[s,c]=st(L.length);return`<tr><th scope="row">${esc(a)}</th><td>${esc(r)}</td><td class="num${L.length?'':' z'}">${L.length}</td><td>${L.length?esc(cites(L,3).join('; ')):'—'}</td><td class="${c==='z'?'z':''}"><b>${s}</b></td></tr>`}).join('')+'</tbody>';
+ const o=PM.ebOut,G=[
+  ['G1','Chuỗi đầy đủ chưa được kiểm định',`Trong ${DATA.nAll} mô hình của kho, ${PM.full.length} bài kiểm định EB → P-O fit → OI → OCB hoặc UPB. Gần nhất có ba hướng, đều dừng trước hành vi: Rai &amp; Nandy (2021) đi EB → P-O fit → OI nhưng tới ý định ở lại; Duarte &amp; Mouro (2022) đi P-O fit → OI → hành vi nhưng bắt đầu từ CSR môi trường; Bonkoski et al. (2026) và Bharadwaj (2023b) có cả EB, P-O fit, OI nhưng đặt song song.`],
+  ['G2','EB thiên về thu hút và giữ chân, ít nối với hành vi',`Trong ${PM.nEB} mô hình có EB: ${o.APPLY} mô hình có biến thu hút ứng viên, ${o.RET} có giữ chân, nhưng chỉ ${o.OCB} có OCB, ${o.UPB} có UPB và ${o.CWB} có CWB. Nên đối chiếu nhận định này với hai bài tổng quan lớn (Theurer et al., 2018; Lievens &amp; Slaughter, 2016) và trích nguyên văn trước khi đưa vào bài.`],
+  ['G3','Mặt tối của EB chưa được hỏi tới',`EB → UPB có ${PM.eb.UPB.length} bài (Tran Huy et al., 2026) và P-O fit → UPB có ${PM.po.UPB.length} bài Q1/Q2, trong khi EB → OI có ${PM.ebOI.length} bài và OI → UPB có ${PM.oi.UPB.length} bài. Conroy et al. (2017) cho thấy OI cao có thể dẫn tới hành vi phi đạo đức. Ghép hai mảng này lại thì EB có thể gián tiếp làm tăng UPB, nhưng chưa ai kiểm định.`],
+  ['G4','Thứ tự fit → identification chưa được kiểm định sau EB',`P-O fit và OI thường được đo riêng hoặc đặt song song. P-O fit → OI có ${PM.poOI.length} bài, phần lớn không có EB đứng trước. Thứ tự fit → identification có cơ sở lý thuyết (Ashforth et al., 2008; Cable &amp; DeRue, 2002; Edwards &amp; Cable, 2009) nhưng chưa được kiểm định trong khung EB.`],
+  ['G5','Bối cảnh ngân hàng Việt Nam và sở hữu',`Chưa bài nào kiểm định chuỗi EB ở ngân hàng Việt Nam hoặc so sánh ngân hàng nhà nước với tư nhân. Các mảnh đã có: Vo et al. (2025, EB → OI, Việt Nam), Nguyen et al. (2025, UPB ở ngân hàng Việt Nam, khác giữa nhà nước và tư nhân), Gigol (2021, sở hữu nhà nước), Bravo et al. (2021, ngân hàng Tây Ban Nha).`],
+  ['G6','Kết quả OI → UPB trái chiều',`Hai phân tích gộp cho hệ số nhỏ (Dadaboyev et al., 2023: r = 0,188) và không nhất quán giữa các nền văn hoá (Li, 2023). Kiểm định trong bối cảnh tập thể, khoảng cách quyền lực cao như ngân hàng Việt Nam giúp giải thích chênh lệch này.`]];
+ document.getElementById('gaps').innerHTML=G.map(([k,t,b])=>`<li class="gap"><span class="hk">${k}</span> ${t}<span class="br">${b}</span></li>`).join('');
+ document.getElementById('rev').innerHTML=`<thead><tr><th scope="col">Bài tổng quan / phân tích gộp</th><th scope="col">Dùng cho</th><th scope="col">Nội dung cần trích</th></tr></thead><tbody>`+REV.map(([a,j,d,g,w])=>`<tr><th scope="row">${esc(a)}<br><span style="font-weight:400;color:var(--mute)">${esc(j)} · <a href="https://doi.org/${d}">DOI</a></span></th><td class="num">${g}</td><td>${esc(w)}</td></tr>`).join('')+'</tbody>'}
+function applyDV(){LN=DATA.lanes.FIN;for(const c of C)[c.d,c.s,c.p,c.ps]=c.A.FIN;
+ chips.innerHTML=`<button data-l="" aria-pressed="${!F.lane}">Tất cả</button>`+LN.map(l=>`<button data-l="${l.k}" aria-pressed="${F.lane===l.k}">${/^[HK]/.test(l.k)?`<b>${l.k}</b> `:''}${esc(l.c)}</button>`).join('')}
+let lastMW=0;new ResizeObserver(()=>{const w=document.getElementById('pmfig').clientWidth;if((w>=760)!==(lastMW>=760)){lastMW=w;renderFinal()}lastMW=w}).observe(document.getElementById('pmfig'));
 document.getElementById('model').addEventListener('click',e=>{const b=e.target.closest('.hyp button');if(b)setLane(b.dataset.l,1)});
-function setLane(k,scroll){F.lane=k;for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.l===k);try{history.replaceState(null,'','#'+F.dv.toLowerCase()+(k?'-'+k.toLowerCase():''))}catch(e){}render();if(scroll)document.getElementById('board').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function setLane(k,scroll){F.lane=k;for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.l===k);try{history.replaceState(null,'','#'+(k?k.toLowerCase():'model'))}catch(e){}render();if(scroll)document.getElementById('board').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 chips.onclick=e=>{const b=e.target.closest('button');if(b)setLane(b.dataset.l,0)};
 document.getElementById('board').onclick=e=>{const b=e.target.closest('.hs button');if(b)setLane(b.dataset.l,1)};
 document.getElementById('q').oninput=e=>{F.q=e.target.value.trim().toLowerCase();render()};
 document.getElementById('aud').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.a=b.dataset.v;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);render()};
-const fromHash=()=>{const[h0,h1]=(location.hash||'').slice(1).toUpperCase().split('-'),dv=DVS.includes(h0)?h0:F.dv,k=DVS.includes(h0)?h1:h0;applyDV(dv);const l=LN.find(x=>x.k===k);setLane(l?l.k:'',0)};
-addEventListener('hashchange',fromHash);fromHash();renderOI();
-document.getElementById('oisel').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===F.oi)return;F.oi=b.dataset.v;renderOI()};
+const fromHash=()=>{const h=(location.hash||'').slice(1).toLowerCase().split('-').pop(),l=LN.find(x=>x.k.toLowerCase()===h);setLane(l?l.k:'',0)};
+applyDV();renderFinal();
+addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
 </body>

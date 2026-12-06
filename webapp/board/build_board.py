@@ -16,24 +16,22 @@ N4=len(B)
 exec(open(os.path.join(D,'extra5_models.py')).read())
 N5=len(B)
 exec(open(os.path.join(D,'extra6_models.py')).read())
-DVS=['OCB','CWB','UPB']
-DVN=dict(OCB='OCB',CWB='CWB',UPB='UPB')
-def lanes_for(dv):
-  return [dict(k='H1',t='EB → P-O fit',c='EB → P-O fit',s=['EB'],d=['FIT']),
- dict(k='H2',t='EB → P-J fit',c='EB → P-J fit',s=['EB'],d=['PJ']),
- dict(k='H3',t=f'P-O fit → {dv}',c=f'P-O fit → {dv}',s=['FIT'],d=[dv]),
- dict(k='H4',t=f'P-J fit → {dv}',c=f'P-J fit → {dv}',s=['PJ'],d=[dv]),
- dict(k='H5',t=f'EB → {dv} (tác động trực tiếp)',c=f'EB → {dv}',s=['EB'],d=[dv]),
- dict(k='S',t=f'Căn cứ khác về {dv}: biến trung gian, điều tiết, bối cảnh',c=f'Căn cứ khác về {dv}',s=[],d=[dv]),
- dict(k='O',t='Mô hình EB khác: giữ chân, gắn kết, thu hút ứng viên',c='EB → đầu ra khác'),
- dict(k='N',t=f'Bài nền khác (không có EB, không có {dv})',c='Bài nền khác')]
-NOTES=json.load(open(os.path.join(D,'lane_notes.json')))
-LNS={}
-for dv in DVS:
-  LNS[dv]=lanes_for(dv)
-  for l in LNS[dv]:
-    n=NOTES.get(dv,{}).get(l['k']) or NOTES.get(l['k'])
-    if n: l['n']=n
+N6=len(B)
+exec(open(os.path.join(D,'extra7_models.py')).read())
+DVS=['FIN']
+OUT=['OCB','UPB']
+FINL=[dict(k='H1',t='EB → P-O fit',c='EB → P-O fit',s=['EB'],d=['FIT']),
+ dict(k='H2',t='P-O fit → OI',c='P-O fit → OI',s=['FIT'],d=['OI']),
+ dict(k='H3a',t='OI → OCB',c='OI → OCB',s=['OI'],d=['OCB']),
+ dict(k='H3b',t='OI → UPB',c='OI → UPB',s=['OI'],d=['UPB']),
+ dict(k='H4',t='Chuỗi fit → OI → hành vi (căn cứ cho trung gian nối tiếp)',c='Chuỗi fit → OI',s=['FIT'],d=['OI']),
+ dict(k='K1',t='EB → OI (đường kiểm soát a2)',c='EB → OI',s=['EB'],d=['OI']),
+ dict(k='K2',t='P-O fit → OCB / UPB (đường kiểm soát b1)',c='P-O fit → OCB/UPB',s=['FIT'],d=OUT),
+ dict(k='K3',t='EB → OCB / UPB (đường kiểm soát c′)',c='EB → OCB/UPB',s=['EB'],d=OUT),
+ dict(k='S',t='Căn cứ khác về OCB, UPB: biến trung gian, điều tiết, bối cảnh',c='Căn cứ khác về OCB, UPB',s=[],d=OUT),
+ dict(k='O',t='Mô hình EB khác: thu hút, giữ chân, gắn kết',c='EB → đầu ra khác'),
+ dict(k='N',t='Bài nền khác (không có EB, OCB, UPB)',c='Bài nền khác')]
+LNS={'FIN':FINL}
 def cap(auth,year):
   a=re.sub(r'\s*\d{4}$','',auth).strip()
   if 'et al' not in a:
@@ -58,14 +56,13 @@ for x in L:
   Q=pe[2].split(',')[0].strip()+('*' if (',' in pe[2]) else '')
   cards.append(dict(cap=cap(x['k'],pe[3]),y=pe[3],t='Kết quả: '+pe[9],j=pe[1],Q=Q,doi=pe[4],a='nv',q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=1))
 for bi,x in enumerate(B):
-  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5 if bi<N5 else 6))
+  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5 if bi<N5 else 6 if bi<N6 else 7))
 cards.sort(key=lambda c:(-c['y'],c['cap']))
 from collections import Counter
 _dc=Counter(c['cap'] for c in cards);_seen=Counter()
 for c in cards:
   if _dc[c['cap']]>1:
     _seen[c['cap']]+=1; c['cap']=c['cap']+'abcdefgh'[_seen[c['cap']]-1]
-OLDH=dict(OCB={},CWB={},UPB={})
 def fam(c,x):return c['v'][x][1]
 def fwd(c,st):
   fw=set(st)
@@ -73,70 +70,62 @@ def fwd(c,st):
     for a,b in c['e']:
       if a in fw: fw.add(b)
   return fw
-def chain(c,mid,dv):
-  m=[x for x in fwd(c,[x for x in c['v'] if fam(c,x)=='EB']) if fam(c,x)==mid]
-  return any(fam(c,x)==dv for x in fwd(c,m)-set(m))
-for i,c in enumerate(cards):
-  c['i']=i;c['A']={}
-  hasEB=any(v[1]=='EB' for v in c['v'].values())
-  for dv in DVS:
-    d=[l['k'] for l in LNS[dv] if l['k'].startswith('H') and reach(c['v'],c['e'],l['s'],l['d'])]
-    s=[{'H1':'H1','H2':'H2',**OLDH[dv]}.get(h) for h in c['hs']]
-    for m in c['m']:
-      if fam(c,m[2])==dv and fam(c,m[0])=='FIT': s.append('H3')
-      if fam(c,m[2])==dv and fam(c,m[0])=='PJ': s.append('H4')
-    s=sorted({x for x in s if x and x not in d})
-    hasDV=any(v[1]==dv for v in c['v'].values())
-    if d: p,ps=d[0],0
-    elif s: p,ps=s[0],1
-    else:
-      p,ps=('S' if hasDV else 'O' if hasEB else 'N'),0
-    if hasDV and not any(k in d for k in ('H3','H4','H5')): d.append('S')
-    if p in ('O','N'): d.append(p)
-    c['A'][dv]=[d,s,p,ps]
-  del c['hs']
-def qk(c):return (0 if c['Q'].startswith('Q1') and '*' not in c['Q'] else 1 if '*' not in c['Q'] else 2,-c['y'])
-def ev(f):return [c['i'] for c in sorted([c for c in cards if f(c)],key=qk)]
 def edge(c,S,Dd):return any(fam(c,a) in S and fam(c,b) in Dd for a,b in c['e'])
-PM=dict(H1=ev(lambda c:'H1' in c['A']['OCB'][0]),H2=ev(lambda c:'H2' in c['A']['OCB'][0]),dv={})
-for dv in DVS:
-  X=PM['dv'][dv]={k:ev(lambda c,k=k:k in c['A'][dv][0]) for k in ('H3','H4','H5')}
-  X['H3d']=sum(1 for c in cards if edge(c,['FIT'],[dv]))
-  X['H4d']=sum(1 for c in cards if edge(c,['PJ'],[dv]))
-  X['H6a']=ev(lambda c:chain(c,'FIT',dv));X['H6b']=ev(lambda c:chain(c,'PJ',dv))
-  X['n']=sum(1 for c in cards if any(v[1]==dv for v in c['v'].values()))
-  X['br']=[[m,sum(1 for c in cards if edge(c,[m],[dv]))] for m in ('OI','ENG','JS','COM','PC')]
-  X['mods']=ev(lambda c:any(fam(c,m[0]) in ('FIT','PJ') and fam(c,m[2])==dv for m in c['m']))
-PM['fitOI']=sum(1 for c in cards if edge(c,['FIT','PJ'],['OI']))
-PM['poOI']=ev(lambda c:edge(c,['FIT'],['OI']));PM['pjOI']=ev(lambda c:edge(c,['PJ'],['OI']))
-PM['ebOI']=ev(lambda c:edge(c,['EB'],['OI']))
-for dv in DVS:
-  PM['dv'][dv]['oi']=ev(lambda c:edge(c,['OI'],[dv]));PM['dv'][dv]['po']=ev(lambda c:edge(c,['FIT'],[dv]))
 def chain2(c,a,m,z):
   A=[x for x in c['v'] if fam(c,x)==a];M=[x for x in fwd(c,A) if fam(c,x)==m and x not in A]
   return any(fam(c,x) in z for x in fwd(c,M)-set(M)-set(A))
-PM['ser']=ev(lambda c:chain2(c,'FIT','OI',['OCB','UPB','CWB','PERF','RET','BRAND','ADV','X']))
-PM['ebOIx']=ev(lambda c:chain2(c,'EB','OI',['OCB','UPB','CWB','PERF','RET','BRAND','ADV','X']))
-PM['par']=ev(lambda c:edge(c,['EB','CSR'],['FIT']) and edge(c,['EB','CSR'],['OI']) and not edge(c,['FIT'],['OI']))
-PM['serEB']=ev(lambda c:edge(c,['EB'],['FIT']) and edge(c,['FIT'],['OI']) and edge(c,['OI'],['OCB','UPB','CWB','PERF','RET','BRAND','ADV','X']))
+OUTF=['OCB','UPB','CWB','PERF','RET','BRAND','ADV','X']
+ORD=[l['k'] for l in FINL]
+for i,c in enumerate(cards): c['i']=i
+CH={c['i'] for c in cards if chain2(c,'FIT','OI',OUTF)}
+for c in cards:
+  hasEB=any(v[1]=='EB' for v in c['v'].values());hasDV=any(v[1] in OUT for v in c['v'].values())
+  d=[l['k'] for l in FINL if l['k'] not in ('H4','S','O','N') and reach(c['v'],c['e'],l['s'],l['d'])]
+  if c['i'] in CH: d.append('H4')
+  s=['H1'] if 'H1' in c['hs'] and 'H1' not in d else []
+  for m in c['m']:
+    if fam(c,m[0])=='FIT' and fam(c,m[2]) in OUT and 'K2' not in d: s.append('K2')
+  s=sorted(set(s))
+  if d: p,ps=sorted(d,key=ORD.index)[0],0
+  elif s: p,ps=s[0],1
+  else: p,ps=('S' if hasDV else 'O' if hasEB else 'N'),0
+  if hasDV and not any(k in d for k in ('H3a','H3b','K2','K3')): d.append('S')
+  if p in ('O','N'): d.append(p)
+  c['A']={'FIN':[d,s,p,ps]}
+  del c['hs']
+def qk(c):return (0 if c['Q'].startswith('Q1') and '*' not in c['Q'] else 1 if '*' not in c['Q'] else 2,-c['y'])
+def ev(f):return [c['i'] for c in sorted([c for c in cards if f(c)],key=qk)]
 _cap={c['cap']:c['i'] for c in cards}
 def pick(*n):
   miss=[x for x in n if x not in _cap]
   assert not miss,miss
-  return [c['i'] for c in sorted([cards[_cap[x]] for x in n],key=qk)]
-PM['W']=dict(
- MI=dict(d=pick('Johnson & Umphress, 2019','Shaw & Liao, 2020','Mishra et al., 2024','Holmes & Howard, 2022'),o=pick('Xu & Lv, 2018','Cheng et al., 2022b','Wang et al., 2022d','Lu et al., 2021','Ahmed & Khan, 2024','Ahmed & Khan, 2023','Chen & Chen, 2021','Xiao et al., 2026')),
- PP=dict(d=pick('Chen et al., 2016','Graham et al., 2019'),o=pick('Chen & Chen, 2021','Resick et al., 2023')),
- EL=dict(d=pick('Baek & Han, 2026','Zagenczyk et al., 2021'),o=pick('Zhang & He, 2024','Yin et al., 2021','Lee et al., 2020','Dou et al., 2018')),
- PRB=dict(d=pick('Umphress et al., 2010'),o=pick('Zhang et al., 2021','Chhabra & Srivastava, 2022')),
- CL=dict(d=[],o=pick('Ghielen et al., 2020')))
-PM['fitENG']=sum(1 for c in cards if edge(c,['FIT','PJ'],['ENG']))
-PM['fitJS']=sum(1 for c in cards if edge(c,['FIT','PJ'],['JS']))
-data=dict(cards=cards,lanes=LNS,pm=PM,nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6))
+  return [cards[_cap[x]]['i'] for x in n]
+EBC=[c for c in cards if any(v[1]=='EB' for v in c['v'].values())]
+PM=dict(H1=ev(lambda c:'H1' in c['A']['FIN'][0]),poOI=ev(lambda c:edge(c,['FIT'],['OI'])),ebOI=ev(lambda c:edge(c,['EB'],['OI'])),pjOI=ev(lambda c:edge(c,['PJ'],['OI'])),
+ oi={k:ev(lambda c,k=k:edge(c,['OI'],[k])) for k in OUT},po={k:ev(lambda c,k=k:edge(c,['FIT'],[k])) for k in OUT},eb={k:ev(lambda c,k=k:edge(c,['EB'],[k])) for k in OUT},
+ ser=ev(lambda c:c['i'] in CH),serEB=ev(lambda c:c['i'] in CH and edge(c,['EB'],['FIT'])),
+ par=ev(lambda c:edge(c,['EB','CSR'],['FIT']) and edge(c,['EB','CSR'],['OI']) and not edge(c,['FIT'],['OI'])),
+ ebOIx=ev(lambda c:chain2(c,'EB','OI',OUTF)),
+ full=ev(lambda c:edge(c,['EB'],['FIT']) and edge(c,['FIT'],['OI']) and edge(c,['OI'],OUT)),
+ nEB=len(EBC),ebOut={f:sum(1 for c in EBC if any(v[1]==f for v in c['v'].values())) for f in ('APPLY','RET','COM','ENG','JS','PERF','OI','FIT','OCB','UPB','CWB')},
+ h1uv=sum(1 for c in cards if 'H1' in c['A']['FIN'][0] and c['a']=='uv'),
+ meta=pick('Dadaboyev et al., 2023','Li, 2023'))
+P0=lambda L:len(L)
+NN=dict(H1=f"{P0(PM['H1'])} bài kiểm định EB → P-O fit ({PM['h1uv']} bài trên ứng viên). Bonkoski et al. (2026): chỉ chiều biểu tượng và cảm xúc – xã hội của EB dự báo P-O fit. Rai & Nandy (2021) là bài duy nhất đi tiếp EB → P-O fit → OI. Phần lớn dừng ở thu hút hoặc giữ chân, chưa bài nào ở ngân hàng Việt Nam.",
+ H2=f"{P0(PM['poOI'])} bài có đường P-O fit → OI. Nền lý thuyết: Cable & DeRue (2002) và Edwards & Cable (2009), đều trên JAP. Straatmann et al. (2020): OI trung gian hoàn toàn P-O fit → cam kết. Schneider et al. (2026): phù hợp giá trị dự báo OI, mạnh hơn khi lãnh đạo xây bản sắc nhóm. Chưa bài nào ở Việt Nam.",
+ H3a=f"{P0(PM['oi']['OCB'])} bài OI → OCB, gồm phân tích gộp của Peng & Kim (2020). Đường vững, dùng làm căn cứ chính cho H3a.",
+ H3b=f"{P0(PM['oi']['UPB'])} bài OI → UPB, gồm hai phân tích gộp: Dadaboyev et al. (2023, r = 0,188) và Li (2023, kết quả không nhất quán, văn hoá giải thích chênh lệch). Đường vững nhưng cần bối cảnh mới để giải thích chênh lệch: đây là lý do kiểm định ở Việt Nam.",
+ H4=f"{P0(PM['ser'])} bài có chuỗi fit → OI → đầu ra. Chỉ Rai & Nandy (2021) có EB đứng trước, và đầu ra là ý định ở lại. Chưa bài nào đi tới OCB hoặc UPB: đây là khoảng trống chính của đề tài.",
+ K1=f"{P0(PM['ebOI'])} bài EB → OI, có Vo et al. (2025, Việt Nam) và Bravo et al. (2021, ngân hàng Tây Ban Nha). Trong mô hình, đường này được ước lượng để kiểm soát, không đặt giả thuyết.",
+ K2=f"P-O fit → OCB: {P0(PM['po']['OCB'])} bài. P-O fit → UPB: {P0(PM['po']['UPB'])} bài Q1/Q2 (chỉ có bài ngoài Q1/Q2: Lee & Jeon, 2018; Umama et al., 2025).",
+ K3=f"EB → OCB: {P0(PM['eb']['OCB'])} bài, đều Q2. EB → UPB: {P0(PM['eb']['UPB'])} bài (Tran Huy et al., 2026, Việt Nam). Hiệu ứng trực tiếp c′ được ước lượng để biết OI và P-O fit trung gian toàn phần hay một phần.",
+ S="Bài có OCB hoặc UPB nhưng không đi qua đúng các đường trên: dùng cho phần biến kiểm soát, đo lường và bàn luận.",
+ O="Bài EB với đầu ra khác (thu hút ứng viên, giữ chân, gắn kết): dùng để chứng minh EB hiếm khi được nối với hành vi ngoài vai trò và hành vi phi đạo đức.")
+for l in FINL:
+  if NN.get(l['k']): l['n']=NN[l['k']]
+data=dict(cards=cards,lanes=LNS,pm=PM,nAll=len(cards),nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6),nB7=sum(1 for c in cards if c.get('b')==7))
 out=open(os.path.join(D,'board.src.html')).read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))
 open(os.path.join(D,'..','board.html'),'w').write(out)
-for dv in DVS:
-  print('==',dv,{k:(len(v) if isinstance(v,list) else v) for k,v in PM['dv'][dv].items() if k!='br'},PM['dv'][dv]['br'])
-  for l in LNS[dv]:
-    k=l['k'];print(' ',k,'direct:',sum(1 for c in cards if k in c['A'][dv][0]),'| support:',sum(1 for c in cards if k in c['A'][dv][1]),'| primary:',sum(1 for c in cards if c['A'][dv][2]==k))
-print('ebOI',len(PM['ebOI']),'ser',[cards[i]['cap'] for i in PM['ser']],'par',[cards[i]['cap'] for i in PM['par']],{dv:(len(PM['dv'][dv]['oi']),len(PM['dv'][dv]['po'])) for dv in DVS});print('poOI',[cards[i]['cap'] for i in PM['poOI']],'pjOI',[cards[i]['cap'] for i in PM['pjOI']]);print('H1',len(PM['H1']),'H2',len(PM['H2']),PM['fitOI'],PM['fitENG'],PM['fitJS'])
+for l in FINL:
+  k=l['k'];print(k,'direct',sum(1 for c in cards if k in c['A']['FIN'][0]),'support',sum(1 for c in cards if k in c['A']['FIN'][1]),'primary',sum(1 for c in cards if c['A']['FIN'][2]==k))
+print({k:(len(v) if isinstance(v,list) else v) for k,v in PM.items()})
