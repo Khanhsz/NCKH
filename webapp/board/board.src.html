@@ -118,7 +118,7 @@ footer{font-size:14px;color:var(--mute);padding:20px 0 40px;max-width:80ch}
   </div>
 </div></div>
 <main class="wrap" id="board"></main>
-<footer class="wrap">Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mô hình chép từ tóm tắt trên OpenAlex; thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn. Hạng Q theo hiểu biết hiện có, dấu * là tạp chí cần kiểm tra trên scimagojr.com. Bài khái niệm không có mô hình nên không có thẻ; vài bài định tính hoặc tổng hợp được vẽ theo chủ đề chính và đều gắn “chỉ có tóm tắt”. Mô hình đề xuất: số bài trên mỗi mũi tên đếm các bài có đường đi từ biến đầu tới biến cuối trong mô hình của chính bài đó (nối thẳng hoặc qua biến trung gian); bài chỉ dùng fit làm biến điều tiết được tính là căn cứ, không tính là kiểm định. Thẻ “mới bổ sung · đợt 2” là 100 bài và “đợt 3” là 251 bài thêm vào tháng 12/2026 (2019–2026, tạp chí Q1/Q2), mã hoá mô hình từ tóm tắt.</footer>
+<footer class="wrap">Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mô hình chép từ tóm tắt trên OpenAlex; thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn. Hạng Q theo hiểu biết hiện có, dấu * là tạp chí cần kiểm tra trên scimagojr.com. Bài khái niệm không có mô hình nên không có thẻ; vài bài định tính hoặc tổng hợp được vẽ theo chủ đề chính và đều gắn “chỉ có tóm tắt”. Mô hình đề xuất: số bài trên mỗi mũi tên đếm các bài có đường đi từ biến đầu tới biến cuối trong mô hình của chính bài đó (nối thẳng hoặc qua biến trung gian); bài chỉ dùng fit làm biến điều tiết được tính là căn cứ, không tính là kiểm định. Thẻ “mới bổ sung · đợt 2” là 100 bài “đợt 3” là 251 bài thêm vào tháng 12/2026 (2019–2026, tạp chí Q1/Q2), “đợt 4” là 18 bài tìm riêng cho các mũi tên còn thiếu của mô hình đề xuất (2015–2026, Q1/Q2), mã hoá mô hình từ tóm tắt.</footer>
 <script>
 const DATA=/*DATA*/;
 {
@@ -178,7 +178,7 @@ function render(){const bd=document.getElementById('board');let h='',shown=new S
   h+=`<section class="lane" id="${ln.k.toLowerCase()}"><div class="lh"><h2 class="tag">${ln.k.startsWith('H')?ln.k+' · ':''}${esc(ln.t)}</h2><span class="n">${ln.k.startsWith('H')?`${nD} bài kiểm định · ${nS} bài làm căn cứ`:`${nD} bài`}</span></div>${ln.n?`<p class="lnote">${ln.n}</p>`:''}${!F.lane&&ln.k.startsWith('H')?'<p class="lnote">Đang xếp mỗi bài vào nhóm đầu tiên nó thuộc về. Bấm chip ở trên để xem đủ mọi bài của nhóm này.</p>':''}
   <div class="grid">${dir.map(c=>card(c,ln,0)).join('')}${sup.map(c=>card(c,ln,1)).join('')}</div>${!dir.length&&!sup.length?'<p class="empty">Không có bài nào khớp bộ lọc.</p>':''}</section>`}
  bd.innerHTML=h||'<p class="empty">Không có bài nào khớp bộ lọc. Thử bỏ bớt từ khóa.</p>';
- document.getElementById('stat').textContent=`Đang hiện ${shown.size} / ${C.length} mô hình · ${DATA.nEb} bài EB gốc, ${DATA.nLib} bài nền và ${DATA.nNew} bài mới bổ sung (đợt 2: ${DATA.nB2}, đợt 3: ${DATA.nB3}; Q1/Q2)`;figs()}
+ document.getElementById('stat').textContent=`Đang hiện ${shown.size} / ${C.length} mô hình · ${DATA.nEb} bài EB gốc, ${DATA.nLib} bài nền và ${DATA.nNew} bài mới bổ sung (đợt 2: ${DATA.nB2}, đợt 3: ${DATA.nB3}, đợt 4: ${DATA.nB4}; Q1/Q2)`;figs()}
 let lastW=0;
 function figs(){const f=document.querySelector('.card .fig');if(!f)return;const W=Math.floor(f.clientWidth);if(!W)return;lastW=W;
  for(const el of document.querySelectorAll('.card')){const c=C[+el.dataset.i],ln=LN.find(l=>l.k===el.dataset.l);el.querySelector('.fig').innerHTML=draw(c,W,hlEdges(c,ln,el.classList.contains('sup')))}}
@@ -190,7 +190,7 @@ const cp=i=>C[i].cap;
 // indirect support shown when a path has no direct Q1/Q2 test
 const BR={OCB:{H5:'',H4:''},
  CWB:{H5:['Gián tiếp: EB → identification (13 bài)','và identification → CWB (9 bài)']},
- UPB:{H3:['Cầu nối: P-O fit → identification (1 bài)','và identification → UPB (17 bài)'],H4:['Chưa có cơ sở lý thuyết rõ cho đường này']}};
+ UPB:{H3:[`Cầu nối: P-O fit → identification (${PM.poOI.length} bài)`,`và identification → UPB (${PM.dv.UPB.br[0][1]} bài)`],H4:[`Cầu nối yếu: P-J fit → identification (${PM.pjOI.length} bài)`,`hoặc qua hài lòng, gắn kết → UPB`]}};
 const CTX={OCB:'Tran Huy et al. (2026, Việt Nam), Tran (2024a, 2024b, Việt Nam), Nguyen Thi Thanh Thuy & Phinaitrup (2021, khu vực công Việt Nam), Kaur et al. (2020, ngân hàng tư nhân Ấn Độ), Haerani et al. (2020, doanh nghiệp nhà nước Indonesia)',
  CWB:'Bari et al. (2020, ngân hàng Pakistan), Ma et al. (2019, tập đoàn nhà nước Trung Quốc), Hattab et al. (2022, khu vực công Indonesia); chưa bài nào ở Việt Nam',
  UPB:'Nguyen et al. (2025, ngân hàng Việt Nam: mạnh hơn ở ngân hàng tư nhân), Tran Huy et al. (2026, Việt Nam), Gigol (2021, sở hữu nhà nước), Kim et al. (2021, công chức Hàn Quốc), Miao et al. (2019, cơ quan nhà nước Trung Quốc)'};
