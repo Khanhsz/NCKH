@@ -535,10 +535,10 @@ function xList(){const rows=LIT.filter(p=>(!XF.s||p[8]===XF.s)&&(!XF.y||p[1]==XF
  xTiles();xHeat();xCards();xAlts();xList()}
 
 // ===== Mạng mô hình =====
-const NN={CSR:['CSR & bền vững','a'],GHRM:['Green HRM','a'],LEAD:['Lãnh đạo','a'],HRM:['Thực hành HRM','a'],DIG:['Mạng xã hội, review','a'],COC:['Nhân viên đồng tạo','a'],
- EB:['Employer branding','e'],
- FIT:['P-O fit, tương hợp','m'],PJ:['P-J fit','g'],OI:['Đồng nhất tổ chức','m'],ENG:['Gắn kết','m'],JS:['Hài lòng','m'],PC:['Hợp đồng tâm lý, tin','m'],MEAN:['Ý nghĩa, well-being','m'],JE:['Neo giữ, nghề nghiệp','m'],CRAFT:['Job crafting','m'],REP:['Hình ảnh, danh tiếng','m'],COM:['Cam kết','m'],
- RET:['Giữ chân, nghỉ việc','o'],OCB:['OCB','o'],PERF:['Hiệu suất','o'],INNO:['Sáng tạo, đổi mới','o'],ADV:['Giới thiệu, lên tiếng','o'],BRAND:['Ủng hộ thương hiệu','o'],ETH:['Hành vi đạo đức','o'],UPB:['UPB','g'],CWB:['CWB','g'],FIRM:['Kết quả doanh nghiệp','x'],APPLY:['Ý định ứng tuyển','x']};
+const NN={CSR:['CSR perception','a','CSR perception'],GHRM:['Green HRM (GHRM)','a','Green HRM'],LEAD:['Leadership styles','a','Leadership'],HRM:['HRM practices','a','HRM practices'],DIG:['Social media & reviews','a','Social media & reviews'],COC:['Employee co-creation','a','Employee co-creation'],
+ EB:['Employer branding (EB)','e','Employer branding (EB)'],
+ FIT:['Person–organization fit (P-O fit)','m','P-O fit'],PJ:['Person–job fit (P-J fit)','g','P-J fit'],OI:['Organizational identification (OI)','m','Organizational identification'],ENG:['Employee engagement (EE)','m','Employee engagement'],JS:['Job satisfaction (JS)','m','Job satisfaction'],PC:['Psychological contract & trust (PC)','m','Psychological contract'],MEAN:['Meaningful work & well-being','m','Meaningful work & well-being'],JE:['Job embeddedness (JE)','m','Job embeddedness'],CRAFT:['Job crafting (JC)','m','Job crafting'],REP:['Employer image & reputation','m','Employer image & reputation'],COM:['Organizational commitment (OC)','m','Organizational commitment'],
+ RET:['Retention / Turnover intention (TI)','o','Employee retention / TI'],OCB:['Organizational citizenship behavior (OCB)','o','OCB'],PERF:['Job performance (JP)','o','Job performance'],INNO:['Innovative work behavior (IWB)','o','Innovative work behavior'],ADV:['Employee advocacy & voice','o','Employee advocacy & voice'],BRAND:['Brand citizenship behavior (BCB)','o','Brand citizenship behavior'],ETH:['Ethical behavior','o','Ethical behavior'],UPB:['Unethical pro-organizational behavior (UPB)','g','UPB'],CWB:['Counterproductive work behavior (CWB)','g','CWB'],FIRM:['Firm performance (FP)','x','Firm performance'],APPLY:['Intention to apply (ITA)','x','Intention to apply']};
 const NCOL={a:['CSR','GHRM','LEAD','HRM','DIG','COC'],e:['EB'],m:['FIT','PJ','REP','PC','OI','JS','MEAN','JE','CRAFT','ENG','COM'],o:['RET','ADV','BRAND','OCB','PERF','INNO','ETH','UPB','CWB','APPLY','FIRM']};
 const GAP=[['EB','PJ'],['PJ','PERF'],['FIT','UPB'],['FIT','CWB'],['FIT','OCB']];
 const NS={sel:null,a:'',y:2019,gap:true};
@@ -546,7 +546,7 @@ const nsvg=document.getElementById('nSvg'),nfig=document.getElementById('nFig'),
 function nPapers(){return LIT.filter(p=>p[13].length&&(!NS.a||p[11]===NS.a)&&p[1]>=NS.y)}
 function nEdges(){const m=new Map();for(const p of nPapers())for(const e of p[13]){if(!m.has(e))m.set(e,[]);m.get(e).push(p)}return m}
 function nLayout(W,H){const L={},wide=W>=640;
- if(wide){const cw={a:Math.min(160,W*.18),e:Math.min(160,W*.17),m:Math.min(200,W*.23),o:Math.min(215,W*.25)},cx={a:(10+cw.a/2)/W,e:.31,m:.565,o:(W-10-cw.o/2)/W};
+ if(wide){const cw={a:Math.min(160,W*.18),e:Math.min(190,W*.2),m:Math.min(200,W*.23),o:Math.min(215,W*.25)},cx={a:(10+cw.a/2)/W,e:.315,m:.565,o:(W-10-cw.o/2)/W};
   for(const [c,ks] of Object.entries(NCOL)){const ks2=ks.filter(k=>NS.gap||NN[k][1]!=='g'),n=ks2.length,gap=(H-40)/Math.max(n,1);
    ks2.forEach((k,i)=>L[k]=[cx[c]*W,c==='e'?H/2:20+gap*(i+.5),cw[c]])}}
  else{const rows={a:[.05,.13],e:[.24],m:[.36,.45,.54],o:[.72,.81,.9]};
@@ -575,20 +575,23 @@ function nDraw(){const W=nfig.clientWidth,H=nfig.clientHeight;if(!W)return;nsvg.
   if(!n&&t!=='g'&&t!=='e')continue;
   const fill=t==='e'?'var(--ink)':t==='o'?'color-mix(in srgb,var(--br) 18%,var(--panel))':t==='x'?'color-mix(in srgb,var(--mute) 16%,var(--panel))':'var(--panel)';
   const stroke=t==='g'?'var(--dk)':t==='o'?'var(--br)':t==='e'?'var(--ink)':'var(--mute)';
-  const NSH={COC:'Đồng tạo',PC:'Tâm lý, tin',OI:'Đồng nhất',FIRM:'Doanh nghiệp',BRAND:'Thương hiệu',ETH:'Đạo đức',APPLY:'Ứng tuyển',RET:'Giữ chân',ADV:'Giới thiệu',DIG:'Mạng xã hội',HRM:'HRM',CSR:'CSR',JE:'Neo giữ',MEAN:'Ý nghĩa',CRAFT:'Job crafting',REP:'Hình ảnh',PERF:'Hiệu suất',INNO:'Sáng tạo',LEAD:'Lãnh đạo',GHRM:'Green HRM',FIT:'P-O fit',PJ:'P-J fit',UPB:'UPB',CWB:'CWB'};const lab=(L.wide||t==='e')?NN[k][0]:(NSH[k]||NN[k][0].split(',')[0]);
+  const NSH={CSR:'CSR',GHRM:'GHRM',LEAD:'Leadership',HRM:'HRM',DIG:'Social media',COC:'Co-creation',FIT:'P-O fit',PJ:'P-J fit',REP:'Image',PC:'PC & trust',OI:'OI',JS:'JS',MEAN:'MW & WB',JE:'JE',CRAFT:'JC',ENG:'EE',COM:'OC',RET:'TI / Retention',ADV:'Advocacy',BRAND:'BCB',OCB:'OCB',PERF:'JP',INNO:'IWB',ETH:'Ethical',UPB:'UPB',CWB:'CWB',APPLY:'ITA',FIRM:'FP'};const lab=(L.wide||t==='e')?NN[k][2]:(NSH[k]||NN[k][2]);
   s+=`<g class="nn" data-k="${k}" tabindex="0" role="button" aria-label="${NN[k][0]}: ${n} bài" opacity="${h?1:.28}"><rect x="${x-w/2}" y="${y-nh/2}" width="${w}" height="${nh}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${NS.sel===k?3:1.2}" ${t==='g'?'stroke-dasharray="5 4"':''}/>`+
    `<text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="${L.wide?12.5:10.5}" font-weight="${t==='e'?700:500}" fill="${t==='e'?'var(--panel)':t==='g'?'var(--dk)':'var(--ink)'}" style="stroke:${t==='e'?'var(--ink)':'var(--panel)'}">${esc(lab)}${t==='g'?' (trống)':L.wide?` · ${n}`:''}</text></g>`}
- nsvg.innerHTML=s}
+ nsvg.innerHTML=s;
+ for(const g of nsvg.querySelectorAll('.nn')){const r=g.querySelector('rect'),t=g.querySelector('text'),k=g.dataset.k,w=+r.getAttribute('width')-10;
+  let fs=+t.getAttribute('font-size');while(t.getComputedTextLength()>w&&fs>9){fs-=.5;t.setAttribute('font-size',fs)}}}
 function nPanelRender(){const el=document.getElementById('nPanel'),em=nEdges(),ps=nPapers();
  const li=arr=>`<ul class="plist">${arr.slice().sort((a,b)=>b[1]-a[1]).map(p=>`<li><span class="y">${p[1]}</span> · <a href="https://doi.org/${esc(p[6])}">${esc(p[2])}</a> <span class="sm mute">${esc(p[4])} · ${esc(p[7])}</span><div class="sm">${esc(p[9])}</div></li>`).join('')}</ul>`;
  if(!NS.sel){const top=[...em.entries()].sort((a,b)=>b[1].length-a[1].length).slice(0,8);
-  el.innerHTML=`<span class="tag">Tổng quan</span><h3>${ps.length} bài, ${em.size} quan hệ</h3><p class="sm">Bấm một ô hoặc một mũi tên để xem bài. Quan hệ được kiểm định nhiều nhất:</p><div class="rel">${top.map(([e,v])=>{const[a,b]=e.split('>');return`<button data-e="${e}">${NN[a][0].split(',')[0]} → ${NN[b][0].split(',')[0]} · ${v.length}</button>`}).join('')}</div><p class="note" style="margin-top:12px">Gần như mọi đường đi về giữ chân, cam kết, gắn kết. Không bài nào nối EB với UPB hay CWB, và chưa bài nào đo P-J fit ở nhân viên hiện tại.</p>`;return}
+  el.innerHTML=`<span class="tag">Tổng quan</span><h3>${ps.length} bài, ${em.size} quan hệ</h3><p class="sm">Bấm một ô hoặc một mũi tên để xem bài. Quan hệ được kiểm định nhiều nhất:</p><div class="rel">${top.map(([e,v])=>{const[a,b]=e.split('>');return`<button data-e="${e}">${nAb(a)} → ${nAb(b)} · ${v.length}</button>`}).join('')}</div><p class="note" style="margin-top:12px">Gần như mọi đường đi về giữ chân, cam kết, gắn kết. Không bài nào nối EB với UPB hay CWB, và chưa bài nào đo P-J fit ở nhân viên hiện tại.</p>`;return}
  if(NS.sel.includes('>')){const[a,b]=NS.sel.split('>'),v=em.get(NS.sel)||[],g=GAP.some(x=>x.join('>')===NS.sel);
   el.innerHTML=`<span class="tag">Quan hệ</span><h3>${NN[a][0]} → ${NN[b][0]}</h3>`+(v.length?`<p class="sm mute">${v.length} bài</p>`+li(v):g?`<p>Chưa bài nào trong 122 bài kiểm định quan hệ này. Đây là đường đề tài đề xuất (${a==='FIT'&&b==='OCB'?'H3':a==='FIT'&&b==='UPB'?'H4':a==='FIT'&&b==='CWB'?'H6':a==='EB'?'H2':'H5'}).</p>`:'<p>Không có bài nào với bộ lọc hiện tại.</p>')+`<button class="btn" id="nClr" style="margin-top:6px">Xem toàn mạng</button>`;return}
  const k=NS.sel,inn=[],out=[];for(const[e,v] of em){const[a,b]=e.split('>');if(b===k)inn.push([a,v]);if(a===k)out.push([b,v])}
  const all=[...new Map([...inn,...out].flatMap(([,v])=>v).map(p=>[p[0],p])).values()];
- const chips=(arr,dir)=>arr.sort((x,y)=>y[1].length-x[1].length).map(([o,v])=>`<button data-e="${dir?k+'>'+o:o+'>'+k}">${dir?'→ ':''}${NN[o][0].split(',')[0]}${dir?'':' →'} · ${v.length}</button>`).join('');
+ const chips=(arr,dir)=>arr.sort((x,y)=>y[1].length-x[1].length).map(([o,v])=>`<button data-e="${dir?k+'>'+o:o+'>'+k}">${dir?'→ ':''}${nAb(o)}${dir?'':' →'} · ${v.length}</button>`).join('');
  el.innerHTML=`<span class="tag">Biến</span><h3>${NN[k][0]}</h3>`+(NN[k][1]==='g'?'<p>Chưa có bài nào trong 122 bài đo biến này cùng EB. Đề tài đưa biến này vào mô hình.</p>':`<p class="sm mute">${all.length} bài</p>`)+(inn.length?`<p class="sm" style="margin:4px 0">Đi vào từ</p><div class="rel">${chips(inn,0)}</div>`:'')+(out.length?`<p class="sm" style="margin:8px 0 4px">Dẫn tới</p><div class="rel">${chips(out,1)}</div>`:'')+(all.length?li(all):'')+`<button class="btn" id="nClr" style="margin-top:6px">Xem toàn mạng</button>`}
+function nAb(k){const m=NN[k][0].match(/\(([^)]+)\)$/);return m?m[1]:NN[k][0]}
 function nSel(v){NS.sel=NS.sel===v?null:v;nDraw();nPanelRender()}
 nsvg.onclick=e=>{const g=e.target.closest('.nn,.ne');if(g)nSel(g.dataset.k||g.dataset.e);else if(NS.sel)nSel(NS.sel)};
 nsvg.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.nn')){e.preventDefault();nSel(e.target.closest('.nn').dataset.k)}};
