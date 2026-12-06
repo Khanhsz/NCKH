@@ -10,18 +10,24 @@ exec(open(os.path.join(D,'library_models.py')).read())
 exec(open(os.path.join(D,'extra_models.py')).read())
 N2=len(B)
 exec(open(os.path.join(D,'extra3_models.py')).read())
-LN=[dict(k='H1',t='EB → P-O fit',c='EB → P-O fit',s=['EB'],d=['FIT']),
+DVS=['OCB','CWB','UPB']
+DVN=dict(OCB='OCB',CWB='CWB',UPB='UPB')
+def lanes_for(dv):
+  return [dict(k='H1',t='EB → P-O fit',c='EB → P-O fit',s=['EB'],d=['FIT']),
  dict(k='H2',t='EB → P-J fit',c='EB → P-J fit',s=['EB'],d=['PJ']),
- dict(k='H3',t='P-O fit → OCB',c='P-O fit → OCB',s=['FIT'],d=['OCB']),
- dict(k='H4',t='P-O fit → UPB',c='P-O fit → UPB',s=['FIT'],d=['UPB']),
- dict(k='H5',t='P-J fit → task performance',c='P-J fit → performance',s=['PJ'],d=['PERF']),
- dict(k='H6',t='P-O fit → CWB',c='P-O fit → CWB',s=['FIT'],d=['CWB']),
- dict(k='D',t='EB → hành vi & hiệu suất (không qua fit)',c='EB → hành vi, hiệu suất',s=['EB'],d=['OCB','UPB','CWB','PERF','INNO']),
+ dict(k='H3',t=f'P-O fit → {dv}',c=f'P-O fit → {dv}',s=['FIT'],d=[dv]),
+ dict(k='H4',t=f'P-J fit → {dv}',c=f'P-J fit → {dv}',s=['PJ'],d=[dv]),
+ dict(k='H5',t=f'EB → {dv} (tác động trực tiếp)',c=f'EB → {dv}',s=['EB'],d=[dv]),
+ dict(k='S',t=f'Căn cứ khác về {dv}: biến trung gian, điều tiết, bối cảnh',c=f'Căn cứ khác về {dv}',s=[],d=[dv]),
  dict(k='O',t='Mô hình EB khác: giữ chân, gắn kết, thu hút ứng viên',c='EB → đầu ra khác'),
- dict(k='N',t='Bài nền khác không có EB (fit, OCB, UPB, CWB không nằm trên đường của đề tài)',c='Bài nền khác')]
-NOTES=json.load(open(os.path.join(D,'lane_notes.json'))) if os.path.exists(os.path.join(D,'lane_notes.json')) else {}
-for l in LN:
-  if l['k'] in NOTES: l['n']=NOTES[l['k']]
+ dict(k='N',t=f'Bài nền khác (không có EB, không có {dv})',c='Bài nền khác')]
+NOTES=json.load(open(os.path.join(D,'lane_notes.json')))
+LNS={}
+for dv in DVS:
+  LNS[dv]=lanes_for(dv)
+  for l in LNS[dv]:
+    n=NOTES.get(dv,{}).get(l['k']) or NOTES.get(l['k'])
+    if n: l['n']=n
 def cap(auth,year):
   a=re.sub(r'\s*\d{4}$','',auth).strip()
   if 'et al' not in a:
@@ -53,21 +59,56 @@ _dc=Counter(c['cap'] for c in cards);_seen=Counter()
 for c in cards:
   if _dc[c['cap']]>1:
     _seen[c['cap']]+=1; c['cap']=c['cap']+'abcdefgh'[_seen[c['cap']]-1]
+OLDH=dict(OCB={},CWB={},UPB={})
+def fam(c,x):return c['v'][x][1]
+def fwd(c,st):
+  fw=set(st)
+  for _ in range(8):
+    for a,b in c['e']:
+      if a in fw: fw.add(b)
+  return fw
+def chain(c,mid,dv):
+  m=[x for x in fwd(c,[x for x in c['v'] if fam(c,x)=='EB']) if fam(c,x)==mid]
+  return any(fam(c,x)==dv for x in fwd(c,m)-set(m))
 for i,c in enumerate(cards):
-  c['i']=i
-  c['d']=[l['k'] for l in LN if 's' in l and reach(c['v'],c['e'],l['s'],l['d'])]
-  c['s']=[h for h in c['hs'] if h not in c['d']]
-  hd=[k for k in c['d'] if k.startswith('H')]
+  c['i']=i;c['A']={}
   hasEB=any(v[1]=='EB' for v in c['v'].values())
-  if hd: c['p'],c['ps']=hd[0],0
-  elif 'D' in c['d']: c['p'],c['ps']='D',0
-  elif c['s']: c['p'],c['ps']=c['s'][0],1
-  else:
-    k='N' if c['lib']==2 and not hasEB else 'O'; c['p'],c['ps']=k,0; c['d'].append(k)
-  if not hasEB and 'D' in c['d']: c['d'].remove('D')
+  for dv in DVS:
+    d=[l['k'] for l in LNS[dv] if l['k'].startswith('H') and reach(c['v'],c['e'],l['s'],l['d'])]
+    s=[{'H1':'H1','H2':'H2',**OLDH[dv]}.get(h) for h in c['hs']]
+    for m in c['m']:
+      if fam(c,m[2])==dv and fam(c,m[0])=='FIT': s.append('H3')
+      if fam(c,m[2])==dv and fam(c,m[0])=='PJ': s.append('H4')
+    s=sorted({x for x in s if x and x not in d})
+    hasDV=any(v[1]==dv for v in c['v'].values())
+    if d: p,ps=d[0],0
+    elif s: p,ps=s[0],1
+    else:
+      p,ps=('S' if hasDV else 'O' if hasEB else 'N'),0
+    if hasDV and not any(k in d for k in ('H3','H4','H5')): d.append('S')
+    if p in ('O','N'): d.append(p)
+    c['A'][dv]=[d,s,p,ps]
   del c['hs']
-data=dict(cards=cards,lanes=LN,nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3))
+def qk(c):return (0 if c['Q'].startswith('Q1') and '*' not in c['Q'] else 1 if '*' not in c['Q'] else 2,-c['y'])
+def ev(f):return [c['i'] for c in sorted([c for c in cards if f(c)],key=qk)]
+def edge(c,S,Dd):return any(fam(c,a) in S and fam(c,b) in Dd for a,b in c['e'])
+PM=dict(H1=ev(lambda c:'H1' in c['A']['OCB'][0]),H2=ev(lambda c:'H2' in c['A']['OCB'][0]),dv={})
+for dv in DVS:
+  X=PM['dv'][dv]={k:ev(lambda c,k=k:k in c['A'][dv][0]) for k in ('H3','H4','H5')}
+  X['H3d']=sum(1 for c in cards if edge(c,['FIT'],[dv]))
+  X['H4d']=sum(1 for c in cards if edge(c,['PJ'],[dv]))
+  X['H6a']=ev(lambda c:chain(c,'FIT',dv));X['H6b']=ev(lambda c:chain(c,'PJ',dv))
+  X['n']=sum(1 for c in cards if any(v[1]==dv for v in c['v'].values()))
+  X['br']=[[m,sum(1 for c in cards if edge(c,[m],[dv]))] for m in ('OI','ENG','JS','COM','PC')]
+  X['mods']=ev(lambda c:any(fam(c,m[0]) in ('FIT','PJ') and fam(c,m[2])==dv for m in c['m']))
+PM['fitOI']=sum(1 for c in cards if edge(c,['FIT','PJ'],['OI']))
+PM['fitENG']=sum(1 for c in cards if edge(c,['FIT','PJ'],['ENG']))
+PM['fitJS']=sum(1 for c in cards if edge(c,['FIT','PJ'],['JS']))
+data=dict(cards=cards,lanes=LNS,pm=PM,nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3))
 out=open(os.path.join(D,'board.src.html')).read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))
 open(os.path.join(D,'..','board.html'),'w').write(out)
-for l in LN:
-  k=l['k'];print(k,'direct:',[c['cap'] for c in cards if k in c['d']][:14],'| support:',len([c for c in cards if k in c['s']]),'| primary:',sum(1 for c in cards if c['p']==k))
+for dv in DVS:
+  print('==',dv,{k:(len(v) if isinstance(v,list) else v) for k,v in PM['dv'][dv].items() if k!='br'},PM['dv'][dv]['br'])
+  for l in LNS[dv]:
+    k=l['k'];print(' ',k,'direct:',sum(1 for c in cards if k in c['A'][dv][0]),'| support:',sum(1 for c in cards if k in c['A'][dv][1]),'| primary:',sum(1 for c in cards if c['A'][dv][2]==k))
+print('H1',len(PM['H1']),'H2',len(PM['H2']),PM['fitOI'],PM['fitENG'],PM['fitJS'])

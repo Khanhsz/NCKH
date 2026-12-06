@@ -62,6 +62,32 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);justify-content:center;margin-top:10px}
 .key i{display:inline-block;width:26px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:6px}
 .key i.r{border-color:var(--red);border-top-width:3px}.key i.m{border-top:2px dashed #2b6cb0}
+.pm{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgb(0 0 0/.06);padding:18px clamp(12px,2.4vw,28px) 20px;margin-top:18px}
+.pmhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.pmhead .lab{font-size:14px;color:var(--mute)}
+.pm .lnote{margin:10px 0 6px}
+.pmfig svg{display:block;width:100%;height:auto;margin:6px auto 0;max-width:1080px}
+.pmfig text{font-family:Arimo,Arial,sans-serif}
+.pmfig .ct{font-family:Tinos,"Times New Roman",serif}
+.pm h3{font:700 19px/1.2 Tinos,"Times New Roman",serif;margin:22px 0 8px}
+.hyp{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.hyp li{border-left:3px solid var(--tab);padding:2px 0 2px 12px}
+.hyp li.gap{border-left-color:var(--red)}
+.hyp .hk{font-weight:700}
+.hyp .cnt{font-size:14px;color:var(--mute)}
+.hyp .cnt.z{color:var(--red);font-weight:600}
+.hyp .ci{display:block;font:400 16px/1.35 Tinos,"Times New Roman",serif;color:var(--red)}
+.hyp .br{display:block;font-size:14px;color:var(--mute)}
+.hyp button,.rec button{font:inherit;font-size:13px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:4px}
+.tbl{overflow-x:auto;border:1px solid var(--line)}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.tbl thead th{background:var(--tab);color:var(--tabink);font-weight:600}
+.tbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .z{color:var(--red);font-weight:700}
+.tbl col.on{background:var(--soft)}
+.rec{max-width:85ch;margin:14px 0 0;font-size:15.5px}
+.rec b{color:var(--red)}
 footer{font-size:14px;color:var(--mute);padding:20px 0 40px;max-width:80ch}
 @media(max-width:600px){.tag{font-size:19px}}
 </style>
@@ -70,10 +96,20 @@ footer{font-size:14px;color:var(--mute);padding:20px 0 40px;max-width:80ch}
 <header class="wrap top">
   <a class="back" href="https://claude.ai/artifact/P93WgHk4rBkBhmdjsR6Yvy">← Tổng quan lý thuyết EB</a><br>
   <h1 class="banner">Research Model</h1>
-  <p class="lead">Mô hình nghiên cứu của từng bài, xếp theo mối quan hệ trong đề tài: EB → P-O fit / P-J fit → OCB, UPB, CWB, task performance. Mũi tên đỏ là đúng mối quan hệ của nhóm đang xem; chữ đỏ dưới hình là tác giả, năm.</p>
+  <p class="lead">Mô hình đề xuất của đề tài và mô hình nghiên cứu của từng bài làm căn cứ. Thẻ bên dưới xếp theo giả thuyết H1–H5 của mô hình đề xuất; mũi tên đỏ trong hình là đúng mối quan hệ của nhóm đang xem, chữ đỏ dưới hình là tác giả, năm.</p>
   <p class="stat" id="stat"></p>
   <div class="key"><span><i></i>Quan hệ trong bài</span><span><i class="r"></i>Đúng mối quan hệ của nhóm</span><span><i class="m"></i>Biến điều tiết</span><span>Thẻ viền liền: bài kiểm định · viền đứt: bài làm căn cứ</span></div>
 </header>
+<section class="wrap" aria-labelledby="pmh"><div class="pm" id="model">
+  <div class="pmhead"><h2 class="tag" id="pmh">Mô hình đề xuất</h2><span class="lab" id="dvl">Biến phụ thuộc:</span><span class="seg" role="group" aria-labelledby="dvl" id="dvsel"></span></div>
+  <p class="lnote" id="pmlead"></p>
+  <div class="pmfig" id="pmfig"></div>
+  <h3>Giả thuyết và căn cứ</h3>
+  <ol class="hyp" id="hyp"></ol>
+  <h3>So sánh ba phương án biến phụ thuộc</h3>
+  <div class="tbl"><table id="cmp"></table></div>
+  <p class="rec" id="rec"></p>
+</div></section>
 <div class="bar"><div class="wrap">
   <div class="chips" id="chips" role="group" aria-label="Chọn mối quan hệ"></div>
   <div class="tools">
@@ -82,13 +118,13 @@ footer{font-size:14px;color:var(--mute);padding:20px 0 40px;max-width:80ch}
   </div>
 </div></div>
 <main class="wrap" id="board"></main>
-<footer class="wrap">Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mô hình chép từ tóm tắt trên OpenAlex; thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn. Hạng Q theo hiểu biết hiện có, dấu * là tạp chí cần kiểm tra trên scimagojr.com. Bài khái niệm không có mô hình nên không có thẻ; vài bài định tính hoặc tổng hợp được vẽ theo chủ đề chính và đều gắn “chỉ có tóm tắt”. Thẻ “mới bổ sung · đợt 2” là 100 bài và “đợt 3” là 251 bài thêm vào tháng 12/2026 (2019–2026, tạp chí Q1/Q2), mã hoá mô hình từ tóm tắt.</footer>
+<footer class="wrap">Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mô hình chép từ tóm tắt trên OpenAlex; thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn. Hạng Q theo hiểu biết hiện có, dấu * là tạp chí cần kiểm tra trên scimagojr.com. Bài khái niệm không có mô hình nên không có thẻ; vài bài định tính hoặc tổng hợp được vẽ theo chủ đề chính và đều gắn “chỉ có tóm tắt”. Mô hình đề xuất: số bài trên mỗi mũi tên đếm các bài có đường đi từ biến đầu tới biến cuối trong mô hình của chính bài đó (nối thẳng hoặc qua biến trung gian); bài chỉ dùng fit làm biến điều tiết được tính là căn cứ, không tính là kiểm định. Thẻ “mới bổ sung · đợt 2” là 100 bài và “đợt 3” là 251 bài thêm vào tháng 12/2026 (2019–2026, tạp chí Q1/Q2), mã hoá mô hình từ tóm tắt.</footer>
 <script>
 const DATA=/*DATA*/;
 {
-const C=DATA.cards,LN=DATA.lanes,AUD={nv:'Nhân viên',uv:'Ứng viên',dn:'Doanh nghiệp'};
+const C=DATA.cards,PM=DATA.pm,DVS=['OCB','CWB','UPB'],AUD={nv:'Nhân viên',uv:'Ứng viên',dn:'Doanh nghiệp'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const F={lane:'',q:'',a:''};
+const F={lane:'',q:'',a:'',dv:'OCB'};let LN=DATA.lanes.OCB;
 function wrap(t,maxw,fs){const cw=fs*.55,L=[];let cur='';for(const w of String(t).split(/\s+/)){const nx=cur?cur+' '+w:w;if(nx.length*cw>maxw&&cur){L.push(cur);cur=w}else cur=nx}if(cur)L.push(cur);return L}
 function fit(t,maxw,big){for(let fs=big;fs>=9.5;fs-=.5){const L=wrap(t,maxw,fs);if(L.length<=3&&L.every(l=>l.length*fs*.55<=maxw+2))return[L,fs]}return[wrap(t,maxw,9.5),9.5]}
 function layers(md){const ns=[...new Set(md.e.flat())],lay={};ns.forEach(n=>lay[n]=0);
@@ -99,7 +135,7 @@ function layers(md){const ns=[...new Set(md.e.flat())],lay={};ns.forEach(n=>lay[
  return cols}
 // edges on some path from family s to family d (direct lanes), or into d (supporting papers)
 function hlEdges(md,ln,sup){const H=new Set();if(!ln||!ln.s)return H;const fam=c=>md.v[c][1],S=ln.s,D=ln.d;
- if(sup){md.e.forEach(([a,b])=>{if(D.includes(fam(b)))H.add(a+'>'+b)});return H}
+ if(sup||!S.length){md.e.forEach(([a,b])=>{if(D.includes(fam(b)))H.add(a+'>'+b)});return H}
  const fw=new Set(Object.keys(md.v).filter(c=>S.includes(fam(c)))),bw=new Set(Object.keys(md.v).filter(c=>D.includes(fam(c))));
  for(let k=0;k<6;k++)md.e.forEach(([a,b])=>{if(fw.has(a))fw.add(b);if(bw.has(b))bw.add(a)});
  md.e.forEach(([a,b])=>{if(fw.has(a)&&bw.has(b)&&!(D.includes(fam(a))&&!S.includes(fam(a))))H.add(a+'>'+b)});return H}
@@ -148,13 +184,75 @@ function figs(){const f=document.querySelector('.card .fig');if(!f)return;const 
  for(const el of document.querySelectorAll('.card')){const c=C[+el.dataset.i],ln=LN.find(l=>l.k===el.dataset.l);el.querySelector('.fig').innerHTML=draw(c,W,hlEdges(c,ln,el.classList.contains('sup')))}}
 new ResizeObserver(()=>{const f=document.querySelector('.card .fig');if(f&&Math.floor(f.clientWidth)!==lastW)figs()}).observe(document.getElementById('board'));
 const chips=document.getElementById('chips');
-chips.innerHTML=`<button data-l="" aria-pressed="true">Tất cả</button>`+LN.map(l=>`<button data-l="${l.k}" aria-pressed="false">${l.k.startsWith('H')?`<b>${l.k}</b> `:''}${esc(l.c)}</button>`).join('');
-function setLane(k,scroll){F.lane=k;for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.l===k);try{history.replaceState(null,'',k?'#'+k.toLowerCase():location.pathname)}catch(e){}render();if(scroll)document.getElementById('board').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+const DVF={OCB:['Organizational','Citizenship','Behavior (OCB)'],CWB:['Counterproductive','Work Behavior','(CWB)'],UPB:['Unethical','Pro-organizational','Behavior (UPB)']};
+const SG={OCB:'+',CWB:'−',UPB:'+'};
+const cp=i=>C[i].cap;
+// indirect support shown when a path has no direct Q1/Q2 test
+const BR={OCB:{H5:'',H4:''},
+ CWB:{H5:['Gián tiếp: EB → identification (13 bài)','và identification → CWB (9 bài)']},
+ UPB:{H3:['Cầu nối: P-O fit → identification (1 bài)','và identification → UPB (17 bài)'],H4:['Chưa có cơ sở lý thuyết rõ cho đường này']}};
+const CTX={OCB:'Tran Huy et al. (2026, Việt Nam), Tran (2024a, 2024b, Việt Nam), Nguyen Thi Thanh Thuy & Phinaitrup (2021, khu vực công Việt Nam), Kaur et al. (2020, ngân hàng tư nhân Ấn Độ), Haerani et al. (2020, doanh nghiệp nhà nước Indonesia)',
+ CWB:'Bari et al. (2020, ngân hàng Pakistan), Ma et al. (2019, tập đoàn nhà nước Trung Quốc), Hattab et al. (2022, khu vực công Indonesia); chưa bài nào ở Việt Nam',
+ UPB:'Nguyen et al. (2025, ngân hàng Việt Nam: mạnh hơn ở ngân hàng tư nhân), Tran Huy et al. (2026, Việt Nam), Gigol (2021, sở hữu nhà nước), Kim et al. (2021, công chức Hàn Quốc), Miao et al. (2019, cơ quan nhà nước Trung Quốc)'};
+function paths(dv){const X=PM.dv[dv];return[
+ {k:'H1',a:'EB',b:'P-O fit',sg:'+',L:PM.H1},{k:'H2',a:'EB',b:'P-J fit',sg:'+',L:PM.H2},
+ {k:'H3',a:'P-O fit',b:dv,sg:SG[dv],L:X.H3,nd:X.H3d},{k:'H4',a:'P-J fit',b:dv,sg:SG[dv],L:X.H4,nd:X.H4d},
+ {k:'H5',a:'EB',b:dv,sg:SG[dv],L:X.H5}]}
+function cites(L,n){const t=L.slice(0,n).map(cp);if(L.length>n)t.push(`+${L.length-n} bài khác`);return t}
+function drawModel(dv,W){const P=Object.fromEntries(paths(dv).map(p=>[p.k,p])),wide=W>=760,br=BR[dv]||{};
+ const mk=`<marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker><marker id="pd" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker>`;
+ const box=(cx,cy,w,h,L,fs)=>`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/>`+L.map((l,j)=>`<text x="${cx}" y="${cy+(j-(L.length-1)/2)*fs*1.25+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--ink)">${esc(l)}</text>`).join('');
+ const ar=(x1,y1,x2,y2)=>`<path d="M${x1},${y1}L${x2},${y2}" stroke="var(--ink)" stroke-width="2" marker-end="url(#pa)"/>`;
+ const tg=(x,y,t,fs)=>{const w=t.length*fs*.6+12;return`<rect x="${x-w/2}" y="${y-fs*.8}" width="${w}" height="${fs*1.6}" rx="3" fill="var(--tab)"/><text x="${x}" y="${y+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--tabink)">${esc(t)}</text>`};
+ const ct=(x,y,anc,p,dir)=>{let L=p.L.length?cites(p.L,3):['Chưa có bài Q1/Q2 kiểm định'],g=[];if(!p.L.length&&br[p.k])g=br[p.k];
+  const lines=L.map(t=>[t,'r']).concat(g.map(t=>[t,'g'])),lh=19,y0=dir<0?y-(lines.length-1)*lh:y;
+  return lines.map(([t,c],j)=>`<text class="ct" x="${x}" y="${y0+j*lh}" text-anchor="${anc}" font-size="${c==='g'?13.5:16}" ${c==='g'?'fill="var(--mute)" font-style="italic"':'fill="var(--red)"'}${!p.L.length&&c==='r'?' font-style="italic"':''}>${esc(t)}</text>`).join('')};
+ if(wide){const D=DVF[dv];let s='';
+  s+=`<rect x="8" y="8" width="984" height="512" fill="none" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="7 5"/>`;
+  s+=`<path d="M214,236L372,146L628,146L786,236" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#pd)"/><path d="M214,284L372,374L628,374L786,284" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#pd)"/>`;
+  s+=ar(200,218,383,104)+ar(200,302,383,416)+ar(617,104,800,218)+ar(617,416,800,302)+ar(232,260,768,260);
+  s+=box(130,260,200,86,['Employer','Branding (EB)'],18)+box(500,90,230,70,['Person–Organization','Fit (P-O fit)'],17)+box(500,430,230,70,['Person–Job','Fit (P-J fit)'],17)+box(870,260,210,86,D,16);
+  s+=tg(292,160,'H1 (+)',14)+tg(292,360,'H2 (+)',14)+tg(708,160,`H3 (${SG[dv]})`,14)+tg(708,360,`H4 (${SG[dv]})`,14)+tg(330,260,`H5 (${SG[dv]})`,14);
+  s+=`<text x="500" y="168" text-anchor="middle" font-size="13.5" fill="var(--mute)">H6a: EB → P-O fit → ${dv} (trung gian)</text><text x="500" y="362" text-anchor="middle" font-size="13.5" fill="var(--mute)">H6b: EB → P-J fit → ${dv} (trung gian)</text>`;
+  s+=ct(276,138,'end',P.H1,-1)+ct(276,398,'end',P.H2,1)+ct(724,138,'start',P.H3,-1)+ct(724,398,'start',P.H4,1)+ct(560,244,'middle',P.H5,-1);
+  s+=`<rect x="250" y="500" width="500" height="34" fill="var(--card)" stroke="var(--mute)" stroke-dasharray="7 5"/><text x="500" y="522" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">H7 · MGA: ngân hàng nhà nước vs ngân hàng tư nhân</text>`;
+  return`<svg viewBox="0 0 1000 540" role="img" aria-label="Mô hình đề xuất: EB tác động tới P-O fit và P-J fit, hai loại fit tác động tới ${dv}, EB tác động trực tiếp tới ${dv}; so sánh ngân hàng nhà nước và tư nhân">${mk}${s}</svg>`}
+ let s='';const n=k=>P[k].L.length;
+ s+=`<rect x="4" y="4" width="352" height="446" fill="none" stroke="var(--mute)" stroke-dasharray="6 4"/>`;
+ s+=ar(140,74,96,186)+ar(220,74,264,186)+ar(96,254,146,364)+ar(264,254,214,364)+ar(180,74,180,364);
+ s+=box(180,44,200,58,['Employer Branding','(EB)'],14)+box(88,220,150,64,['P-O fit'],15)+box(272,220,150,64,['P-J fit'],15)+box(180,396,220,60,DVF[dv],12.5);
+ const t2=(x,y,k)=>tg(x,y,`${k} · ${n(k)} bài`,11.5);
+ s+=t2(92,128,'H1')+t2(268,128,'H2')+t2(92,306,'H3')+t2(268,306,'H4')+t2(180,300,'H5');
+ s+=`<text x="180" y="474" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">H7 · MGA: NH nhà nước vs NH tư nhân</text>`;
+ return`<svg viewBox="0 0 360 484" style="max-width:460px" role="img" aria-label="Mô hình đề xuất: EB tới P-O fit và P-J fit, tới ${dv}">${mk}${s}</svg>`}
+function renderModel(){const dv=F.dv,X=PM.dv[dv],br=BR[dv]||{};
+ document.getElementById('dvsel').innerHTML=DVS.map(k=>`<button data-v="${k}" aria-pressed="${k===dv}">${k}${k==='OCB'?' · khuyến nghị':''}</button>`).join('');
+ document.getElementById('pmlead').innerHTML=`EB → P-O fit &amp; P-J fit → <b>${dv}</b>, kiểm định riêng cho ngân hàng nhà nước và ngân hàng tư nhân. Chữ đỏ cạnh mỗi mũi tên là bài Q1/Q2 đã kiểm định đúng đường đó (ưu tiên Q1 và bài mới). Đổi biến phụ thuộc thì hình, căn cứ và các nhóm thẻ bên dưới đổi theo.`;
+ const fg=document.getElementById('pmfig');fg.innerHTML=drawModel(dv,fg.clientWidth||1000);
+ const li=paths(dv).map(p=>{const z=!p.L.length;return`<li class="${z||p.L.length===1?'gap':''}"><span class="hk">${p.k} (${p.sg})</span> ${esc(p.a)} → ${esc(p.b)} · <span class="cnt${z?' z':''}">${z?'chưa có bài Q1/Q2 kiểm định':p.L.length+' bài kiểm định'+(p.nd!=null&&p.nd!==p.L.length?` (${p.nd} nối thẳng)`:'')}</span>${p.L.length?`<span class="ci">${esc(cites(p.L,10).join('; '))}</span>`:''}${z&&br[p.k]?`<span class="br">${esc(br[p.k].join(' '))}</span>`:''}<button data-l="${p.k}">Xem mô hình các bài ${p.k}</button></li>`}).join('');
+ const med=['a','b'].map((s,j)=>{const f=j?'P-J fit':'P-O fit',L=X['H6'+s],up=j?'H2 + H4':'H1 + H3';return`<li class="gap"><span class="hk">H6${s}</span> EB → ${f} → ${dv} (trung gian) · <span class="cnt z">${L.length?L.length+' bài':'chưa bài nào kiểm định trọn chuỗi'}</span><span class="br">Căn cứ ghép từ ${up}. Đây là đóng góp chính của đề tài.</span></li>`}).join('');
+ const mga=`<li><span class="hk">H7</span> Các đường H1–H6 khác nhau giữa ngân hàng nhà nước và ngân hàng tư nhân (phân tích đa nhóm) · <span class="cnt">bối cảnh gần nhất</span><span class="br">${esc(CTX[dv])}</span></li>`;
+ document.getElementById('hyp').innerHTML=li+med+mga;
+ const rows=[['Số bài có biến này trong kho',k=>PM.dv[k].n],['H3 P-O fit → biến phụ thuộc',k=>PM.dv[k].H3.length+(PM.dv[k].H3d!==PM.dv[k].H3.length?` (${PM.dv[k].H3d} nối thẳng)`:'')],['H4 P-J fit → biến phụ thuộc',k=>PM.dv[k].H4.length+(PM.dv[k].H4d!==PM.dv[k].H4.length?` (${PM.dv[k].H4d} nối thẳng)`:'')],['H5 EB → biến phụ thuộc',k=>PM.dv[k].H5.length],
+  ['Đường gián tiếp mạnh nhất trong kho',k=>PM.dv[k].br.slice().sort((a,b)=>b[1]-a[1]).slice(0,2).map(([m,c])=>({OI:'identification',ENG:'gắn kết',JS:'hài lòng',COM:'cam kết',PC:'hợp đồng tâm lý'}[m])+' → '+k+': '+c+' bài').join('; ')],
+  ['Bối cảnh Việt Nam, ngân hàng, khu vực công',k=>({OCB:'Tốt: 4 bài ở Việt Nam, 1 ngân hàng tư nhân, 1 DNNN',CWB:'Yếu: 1 ngân hàng, 1 DNNN, chưa có Việt Nam',UPB:'Tốt: ngân hàng Việt Nam (so sánh nhà nước – tư nhân), sở hữu nhà nước, khu vực công'})[k]],
+  ['Đo lường',k=>({OCB:'Thang quen thuộc (Lee & Allen, 2002); tự báo cáo ít nhạy cảm',CWB:'Nhạy cảm, dễ bị khai thấp; ngân hàng kiểm soát chặt nên phương sai nhỏ',UPB:'Nhạy cảm nhất (Umphress et al., 2010, 6 mục); rủi ro thiên lệch mong muốn xã hội cao'})[k]],
+  ['Độ mới',k=>({OCB:'Thấp: fit → OCB đã nhiều bài; mới ở chỗ đặt EB trước fit',CWB:'Trung bình',UPB:'Cao: chưa có bài fit → UPB nào'})[k]],
+  ['Đánh giá',k=>({OCB:'An toàn nhất, mọi đường đều có bài làm căn cứ',CWB:'Yếu nhất: thiếu H5, H3 chỉ có bài Q2',UPB:'Mới nhất nhưng H3, H4 phải dựa vào lập luận gián tiếp'})[k]]];
+ const zc=v=>/^0\b/.test(String(v))?' z':'';
+ document.getElementById('cmp').innerHTML=`<colgroup><col>${DVS.map(k=>`<col class="${k===dv?'on':''}">`).join('')}</colgroup><thead><tr><th scope="col">Tiêu chí</th>${DVS.map(k=>`<th scope="col">${k}</th>`).join('')}</tr></thead><tbody>`+rows.map(([h,f],i)=>`<tr><th scope="row">${h}</th>${DVS.map(k=>{const v=f(k);return`<td class="${i<4?'num':''}${zc(v)}">${esc(v)}</td>`}).join('')}</tr>`).join('')+'</tbody>';
+ document.getElementById('rec').innerHTML=`<b>Khuyến nghị: chọn OCB.</b> Đây là phương án duy nhất mà mọi mũi tên (trừ H2, giống nhau ở cả ba phương án) đều có bài Q1/Q2 kiểm định, có bài ở Việt Nam và ở ngân hàng, và có sẵn 6 bài đo cả P-O fit lẫn P-J fit trong cùng mô hình. Phần mới của đề tài là chuỗi EB → fit → OCB (H6a, H6b) và phân tích đa nhóm (H7), chưa bài nào làm. UPB là phương án thay thế nếu muốn đề tài mới hơn: Nguyen et al. (2025) đã cho thấy khác biệt nhà nước – tư nhân ở ngân hàng Việt Nam, nhưng H3, H4 chưa có bài kiểm định và UPB khó đo trung thực ở ngân hàng. CWB không nên chọn: thiếu H5 và chỉ có bài Q2 cho H3.`}
+function applyDV(k){F.dv=k;LN=DATA.lanes[k];for(const c of C)[c.d,c.s,c.p,c.ps]=c.A[k];
+ chips.innerHTML=`<button data-l="" aria-pressed="${!F.lane}">Tất cả</button>`+LN.map(l=>`<button data-l="${l.k}" aria-pressed="${F.lane===l.k}">${l.k.startsWith('H')?`<b>${l.k}</b> `:''}${esc(l.c)}</button>`).join('');renderModel()}
+let lastMW=0;new ResizeObserver(()=>{const w=document.getElementById('pmfig').clientWidth;if((w>=760)!==(lastMW>=760)){lastMW=w;renderModel()}lastMW=w}).observe(document.getElementById('pmfig'));
+document.getElementById('dvsel').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===F.dv)return;applyDV(b.dataset.v);setLane(LN.some(l=>l.k===F.lane)?F.lane:'',0)};
+document.getElementById('model').addEventListener('click',e=>{const b=e.target.closest('.hyp button');if(b)setLane(b.dataset.l,1)});
+function setLane(k,scroll){F.lane=k;for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.l===k);try{history.replaceState(null,'','#'+F.dv.toLowerCase()+(k?'-'+k.toLowerCase():''))}catch(e){}render();if(scroll)document.getElementById('board').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 chips.onclick=e=>{const b=e.target.closest('button');if(b)setLane(b.dataset.l,0)};
 document.getElementById('board').onclick=e=>{const b=e.target.closest('.hs button');if(b)setLane(b.dataset.l,1)};
 document.getElementById('q').oninput=e=>{F.q=e.target.value.trim().toLowerCase();render()};
 document.getElementById('aud').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.a=b.dataset.v;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);render()};
-const fromHash=()=>{const k=(location.hash||'').slice(1).toUpperCase(),l=LN.find(x=>x.k===k);setLane(l?l.k:'',0)};
+const fromHash=()=>{const[h0,h1]=(location.hash||'').slice(1).toUpperCase().split('-'),dv=DVS.includes(h0)?h0:F.dv,k=DVS.includes(h0)?h1:h0;applyDV(dv);const l=LN.find(x=>x.k===k);setLane(l?l.k:'',0)};
 addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
