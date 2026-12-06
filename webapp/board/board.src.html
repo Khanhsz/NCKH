@@ -58,6 +58,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .meta{font-size:13px;color:var(--mute);margin:8px 0 0}
 .warn{color:var(--red)}
 .empty{padding:30px 0;color:var(--mute)}
+.meta .new{color:var(--red);font-weight:600}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);justify-content:center;margin-top:10px}
 .key i{display:inline-block;width:26px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:6px}
 .key i.r{border-color:var(--red);border-top-width:3px}.key i.m{border-top:2px dashed #2b6cb0}
@@ -81,7 +82,7 @@ footer{font-size:14px;color:var(--mute);padding:20px 0 40px;max-width:80ch}
   </div>
 </div></div>
 <main class="wrap" id="board"></main>
-<footer class="wrap">Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mô hình chép từ tóm tắt trên OpenAlex; thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn. Hạng Q theo hiểu biết hiện có, dấu * là tạp chí cần kiểm tra trên scimagojr.com. Bài định tính, khái niệm và tổng quan không có mô hình nên không có thẻ.</footer>
+<footer class="wrap">Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mô hình chép từ tóm tắt trên OpenAlex; thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn. Hạng Q theo hiểu biết hiện có, dấu * là tạp chí cần kiểm tra trên scimagojr.com. Bài định tính, khái niệm và tổng quan không có mô hình nên không có thẻ. Thẻ “mới bổ sung” là 100 bài thêm vào tháng 12/2026 (2019–2026, tạp chí lõi trên OpenAlex), mã hoá mô hình từ tóm tắt.</footer>
 <script>
 const DATA=/*DATA*/;
 {
@@ -131,7 +132,7 @@ function relText(md){const g=new Map();for(const[a,b] of md.e){if(!g.has(a))g.se
 function card(c,ln,sup){const tags=LN.filter(l=>l.k.startsWith('H')&&(c.d.includes(l.k)||c.s.includes(l.k))).map(l=>`<button class="${c.d.includes(l.k)?'':'s'}" data-l="${l.k}" title="${esc(l.t)}">${l.k} · ${c.d.includes(l.k)?'kiểm định':'căn cứ'}</button>`).join('');
  return`<article class="card${sup?' sup':''}" data-i="${c.i}" data-l="${ln?ln.k:''}"><div class="fig"></div><p class="cap">${esc(c.cap)}</p><p class="ttl">${esc(c.t)}</p>
  <div class="rel"><b>Nghiên cứu mối quan hệ</b><ul>${relText(c)}</ul>${c.m.length?`<p class="md">Điều tiết: ${c.m.map(m=>`${esc(c.v[m[0]][0])} (${esc(c.v[m[1]][0])} → ${esc(c.v[m[2]][0])})`).join('; ')}</p>`:''}</div>
- ${tags?`<div class="hs">${tags}</div>`:''}<p class="meta">${esc(c.j)} · ${esc(c.Q)} · <a href="https://doi.org/${esc(c.doi)}">DOI</a>${c.a?' · '+AUD[c.a]:''}${c.q==='t'?' · <span class="warn">chỉ có tóm tắt</span>':''}${c.lib?' · bài nền':''}</p></article>`}
+ ${tags?`<div class="hs">${tags}</div>`:''}<p class="meta">${esc(c.j)} · ${esc(c.Q)} · <a href="https://doi.org/${esc(c.doi)}">DOI</a>${c.a?' · '+AUD[c.a]:''}${c.q==='t'?' · <span class="warn">chỉ có tóm tắt</span>':''}${c.lib===1?' · bài nền':c.lib===2?' · <span class="new">mới bổ sung</span>':''}</p></article>`}
 const match=c=>(!F.a||c.a===F.a)&&(!F.q||(c.cap+' '+c.t+' '+Object.values(c.v).map(v=>v[0]).join(' ')).toLowerCase().includes(F.q));
 function render(){const bd=document.getElementById('board');let h='',shown=new Set();
  for(const ln of LN){if(F.lane&&F.lane!==ln.k)continue;
@@ -141,7 +142,7 @@ function render(){const bd=document.getElementById('board');let h='',shown=new S
   h+=`<section class="lane" id="${ln.k.toLowerCase()}"><div class="lh"><h2 class="tag">${ln.k.startsWith('H')?ln.k+' · ':''}${esc(ln.t)}</h2><span class="n">${ln.k.startsWith('H')?`${nD} bài kiểm định · ${nS} bài làm căn cứ`:`${nD} bài`}</span></div>${ln.n?`<p class="lnote">${ln.n}</p>`:''}${!F.lane&&ln.k.startsWith('H')?'<p class="lnote">Đang xếp mỗi bài vào nhóm đầu tiên nó thuộc về. Bấm chip ở trên để xem đủ mọi bài của nhóm này.</p>':''}
   <div class="grid">${dir.map(c=>card(c,ln,0)).join('')}${sup.map(c=>card(c,ln,1)).join('')}</div>${!dir.length&&!sup.length?'<p class="empty">Không có bài nào khớp bộ lọc.</p>':''}</section>`}
  bd.innerHTML=h||'<p class="empty">Không có bài nào khớp bộ lọc. Thử bỏ bớt từ khóa.</p>';
- document.getElementById('stat').textContent=`Đang hiện ${shown.size} / ${C.length} mô hình · ${DATA.nEb} bài EB (Q1/Q2) và ${DATA.nLib} bài nền về fit, UPB, CWB`;figs()}
+ document.getElementById('stat').textContent=`Đang hiện ${shown.size} / ${C.length} mô hình · ${DATA.nEb} bài EB gốc, ${DATA.nLib} bài nền và ${DATA.nNew} bài mới bổ sung (EB, fit, UPB, CWB; Q1/Q2)`;figs()}
 let lastW=0;
 function figs(){const f=document.querySelector('.card .fig');if(!f)return;const W=Math.floor(f.clientWidth);if(!W)return;lastW=W;
  for(const el of document.querySelectorAll('.card')){const c=C[+el.dataset.i],ln=LN.find(l=>l.k===el.dataset.l);el.querySelector('.fig').innerHTML=draw(c,W,hlEdges(c,ln,el.classList.contains('sup')))}}
