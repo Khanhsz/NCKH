@@ -76,6 +76,10 @@ for ln in open(os.path.join(D,'oa_links.tsv')):
   if '\t' in ln:
     k,u=ln.rstrip('\n').split('\t',1); OA[k.strip().lower()]=u.strip()
 for c in cards: c['oa']=OA.get(c['doi'].lower(),'')
+# Papers whose full text the team already holds in its Drive folder (DOIs only; no Drive links on the public page).
+DR={l.strip().lower() for l in open(os.path.join(D,'drive_have.txt')) if l.strip() and not l.startswith('#')}
+for c in cards: c['dr']=1 if c['doi'].lower() in DR else 0
+assert sum(c['dr'] for c in cards)==len(DR),'drive_have.txt has a DOI not on the board'
 # Real titles for the background-library cards (their t holds a results summary), from OpenAlex.
 LT={k.lower():v for k,v in json.load(open(os.path.join(D,'lib_titles.json'))).items()}
 for c in cards:
@@ -198,7 +202,7 @@ def chains(c):
 for c in cards:
   c['med']=chains(c)
   for k in ('ch','m1','m2','dual'): c.pop(k,None)
-data=dict(cards=cards,lanes=LNS,pm=PM,nAll=len(cards),nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6),nB7=sum(1 for c in cards if c.get('b')==7),nB8=sum(1 for c in cards if c.get('b')==8),nB9=sum(1 for c in cards if c.get('b')==9),nB10=sum(1 for c in cards if c.get('b')==10),nB11=sum(1 for c in cards if c.get('b')==11),nB12=sum(1 for c in cards if c.get('b')==12),nMed=sum(1 for c in cards if c['med']),nOA=sum(1 for c in cards if c['oa']),nCorpus=GAP['nCorpus'])
+data=dict(cards=cards,lanes=LNS,pm=PM,nAll=len(cards),nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6),nB7=sum(1 for c in cards if c.get('b')==7),nB8=sum(1 for c in cards if c.get('b')==8),nB9=sum(1 for c in cards if c.get('b')==9),nB10=sum(1 for c in cards if c.get('b')==10),nB11=sum(1 for c in cards if c.get('b')==11),nB12=sum(1 for c in cards if c.get('b')==12),nMed=sum(1 for c in cards if c['med']),nOA=sum(1 for c in cards if c['oa']),nDr=sum(c['dr'] for c in cards),nCorpus=GAP['nCorpus'])
 # Summary table as CSV (UTF-8 with BOM so Excel opens Vietnamese correctly), same order as the board's table tab.
 import csv
 _ord={l['k']:i for i,l in enumerate(FINL)};_aud={'nv':'Nhân viên','uv':'Ứng viên','dn':'Doanh nghiệp'}
@@ -211,10 +215,10 @@ def _model(c):
 _rows=sorted(cards,key=lambda c:(_ord.get(c['A']['FIN'][2],99),-c['y'],c['cap']))
 os.makedirs(os.path.join(D,'..','data'),exist_ok=True)
 with open(os.path.join(D,'..','data','tong_hop_bai_board.csv'),'w',newline='',encoding='utf-8-sig') as f:
-  w=csv.writer(f);w.writerow(['STT','Nhóm chính','Nghiên cứu','Năm','Tên bài','Tạp chí','Hạng','Mô hình kiểm định','Giả thuyết kiểm định','Giả thuyết làm căn cứ','Đối tượng','DOI','PDF mở'])
+  w=csv.writer(f);w.writerow(['STT','Nhóm chính','Nghiên cứu','Năm','Tên bài','Tạp chí','Hạng','Mô hình kiểm định','Giả thuyết kiểm định','Giả thuyết làm căn cứ','Đối tượng','DOI','PDF mở','Có trong Drive nhóm'])
   for n,c in enumerate(_rows,1):
     d,su=c['A']['FIN'][0],[k for k in c['A']['FIN'][1] if k not in c['A']['FIN'][0]]
-    w.writerow([n,c['A']['FIN'][2],re.sub(r', (\d{4}\w?)$',r' (\1)',c['cap']),c['y'],c.get('tt') or ('' if c['t'].startswith('Kết quả:') else c['t']),c['j'],c['Q'],_model(c),', '.join(d),', '.join(su),_aud.get(c['a'],''),'https://doi.org/'+c['doi'],c['oa']])
+    w.writerow([n,c['A']['FIN'][2],re.sub(r', (\d{4}\w?)$',r' (\1)',c['cap']),c['y'],c.get('tt') or ('' if c['t'].startswith('Kết quả:') else c['t']),c['j'],c['Q'],_model(c),', '.join(d),', '.join(su),_aud.get(c['a'],''),'https://doi.org/'+c['doi'],c['oa'],'Có' if c['dr'] else ''])
 out=open(os.path.join(D,'board.src.html')).read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))
 open(os.path.join(D,'..','board.html'),'w').write(out)
 for l in FINL:
