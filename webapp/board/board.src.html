@@ -18,21 +18,53 @@
 body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/18px 18px;color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
-.top{padding:22px 0 8px;text-align:center}
-.back{display:inline-block;font-size:14px;color:var(--mute);margin-bottom:14px}
-.banner{display:inline-block;background:var(--tab);color:var(--tabink);font:700 clamp(30px,4.4vw,46px)/1.05 Tinos,"Times New Roman",serif;padding:8px 22px 10px;letter-spacing:.2px}
-.lead{max-width:70ch;margin:14px auto 4px;font-size:16px}
+.top{padding:18px 0 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}
+.back{grid-column:1/-1;justify-self:start;font-size:14px;color:var(--mute)}
+.banner{grid-row:2/4;margin:0;background:var(--tab);color:var(--tabink);font:700 clamp(26px,3.4vw,38px)/1.05 Tinos,"Times New Roman",serif;padding:7px 18px 9px;letter-spacing:.2px}
+.lead{max-width:80ch;margin:0;font-size:15.5px}
 .stat{font-size:14px;color:var(--mute);margin:0}
-.bar{border-block:1px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent);margin-top:16px}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button,.seg button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#hstat b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.top{grid-template-columns:1fr}.banner{grid-row:auto;justify-self:start}}
+.tabbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px/1 "Be Vietnam Pro",system-ui,sans-serif;min-height:42px;padding:0 16px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink);border-color:var(--line)}
+.tabs button[aria-selected=true]{background:var(--tab);color:var(--tabink)}
+.tabs .tn{font-weight:400;opacity:.8}
+.panel{padding-bottom:40px}
+.panel>.pm{margin-top:18px}
+.lib{max-width:1480px;margin:0 auto;padding:0 max(2vw,14px) 40px}
+.libwrap{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}
+.side{position:sticky;top:64px;max-height:calc(100vh - 76px);overflow:auto;padding:16px 4px 16px 0;scrollbar-width:thin}
+.sh{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+.side>.sh:first-child{margin-top:0}
+.chips{display:grid;gap:3px}
+.chips button{font:inherit;font-size:14px;line-height:1.3;min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;text-align:left;display:flex;gap:8px;align-items:baseline}
+.chips button:hover{background:var(--card);border-color:var(--line)}
 .chips button[aria-pressed=true]{background:var(--tab);color:var(--tabink);border-color:var(--tab)}
-.chips b{font-weight:700}
-.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:none;width:100%}
-input[type=search]{font:inherit;font-size:16px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px;width:min(260px,100%)}
+.chips b{font-weight:700;min-width:2.4em}
+.chips .c{margin-left:auto;font-size:12.5px;opacity:.75;font-variant-numeric:tabular-nums}
+.flt summary{display:none}
+.flt .key{display:grid;justify-content:start;gap:6px;margin:0}
+.flt .seg{display:flex;width:100%}
+.flt .seg button{flex:1;padding:0 4px;font-size:13.5px;white-space:nowrap}
+.reset{font:inherit;font-size:14px;min-height:38px;padding:0 12px;margin-top:12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;width:100%}
+.libmain{padding-top:14px}
+.libmain>.stat{margin:0 0 2px}
+.pm .pmhead+.tbl,.pm .pmhead+.lnote{margin-top:14px}
+.libmain .lane:first-child{padding-top:10px}
+@media(max-width:860px){.libwrap{grid-template-columns:1fr;gap:0}
+ .side{position:static;max-height:none;overflow:visible;padding:12px 0 0}
+ .chips{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:thin}
+ .chips button{flex:none;border-color:var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 12px;align-items:center}
+ .chips b{min-width:0}.chips .c{margin-left:2px}
+ .flt{margin-top:8px;border:1px solid var(--line);background:var(--card);padding:0 12px}
+ .flt summary{display:list-item;cursor:pointer;min-height:42px;padding:10px 0;font-weight:600;font-size:15px}
+ .flt[open]{padding-bottom:12px}}
+.seg button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border:0;border-radius:0;background:var(--card);color:var(--ink);cursor:pointer}
+input[type=search]{font:inherit;font-size:16px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px;width:100%}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
-.seg button{border:0;border-radius:0}
 .seg button[aria-pressed=true]{background:var(--tab);color:var(--tabink)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .lane{padding:26px 0 6px}
@@ -46,8 +78,22 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .card.sup{border-style:dashed}
 .fig svg{display:block;width:100%;height:auto;overflow:visible}
 .fig text{font-family:Arimo,Arial,sans-serif}
-.cap{font:400 17px/1.25 Tinos,"Times New Roman",serif;color:var(--red);text-align:right;margin:8px 0 6px}
-.ttl{font-size:13px;color:var(--mute);margin:0 0 8px;line-height:1.4}
+.ch{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:8px 0 2px}
+.cap{font:400 17px/1.25 Tinos,"Times New Roman",serif;color:var(--red);margin:0 0 0 auto;text-align:right}
+.qb{font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;background:var(--tab);color:var(--tabink);white-space:nowrap}
+.qb.lo{background:#8a5a00;color:#fff}
+.ch .warn{font-size:12px}
+.ttl{font-size:13.5px;color:var(--ink);margin:6px 0 8px;line-height:1.4}
+.more{margin-top:8px;border-top:1px solid var(--line);padding-top:4px}
+.more summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--mute);min-height:32px;display:flex;align-items:center;gap:6px;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"▸";font-size:11px;transition:transform .15s}
+.more[open] summary::before{transform:rotate(90deg)}
+.more summary:hover{color:var(--ink)}
+.more .meta{margin-top:6px}
+.more .rel{border-top:0;padding-top:2px}
+.src h3:first-of-type{margin-top:14px}
+.src ul{max-width:90ch;padding-left:20px;margin:6px 0 0;font-size:15px}.src li{margin:0 0 6px}
 .rel{font-size:14px;border-top:1px solid var(--line);padding-top:8px}
 .rel b{font-size:13px}
 .rel ul{margin:2px 0 0;padding-left:18px;display:grid;gap:2px}
@@ -107,28 +153,38 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @media(max-width:640px){.dp dl{grid-template-columns:1fr;gap:2px}.dp dd{margin-bottom:6px}}
 .steps{max-width:90ch;padding-left:22px;margin:8px 0 0;font-size:15px}.steps li{margin:0 0 12px}
 .pm pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);padding:10px 12px;margin:8px 0 0}
-footer{font-size:14px;color:var(--mute);padding:20px 0 40px;max-width:80ch}
 @media(max-width:600px){.tag{font-size:19px}}
 </style>
 </head>
 <body>
 <header class="wrap top">
-  <a class="back" href="https://claude.ai/artifact/P93WgHk4rBkBhmdjsR6Yvy">← Tổng quan lý thuyết EB</a><br>
+  <a class="back" href="https://claude.ai/artifact/P93WgHk4rBkBhmdjsR6Yvy">← Tổng quan lý thuyết EB</a>
   <h1 class="banner">Research Model</h1>
-  <p class="lead">Mô hình nghiên cứu đã chốt của đề tài, khoảng trống nghiên cứu và mô hình của từng bài làm căn cứ. Thẻ bên dưới xếp theo giả thuyết H1–H9 và nhóm D (hai mặt); mũi tên đỏ trong hình là đúng mối quan hệ của nhóm đang xem, chữ đỏ dưới hình là tác giả, năm.</p>
-  <p class="stat" id="stat"></p>
-  <div class="key"><span><i></i>Quan hệ trong bài</span><span><i class="r"></i>Đúng mối quan hệ của nhóm</span><span><i class="m"></i>Biến điều tiết</span><span>Thẻ viền liền: bài kiểm định · viền đứt: bài làm căn cứ</span></div>
+  <p class="lead">Tác động hai mặt của EB lên OCB và UPB: mô hình đã chốt EB → P-O fit → OI → OCB &amp; UPB, khoảng trống nghiên cứu và mô hình của từng bài làm căn cứ.</p>
+  <p class="stat" id="hstat"></p>
 </header>
-<section class="wrap" aria-labelledby="pmh"><div class="pm" id="model">
+<nav class="tabbar" aria-label="Các phần của board"><div class="wrap tabs" role="tablist">
+  <button role="tab" id="t-model" aria-controls="p-model" aria-selected="true">Mô hình &amp; giả thuyết</button>
+  <button role="tab" id="t-deep" aria-controls="p-deep" aria-selected="false" tabindex="-1">Tổng hợp quan hệ</button>
+  <button role="tab" id="t-gap" aria-controls="p-gap" aria-selected="false" tabindex="-1">Khoảng trống</button>
+  <button role="tab" id="t-lib" aria-controls="p-lib" aria-selected="false" tabindex="-1">Thư viện bài <span class="tn" id="tn"></span></button>
+  <button role="tab" id="t-src" aria-controls="p-src" aria-selected="false" tabindex="-1">Nguồn &amp; ghi chú</button>
+</div></nav>
+<main id="app">
+<section class="wrap panel" role="tabpanel" id="p-model" aria-labelledby="t-model"><div class="pm" id="model">
   <div class="pmhead"><h2 class="tag" id="pmh">Mô hình nghiên cứu</h2><span class="lab">Tác động hai mặt · đã chốt</span></div>
   <p class="lnote">Chủ đề: tác động hai mặt của EB, vừa thúc đẩy hành vi tốt (<b>OCB</b>) vừa có thể thúc đẩy hành vi phi đạo đức vì tổ chức (<b>UPB</b>), qua P-O fit và OI. Mọi đường trực tiếp đều là giả thuyết (H1–H6b), cùng 4 giả thuyết trung gian đơn (H7a–H8b) và 2 giả thuyết trung gian nối tiếp (H9a, H9b). Số trên mỗi mũi tên là số bài Q1/Q2 cộng số bài Q3/Q4 trong kho có đúng đường đó (ví dụ 9+2); ô đỏ là chưa có bài, ô nâu là chỉ có bài Q3/Q4.</p>
   <div class="pmfig" id="pmfig"></div>
   <h3>Giả thuyết và căn cứ</h3>
   <ol class="hyp" id="hyp"></ol>
-  <h3>Tổng hợp chuyên sâu từng mối quan hệ</h3>
+</div></section>
+<section class="wrap panel" role="tabpanel" id="p-deep" aria-labelledby="t-deep" hidden><div class="pm">
+  <div class="pmhead"><h2 class="tag" id="dh">Tổng hợp chuyên sâu từng mối quan hệ</h2></div>
   <p class="lnote">Mỗi mối quan hệ gồm: lý thuyết nền, bằng chứng chính trong kho, biến điều tiết đã được kiểm định, thang đo nên dùng và hàm ý cho thiết kế của đề tài. Tên bài in nghiêng là bài nền ngoài kho (sách, bài lý thuyết hoặc thang đo gốc), cần tự đối chiếu trước khi trích.</p>
   <div class="deep" id="deep"></div>
-  <h3>Khoảng trống nghiên cứu</h3>
+</div></section>
+<section class="wrap panel" role="tabpanel" id="p-gap" aria-labelledby="t-gap" hidden><div class="pm">
+  <div class="pmhead"><h2 class="tag" id="gh">Khoảng trống nghiên cứu</h2></div>
   <div class="tbl"><table id="gap"></table></div>
   <ol class="hyp" id="gaps" style="margin-top:14px"></ol>
   <h3>Cách chứng minh đây là khoảng trống</h3>
@@ -147,17 +203,27 @@ footer{font-size:14px;color:var(--mute);padding:20px 0 40px;max-width:80ch}
   <h4 class="sub">Bài tổng quan và phân tích gộp nên trích</h4>
   <div class="tbl"><table id="rev"></table></div>
 </div></section>
-<div class="bar"><div class="wrap">
-  <div class="chips" id="chips" role="group" aria-label="Chọn mối quan hệ"></div>
-  <div class="tools">
-    <input type="search" id="q" placeholder="Tìm tác giả, biến…" aria-label="Tìm tác giả hoặc tên biến">
-    <span class="seg" role="group" aria-label="Đối tượng khảo sát" id="aud"><button data-v="" aria-pressed="true">Tất cả</button><button data-v="nv" aria-pressed="false">Nhân viên</button><button data-v="uv" aria-pressed="false">Ứng viên</button></span>
-    <span class="seg" role="group" aria-label="Hạng tạp chí" id="qr"><button data-v="" aria-pressed="true">Mọi hạng</button><button data-v="hi" aria-pressed="false">Q1/Q2</button><button data-v="lo" aria-pressed="false">Q3/Q4</button></span>
-    <span class="seg" role="group" aria-label="Bản PDF" id="pdf"><button data-v="" aria-pressed="true">Mọi bài</button><button data-v="1" aria-pressed="false">Có PDF mở</button></span>
-  </div>
-</div></div>
-<main class="wrap" id="board"></main>
-<footer class="wrap">Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mô hình chép từ tóm tắt trên OpenAlex; thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn. Hạng Q theo hiểu biết hiện có, dấu * là tạp chí cần kiểm tra trên scimagojr.com. Bài khái niệm không có mô hình nên không có thẻ; vài bài định tính hoặc tổng hợp được vẽ theo chủ đề chính và đều gắn “chỉ có tóm tắt”. Mô hình đề xuất: số bài trên mỗi mũi tên đếm các bài có đường đi từ biến đầu tới biến cuối trong mô hình của chính bài đó (nối thẳng hoặc qua biến trung gian); bài chỉ dùng fit làm biến điều tiết được tính là căn cứ, không tính là kiểm định. Thẻ “mới bổ sung · đợt 2” là 100 bài “đợt 3” là 251 bài thêm vào tháng 12/2026 (2019–2026, tạp chí Q1/Q2), “đợt 4” là 18 bài tìm riêng cho các mũi tên còn thiếu của mô hình đề xuất (2015–2026, Q1/Q2), “đợt 5” là 4 bài nền Q1/Q2 cho phần OI trung gian (Cable &amp; DeRue, 2002; Edwards &amp; Cable, 2009; Demir et al., 2014; Lievens et al., 2007); mã hoá mô hình từ tóm tắt. “đợt 6” là 3 bài Q1/Q2 cho biến điều tiết và chuỗi EB → P-O fit → OI (Rai &amp; Nandy, 2021; Johnson &amp; Umphress, 2019; Zagenczyk et al., 2021). “đợt 7” là 2 bài Q1 cho H2 (Straatmann et al., 2020; Schneider et al., 2026). “Đợt 8” là 17 bài Q1/Q2 cho OI → OCB, OI → UPB, P-O fit → OI và thương hiệu nội bộ → hành vi công dân, gồm bốn phân tích gộp. Bảng thẻ chỉ giữ các bài nằm trên đường của mô hình đã chốt; số liệu khoảng trống (G1, G2) vẫn tính trên toàn bộ kho. “Đợt 9” là 5 bài Q1 cho mặt tối: Effelsberg et al. (2014), Kong (2016), Chen et al. (2024), Story &amp; Neves (2025), Tsai (2024). “Đợt 10” là 11 bài Q3/Q4, hoặc hạng giữa Q2 và Q3 chưa xác nhận, cho các đường còn mỏng: P-O fit → UPB và hành vi lệch chuẩn (Umama et al., 2025a; Yang &amp; Huang, 2022), EB → OCB (Halim et al., 2023; Ashrafi et al., 2023; Edwin et al., 2026; Gulati et al., 2023; Dechawatanapaisal, 2019), EB → P-O fit (Chawla, 2020), EB → OI (Kashyap &amp; Chaudhary, 2019), P-O fit → OI và OCB (Yaniv et al., 2010; Rahgozar et al., 2013). Mọi hạng ở đợt này đều gắn * và cần kiểm tra. “Đợt 11” là 7 bài tìm lại tháng 12/2026: OI → UPB (Zeng et al., 2024; Umama et al., 2025b; Santalla-Banderali et al., 2025), P-O fit → OI (Li &amp; Chang, 2026; Lorenz, 2025), chuỗi fit → OI → OCB (Babic et al., 2024) và nhóm hai mặt (Noubli et al., 2026: CSR nội bộ vừa giảm vừa tăng UPB qua hai đường). Nút “Tải PDF (bản mở)” chỉ trỏ tới bản truy cập mở hợp pháp do nhà xuất bản hoặc kho lưu trữ của trường đăng (theo OpenAlex); bài không có bản mở thì mượn qua thư viện FTU, tìm trên trang tác giả hoặc gửi email xin tác giả. Một số nhà xuất bản mở PDF trong tab mới thay vì tải thẳng về máy. Trong mỗi nhóm, thẻ xếp theo hạng Q1 → Q4 rồi theo năm. Ký hiệu đường theo PROCESS Model 6 (Hayes): a1, a2, d21, b1, b2, c′.</footer>
+<section class="panel lib" role="tabpanel" id="p-lib" aria-labelledby="t-lib" hidden><div class="libwrap">
+  <aside class="side" aria-label="Bộ lọc thư viện">
+    <p class="sh">Mối quan hệ</p>
+    <div class="chips" id="chips" role="group" aria-label="Chọn mối quan hệ"></div>
+    <details class="flt" id="flt"><summary>Bộ lọc và chú giải</summary>
+      <input type="search" id="q" placeholder="Tìm tác giả, biến…" aria-label="Tìm tác giả hoặc tên biến">
+      <p class="sh">Đối tượng khảo sát</p>
+      <span class="seg" role="group" aria-label="Đối tượng khảo sát" id="aud"><button data-v="" aria-pressed="true">Tất cả</button><button data-v="nv" aria-pressed="false">Nhân viên</button><button data-v="uv" aria-pressed="false">Ứng viên</button></span>
+      <p class="sh">Hạng tạp chí</p>
+      <span class="seg" role="group" aria-label="Hạng tạp chí" id="qr"><button data-v="" aria-pressed="true">Mọi hạng</button><button data-v="hi" aria-pressed="false">Q1/Q2</button><button data-v="lo" aria-pressed="false">Q3/Q4</button></span>
+      <p class="sh">Bản PDF</p>
+      <span class="seg" role="group" aria-label="Bản PDF" id="pdf"><button data-v="" aria-pressed="true">Mọi bài</button><button data-v="1" aria-pressed="false">Có PDF mở</button></span>
+      <button class="reset" id="reset" type="button">Xoá mọi bộ lọc</button>
+      <p class="sh">Cách đọc hình</p>
+      <div class="key"><span><i></i>Quan hệ trong bài</span><span><i class="r"></i>Đúng mối quan hệ của nhóm</span><span><i class="m"></i>Biến điều tiết</span><span>Thẻ viền liền: bài kiểm định · viền đứt: bài làm căn cứ</span></div>
+    </details>
+  </aside>
+  <div class="libmain"><p class="stat" id="stat" aria-live="polite"></p><div id="board"></div></div>
+</div></section>
+<section class="wrap panel" role="tabpanel" id="p-src" aria-labelledby="t-src" hidden><div class="pm" id="src"></div></section>
+</main>
 <script>
 const DATA=/*DATA*/;
 {
@@ -205,21 +271,23 @@ function draw(md,W,H){const cols=layers(md),nl=cols.length,maxn=Math.max(...cols
 function relText(md){const g=new Map();for(const[a,b] of md.e){if(!g.has(a))g.set(a,[]);g.get(a).push(md.v[b][0])}
  return [...g].map(([a,bs])=>`<li>${esc(md.v[a][0])} → ${esc(bs.join(', '))}</li>`).join('')}
 function card(c,ln,sup){const tags=LN.filter(l=>/^[HD]/.test(l.k)&&(c.d.includes(l.k)||c.s.includes(l.k))).map(l=>`<button class="${c.d.includes(l.k)?'':'s'}" data-l="${l.k}" title="${esc(l.t)}">${l.k} · ${c.d.includes(l.k)?'kiểm định':'căn cứ'}</button>`).join('');
- return`<article class="card${sup?' sup':''}" data-i="${c.i}" data-l="${ln?ln.k:''}"><div class="fig"></div><p class="cap">${esc(c.cap)}</p><p class="ttl">${esc(c.t)}</p>
- <div class="rel"><b>Nghiên cứu mối quan hệ</b><ul>${relText(c)}</ul>${c.m.length?`<p class="md">Điều tiết: ${c.m.map(m=>`${esc(c.v[m[0]][0])} (${esc(c.v[m[1]][0])} → ${esc(c.v[m[2]][0])})`).join('; ')}</p>`:''}</div>
- ${tags?`<div class="hs">${tags}</div>`:''}<p class="meta">${esc(c.j)} · ${esc(c.Q)} · <a href="https://doi.org/${esc(c.doi)}">DOI</a> · ${c.oa?`<a class="pdf" href="${esc(c.oa)}" target="_blank" rel="noopener">Tải PDF (bản mở)</a>`:'<span class="nopdf" title="Không có bản truy cập mở hợp pháp: mượn qua thư viện FTU hoặc xin tác giả">chưa có bản PDF mở</span>'}${c.a?' · '+AUD[c.a]:''}${c.q==='t'?' · <span class="warn">chỉ có tóm tắt</span>':''}${c.lib===1?' · bài nền':c.lib===2?' · <span class="new">mới bổ sung · đợt '+c.b+'</span>':''}</p></article>`}
+ const ex=[c.a?AUD[c.a]:'',c.lib===1?'bài nền':c.lib===2?'<span class="new">mới bổ sung · đợt '+c.b+'</span>':'bài EB gốc'].filter(Boolean).join(' · ');
+ return`<article class="card${sup?' sup':''}" data-i="${c.i}" data-l="${ln?ln.k:''}"><div class="fig"></div>
+ <div class="ch"><span class="qb${isLo(c)?' lo':''}" title="Hạng tạp chí${c.Q.includes('*')?', cần kiểm tra trên scimagojr.com':''}">${esc(c.Q)}</span>${c.q==='t'?'<span class="warn">chỉ có tóm tắt</span>':''}<p class="cap">${esc(c.cap)}</p></div>
+ ${tags?`<div class="hs">${tags}</div>`:''}<p class="meta">${esc(c.j)} · <a href="https://doi.org/${esc(c.doi)}">DOI</a> · ${c.oa?`<a class="pdf" href="${esc(c.oa)}" target="_blank" rel="noopener">Tải PDF (bản mở)</a>`:'<span class="nopdf" title="Không có bản truy cập mở hợp pháp: mượn qua thư viện FTU hoặc xin tác giả">chưa có bản PDF mở</span>'}</p>
+ <details class="more"><summary>Chi tiết</summary><p class="ttl">${esc(c.t)}</p><div class="rel"><b>Nghiên cứu mối quan hệ</b><ul>${relText(c)}</ul>${c.m.length?`<p class="md">Điều tiết: ${c.m.map(m=>`${esc(c.v[m[0]][0])} (${esc(c.v[m[1]][0])} → ${esc(c.v[m[2]][0])})`).join('; ')}</p>`:''}</div><p class="meta">${ex}</p></details></article>`}
 const match=c=>(!F.a||c.a===F.a)&&(!F.p||!!c.oa)&&(!F.r||(F.r==='lo')===isLo(c))&&(!F.q||(c.cap+' '+c.t+' '+Object.values(c.v).map(v=>v[0]).join(' ')).toLowerCase().includes(F.q));
 function render(){const bd=document.getElementById('board');let h='',shown=new Set();
  for(const ln of LN){if(F.lane&&F.lane!==ln.k)continue;
   const dir=C.filter(c=>match(c)&&(F.lane?c.d.includes(ln.k):c.p===ln.k&&!c.ps)),sup=C.filter(c=>match(c)&&(F.lane?c.s.includes(ln.k)&&!c.d.includes(ln.k):c.p===ln.k&&c.ps));
   if(!dir.length&&!sup.length&&!F.lane)continue;dir.sort(byQ);sup.sort(byQ);dir.concat(sup).forEach(c=>shown.add(c.i));
   const nD=C.filter(c=>c.d.includes(ln.k)).length,nS=C.filter(c=>c.s.includes(ln.k)&&!c.d.includes(ln.k)).length;
-  h+=`<section class="lane" id="${ln.k.toLowerCase()}"><div class="lh"><h2 class="tag">${/^[HD]/.test(ln.k)?ln.k+' · ':''}${esc(ln.t)}</h2><span class="n">${/^[HD]/.test(ln.k)?`${nD} bài kiểm định · ${nS} bài làm căn cứ`:`${nD} bài`}</span></div>${ln.n?`<p class="lnote">${ln.n}</p>`:''}${!F.lane&&/^[HD]/.test(ln.k)?'<p class="lnote">Đang xếp mỗi bài vào nhóm đầu tiên nó thuộc về. Bấm chip ở trên để xem đủ mọi bài của nhóm này.</p>':''}
+  h+=`<section class="lane" id="${ln.k.toLowerCase()}"><div class="lh"><h2 class="tag">${/^[HD]/.test(ln.k)?ln.k+' · ':''}${esc(ln.t)}</h2><span class="n">${/^[HD]/.test(ln.k)?`${nD} bài kiểm định · ${nS} bài làm căn cứ`:`${nD} bài`}</span></div>${ln.n?`<p class="lnote">${ln.n}</p>`:''}${!F.lane&&/^[HD]/.test(ln.k)?'<p class="lnote">Đang xếp mỗi bài vào nhóm đầu tiên nó thuộc về. Bấm tên nhóm trong danh sách “Mối quan hệ” để xem đủ mọi bài của nhóm này.</p>':''}
   <div class="grid">${dir.map(c=>card(c,ln,0)).join('')}${sup.map(c=>card(c,ln,1)).join('')}</div>${!dir.length&&!sup.length?'<p class="empty">Không có bài nào khớp bộ lọc.</p>':''}</section>`}
  bd.innerHTML=h||'<p class="empty">Không có bài nào khớp bộ lọc. Thử bỏ bớt từ khóa.</p>';
- document.getElementById('stat').textContent=`Đang hiện ${shown.size} / ${C.length} mô hình · ${DATA.nEb} bài EB gốc, ${DATA.nLib} bài nền và ${DATA.nNew} bài mới bổ sung (đợt 2: ${DATA.nB2}, đợt 3: ${DATA.nB3}, đợt 4: ${DATA.nB4}, đợt 5: ${DATA.nB5}, đợt 6: ${DATA.nB6}, đợt 7: ${DATA.nB7}, đợt 8: ${DATA.nB8}, đợt 9: ${DATA.nB9}, đợt 10: ${DATA.nB10}, đợt 11: ${DATA.nB11}; đợt 2–9 là Q1/Q2, đợt 10 là Q3/Q4 hoặc hạng chưa xác nhận, đợt 11 trộn Q1–Q4). ${DATA.nOA} / ${C.length} bài có bản PDF mở hợp pháp. Đã lược ${DATA.nCorpus-C.length} mô hình không nằm trên đường nào của mô hình đã chốt.`;figs()}
+ document.getElementById('stat').textContent=`Đang hiện ${shown.size} / ${C.length} bài${F.lane||F.q||F.a||F.r||F.p?' · đang lọc':''}`;figs()}
 let lastW=0;
-function figs(){const f=document.querySelector('.card .fig');if(!f)return;const W=Math.floor(f.clientWidth);if(!W)return;lastW=W;
+function figs(){if(document.getElementById('p-lib').hidden)return;const f=document.querySelector('.card .fig');if(!f)return;const W=Math.floor(f.clientWidth);if(!W)return;lastW=W;
  for(const el of document.querySelectorAll('.card')){const c=C[+el.dataset.i],ln=LN.find(l=>l.k===el.dataset.l);el.querySelector('.fig').innerHTML=draw(c,W,hlEdges(c,ln,el.classList.contains('sup')))}}
 new ResizeObserver(()=>{const f=document.querySelector('.card .fig');if(f&&Math.floor(f.clientWidth)!==lastW)figs()}).observe(document.getElementById('board'));
 const chips=document.getElementById('chips');
@@ -261,8 +329,9 @@ const REV=[['Theurer, Tumasjan, Welpe & Lievens (2018)','International Journal o
  ['Mishra, Ghosh & Sharma (2022)','Journal of Business Ethics · Q1','10.1007/s10551-021-04764-w','G3, G7','Tổng quan hệ thống UPB và chương trình nghiên cứu tiếp theo. Tìm trong phần chương trình nghiên cứu các đề xuất về tiền tố cấp tổ chức, thực tiễn nhân sự và bối cảnh văn hoá.'],
  ['Ahmad, Nejati, Farr-Wharton & Bentley (2024)','Journal of Leadership & Organizational Studies','10.1177/15480518241265399','G4, G7','Tổng quan lãnh đạo và UPB, có phân tích bối cảnh và thiết kế nghiên cứu: lấy tỷ lệ bài cắt ngang và phân bố quốc gia trong bài này để lập luận cho G5.'],
  ['Li (2023); Dadaboyev et al. (2023)','Ethics & Behavior; Baltic Journal of Management','10.1080/10508422.2023.2219356','G6','Hai phân tích gộp OI → UPB: hệ số nhỏ (r = 0,188) và không nhất quán giữa các nền văn hoá, nên cần kiểm định ở bối cảnh mới.']];
+let drawnW=null;
 function renderFinal(){
- const fg=document.getElementById('pmfig');fg.innerHTML=drawFinal(fg.clientWidth||1000);
+ const fg=document.getElementById('pmfig');if(fg.clientWidth){drawnW=fg.clientWidth>=760;fg.innerHTML=drawFinal(fg.clientWidth)}
  const P=fpaths();
  let h='<li class="grp">Giả thuyết trực tiếp · 9 đường</li>'+P.map(p=>{const z=!p.L.length,dark=p.dv==='UPB';return`<li class="${p.L.length<4?'gap':''}"><span class="hk">${p.h} (+)</span> ${esc(p.a)} → ${esc(p.b)} <span class="rl">${p.k}</span>${dark?' <span class="rl dk">mặt tối</span>':p.dv?' <span class="rl">mặt sáng</span>':''} · <span class="cnt${z?' z':''}">${qtxt(p.L)}</span><span class="ci">${p.L.length?esc(cites(p.L,9).join('; ')):''}</span>${p.h==='H4b'?`<span class="br">Chưa có bài Q1/Q2 kiểm định trực tiếp. Bài Q3/Q4 duy nhất là Umama et al. (2025a, Q4*): fit khuếch đại UPB, nhưng mô hình đặt OI trước fit (OI → fit → UPB). Gần nhất ở Q1: Tsai (2024), P-O fit nối lãnh đạo đạo đức với hành vi phi đạo đức nói chung. Lee &amp; Jeon (2018) đăng trên tạp chí Hàn Quốc chưa có hạng Q.</span>`:''}<button data-l="${p.h}">Xem mô hình các bài ${p.h}</button></li>`}).join('');
  const M=[['H7a','EB → P-O fit → OCB','a1 × b1',PM.m1.OCB,'H7'],['H7b','EB → P-O fit → UPB','a1 × b1',PM.m1.UPB,'H7'],['H8a','EB → OI → OCB','a2 × b2',PM.m2.OCB,'H8'],['H8b','EB → OI → UPB','a2 × b2',PM.m2.UPB,'H8'],['H9a','EB → P-O fit → OI → OCB','a1 × d21 × b2',PM.full.OCB,'H9'],['H9b','EB → P-O fit → OI → UPB','a1 × d21 × b2',PM.full.UPB,'H9']];
@@ -341,18 +410,63 @@ const DEEP=()=>[
 function renderDeep(){document.getElementById('deep').innerHTML=DEEP().map(d=>`<article class="dp${d.ctl?' ctl':''}"><h4>${d.k} · ${esc(d.t)}<span class="rl">${esc(d.r)} · ${d.L.length} bài trong kho</span></h4><dl>
 <dt>Lý thuyết nền</dt><dd>${d.th}</dd><dt>Bằng chứng chính</dt><dd>${d.ev}</dd><dt>Biến điều tiết đã biết</dt><dd>${d.md}</dd><dt>Thang đo và phương pháp</dt><dd>${d.sc}</dd><dt>Hàm ý cho đề tài</dt><dd>${d.im}</dd></dl>${LN.some(l=>l.k===(d.lane||d.k))?`<button data-l="${d.lane||d.k}">Xem mô hình các bài ${d.lane||d.k}</button>`:''}</article>`).join('')}
 function applyDV(){LN=DATA.lanes.FIN;for(const c of C)[c.d,c.s,c.p,c.ps]=c.A.FIN;
- chips.innerHTML=`<button data-l="" aria-pressed="${!F.lane}">Tất cả</button>`+LN.map(l=>`<button data-l="${l.k}" aria-pressed="${F.lane===l.k}">${/^[HD]/.test(l.k)?`<b>${l.k}</b> `:''}${esc(l.c)}</button>`).join('')}
-let lastMW=0;new ResizeObserver(()=>{const w=document.getElementById('pmfig').clientWidth;if((w>=760)!==(lastMW>=760)){lastMW=w;renderFinal()}lastMW=w}).observe(document.getElementById('pmfig'));
-document.getElementById('model').addEventListener('click',e=>{const b=e.target.closest('.hyp button,.dp button');if(b)setLane(b.dataset.l,1)});
-function setLane(k,scroll){F.lane=k;for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.l===k);try{history.replaceState(null,'','#'+(k?k.toLowerCase():'model'))}catch(e){}render();if(scroll)document.getElementById('board').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ chips.innerHTML=`<button data-l="" aria-pressed="${!F.lane}"><b>Tất cả</b><span class="c">${C.length}</span></button>`+LN.map(l=>`<button data-l="${l.k}" aria-pressed="${F.lane===l.k}" title="${esc(l.t)}">${/^[HD]/.test(l.k)?`<b>${l.k}</b>`:''}<span>${esc(l.c)}</span><span class="c">${C.filter(c=>c.d.includes(l.k)).length}</span></button>`).join('')}
+new ResizeObserver(()=>{const fg=document.getElementById('pmfig'),w=fg.clientWidth;if(w&&(!fg.firstChild||(w>=760)!==drawnW)){drawnW=w>=760;fg.innerHTML=drawFinal(w)}}).observe(document.getElementById('pmfig'));
+document.getElementById('app').addEventListener('click',e=>{const b=e.target.closest('.panel .hyp button[data-l],.panel .dp button[data-l],#src button[data-l]');if(b)setLane(b.dataset.l,1)});
+const TABS={model:'mo-hinh',deep:'tong-hop',gap:'khoang-trong',lib:'thu-vien',src:'nguon'},RM=matchMedia('(prefers-reduced-motion:reduce)');
+let TAB='model';
+function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
+function showTab(t,opt={}){TAB=t;
+ for(const k in TABS){const on=k===t,b=document.getElementById('t-'+k);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById('p-'+k).hidden=!on}
+ if(t==='lib')figs();
+ if(opt.hash!==false)setHash(t==='lib'&&F.lane?F.lane.toLowerCase():TABS[t]);
+ const tb=document.getElementById('t-'+t);if(opt.focus)tb.focus();tb.scrollIntoView({block:'nearest',inline:'nearest'});
+ const top=document.querySelector('.tabbar').offsetTop;if(opt.scroll!==false&&scrollY>top)scrollTo({top,behavior:'auto'})}
+const tabs=document.querySelector('.tabs');
+tabs.onclick=e=>{const b=e.target.closest('[role=tab]');if(b)showTab(b.id.slice(2))};
+tabs.onkeydown=e=>{const K=Object.keys(TABS),i=K.indexOf(TAB),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(e.key==='Home'||e.key==='End'){e.preventDefault();showTab(K[e.key==='Home'?0:K.length-1],{focus:1});return}if(!d)return;e.preventDefault();showTab(K[(i+d+K.length)%K.length],{focus:1})};
+function setLane(k,go){F.lane=k;for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.l===k);render();
+ if(go||TAB==='lib')showTab('lib',{scroll:!!go||scrollY>document.querySelector('.tabbar').offsetTop})}
 chips.onclick=e=>{const b=e.target.closest('button');if(b)setLane(b.dataset.l,0)};
 document.getElementById('board').onclick=e=>{const b=e.target.closest('.hs button');if(b)setLane(b.dataset.l,1)};
 document.getElementById('q').oninput=e=>{F.q=e.target.value.trim().toLowerCase();render()};
-document.getElementById('pdf').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.p=b.dataset.v;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);render()};
-document.getElementById('qr').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.r=b.dataset.v;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);render()};
-document.getElementById('aud').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.a=b.dataset.v;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);render()};
-const fromHash=()=>{const h=(location.hash||'').slice(1).toLowerCase().split('-').pop(),l=LN.find(x=>x.k.toLowerCase()===h);setLane(l?l.k:'',0)};
-applyDV();renderFinal();renderDeep();
+const segs={pdf:'p',qr:'r',aud:'a'};
+for(const id in segs)document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;F[segs[id]]=b.dataset.v;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);render()};
+document.getElementById('reset').onclick=()=>{F.q=F.a=F.r=F.p='';document.getElementById('q').value='';for(const id in segs)for(const x of document.getElementById(id).children)x.setAttribute('aria-pressed',x.dataset.v==='');setLane('',0)};
+const flt=document.getElementById('flt'),wide=matchMedia('(min-width:861px)'),syncF=()=>{if(wide.matches)flt.open=true};wide.addEventListener('change',syncF);syncF();
+const fromHash=()=>{const h=(location.hash||'').slice(1).toLowerCase(),t=Object.keys(TABS).find(k=>TABS[k]===h),l=LN.find(x=>x.k.toLowerCase()===h.split('-').pop());
+ if(t){if(t==='lib'&&F.lane)setLane('',0);showTab(t,{hash:false,scroll:false});return}
+ if(l){setLane(l.k,0);showTab('lib',{hash:false,scroll:false});return}
+ showTab('model',{hash:false,scroll:false})};
+function renderSrc(){const lo=C.filter(isLo).length,B=[
+ [2,'Bài bổ sung đầu tiên: 100 bài rà soát, tạp chí Q1/Q2.'],
+ [3,'251 bài rà soát thêm tháng 12/2026 (2019–2026, tạp chí Q1/Q2).'],
+ [4,'18 bài tìm riêng cho các mũi tên còn thiếu của mô hình đề xuất (2015–2026, Q1/Q2).'],
+ [5,'4 bài nền Q1/Q2 cho phần OI trung gian: Cable &amp; DeRue (2002); Edwards &amp; Cable (2009); Demir et al. (2014); Lievens et al. (2007).'],
+ [6,'3 bài Q1/Q2 cho biến điều tiết và chuỗi EB → P-O fit → OI: Rai &amp; Nandy (2021); Johnson &amp; Umphress (2019); Zagenczyk et al. (2021).'],
+ [7,'2 bài Q1 cho H2: Straatmann et al. (2020); Schneider et al. (2026).'],
+ [8,'17 bài Q1/Q2 cho OI → OCB, OI → UPB, P-O fit → OI và thương hiệu nội bộ → hành vi công dân, gồm bốn phân tích gộp.'],
+ [9,'5 bài Q1 cho mặt tối: Effelsberg et al. (2014); Kong (2016); Chen et al. (2024); Story &amp; Neves (2025); Tsai (2024).'],
+ [10,'11 bài Q3/Q4, hoặc hạng giữa Q2 và Q3 chưa xác nhận, cho các đường còn mỏng: P-O fit → UPB và hành vi lệch chuẩn (Umama et al., 2025a; Yang &amp; Huang, 2022), EB → OCB (Halim et al., 2023; Ashrafi et al., 2023; Edwin et al., 2026; Gulati et al., 2023; Dechawatanapaisal, 2019), EB → P-O fit (Chawla, 2020), EB → OI (Kashyap &amp; Chaudhary, 2019), P-O fit → OI và OCB (Yaniv et al., 2010; Rahgozar et al., 2013). Mọi hạng ở đợt này đều gắn * và cần kiểm tra.'],
+ [11,'7 bài tìm lại tháng 12/2026, trộn Q1–Q4: OI → UPB (Zeng et al., 2024; Umama et al., 2025b; Santalla-Banderali et al., 2025), P-O fit → OI (Li &amp; Chang, 2026; Lorenz, 2025), chuỗi fit → OI → OCB (Babic et al., 2024) và nhóm hai mặt (Noubli et al., 2026: CSR nội bộ vừa giảm vừa tăng UPB qua hai đường).']];
+ document.getElementById('src').innerHTML=`<div class="pmhead"><h2 class="tag" id="sh">Nguồn &amp; ghi chú</h2><span class="lab">${C.length} bài trên board · ${C.length-lo} Q1/Q2 · ${lo} Q3/Q4</span></div><div class="src">
+ <h3>Cách đọc thẻ</h3><ul>
+ <li>Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mũi tên đỏ là đúng mối quan hệ của nhóm đang xem; chữ đỏ dưới hình là tác giả, năm.</li>
+ <li>Mô hình chép từ tóm tắt trên OpenAlex. Thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn.</li>
+ <li>Hạng Q theo hiểu biết hiện có; dấu * là tạp chí cần kiểm tra trên scimagojr.com. Huy hiệu nâu là bài Q3/Q4. Trong mỗi nhóm, thẻ xếp theo hạng Q1 → Q4 rồi theo năm.</li>
+ <li>Thẻ viền liền là bài kiểm định đường đó; viền đứt là bài làm căn cứ. Số bài trên mỗi mũi tên của mô hình đề xuất đếm các bài có đường đi từ biến đầu tới biến cuối trong mô hình của chính bài đó (nối thẳng hoặc qua biến trung gian); bài chỉ dùng fit làm biến điều tiết được tính là căn cứ, không tính là kiểm định.</li>
+ <li>Bài khái niệm không có mô hình nên không có thẻ; vài bài định tính hoặc tổng hợp được vẽ theo chủ đề chính và đều gắn “chỉ có tóm tắt”.</li>
+ <li>Ký hiệu đường theo PROCESS Model 6 (Hayes): a1, a2, d21, b1, b2, c′.</li></ul>
+ <h3>Bản PDF</h3><ul>
+ <li>${DATA.nOA} / ${C.length} bài có nút “Tải PDF (bản mở)”. Nút chỉ trỏ tới bản truy cập mở hợp pháp do nhà xuất bản hoặc kho lưu trữ của trường đăng (theo OpenAlex). Một số nhà xuất bản mở PDF trong tab mới thay vì tải thẳng về máy.</li>
+ <li>Bài không có bản mở: mượn qua thư viện FTU, tìm bản tác giả tự đăng trên ResearchGate hoặc trang cá nhân, hoặc gửi email xin tác giả.</li></ul>
+ <h3>Kho bài và các đợt bổ sung</h3><ul>
+ <li>${DATA.nEb} bài EB gốc, ${DATA.nLib} bài nền và ${DATA.nNew} bài mới bổ sung.</li>
+ <li>Bảng thẻ chỉ giữ các bài nằm trên đường của mô hình đã chốt: đã lược ${DATA.nCorpus-C.length} mô hình không nằm trên đường nào. Số liệu khoảng trống (G1, G2) vẫn tính trên toàn bộ kho ${DATA.nCorpus} mô hình.</li></ul>
+ <div class="tbl" style="margin-top:10px"><table><thead><tr><th scope="col">Đợt</th><th scope="col">Trên board</th><th scope="col">Nội dung</th></tr></thead><tbody>${B.map(([n,t])=>`<tr><td class="num">Đợt ${n}</td><td class="num">${DATA['nB'+n]} bài</td><td>${t}</td></tr>`).join('')}</tbody></table></div></div>`}
+function heads(){const lo=C.filter(isLo).length;document.getElementById('tn').textContent=`(${C.length})`;
+ document.getElementById('hstat').innerHTML=`<b>${C.length}</b> bài làm căn cứ · <b>${C.length-lo}</b> Q1/Q2 · <b>${lo}</b> Q3/Q4 · <b>${DATA.nOA}</b> bài có PDF mở`}
+applyDV();render();renderFinal();renderDeep();renderSrc();heads();
 addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
