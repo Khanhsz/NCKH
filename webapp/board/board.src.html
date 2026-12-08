@@ -132,6 +132,42 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .hyp .br{display:block;font-size:14px;color:var(--mute)}
 .hyp button,.rec button{font:inherit;font-size:13px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:4px}
 .tbl{overflow-x:auto;border:1px solid var(--line)}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0 0;min-height:36px;cursor:pointer}
+.ck input{width:18px;height:18px;accent-color:var(--red)}
+.sl{display:block;font-size:13.5px;margin:6px 0 3px}
+#p-tbl select{font:inherit;font-size:15px;width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 8px}
+#tpath{margin-top:8px}
+.tbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.xl{font-size:14px;font-weight:600;color:var(--tabink);background:var(--tab);padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.xl:hover,.xl:focus-visible{background:var(--red);color:#fff}
+.tt{background:var(--card)}
+.tt table{min-width:980px;font-size:13.5px}
+.tt col{width:auto}
+.tt th:nth-child(1){width:3.2em}.tt th:nth-child(2){width:11em}.tt th:nth-child(3){width:24%}.tt th:nth-child(4){width:5.5em}.tt th:nth-child(6){width:8.5em}.tt th:nth-child(7){width:6.5em}
+.tt thead th{position:sticky;top:0}
+.tt tr.gh td{background:var(--bg);font-weight:700;font-size:14px;border-top:2px solid var(--tab)}
+.tt tr.gh .n{font-weight:400;color:var(--mute);margin-left:6px}
+.tt .cap{color:var(--red);font:700 15px/1.25 Tinos,"Times New Roman",serif}
+.tt .cap a{color:inherit;text-decoration:none}.tt .cap a:hover{text-decoration:underline}
+.tt .au{display:block;font-size:12.5px;color:var(--mute)}
+.tt .jn{display:block;font-style:italic;color:var(--mute);margin-top:3px}
+.tt ul{margin:0;padding-left:1.05em}.tt li{margin:0 0 2px}
+.tt mark{background:transparent;color:var(--red);font-weight:700}
+.tt .md{margin:4px 0 0;color:var(--mute)}
+.tt .hb{display:flex;flex-wrap:wrap;gap:4px}
+.tt .hb button{font:inherit;font-size:12.5px;font-weight:700;min-height:28px;padding:0 8px;border-radius:999px;border:1px solid var(--tab);background:var(--tab);color:var(--tabink);cursor:pointer}
+.tt .hb button.s{background:transparent;color:var(--ink);border-style:dashed;font-weight:400}
+.tt .hb button:hover{background:var(--red);border-color:var(--red);color:#fff}
+.tt a.pdf{color:#fff;background:var(--ink);padding:2px 8px;border-radius:3px;text-decoration:none;white-space:nowrap;font-size:13px}
+.tt a.pdf:hover,.tt a.pdf:focus-visible{background:var(--red)}
+.tt .no{color:var(--mute)}
+@media(max-width:700px){.tt{border:0;background:transparent;overflow:visible}#p-tbl .tt table{min-width:0}.tt thead{display:none}
+ .tt table,.tt tbody,.tt tr,.tt td{display:block;width:auto}
+ .tt tr{background:var(--card);border:1px solid var(--line);margin:0 0 10px;padding:6px 0}
+ .tt tr.gh{background:transparent;border:0;margin:14px 0 6px;padding:0}.tt tr.gh td{border:0;background:transparent;padding:0}
+ .tt td{border:0;padding:4px 12px}
+ .tt td[data-h]::before{content:attr(data-h);display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+ .tt td.stt{display:none}}
 .tbl table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
 .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 .tbl thead th{background:var(--tab);color:var(--tabink);font-weight:600}
@@ -171,6 +207,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <button role="tab" id="t-deep" aria-controls="p-deep" aria-selected="false" tabindex="-1">Tổng hợp quan hệ</button>
   <button role="tab" id="t-gap" aria-controls="p-gap" aria-selected="false" tabindex="-1">Khoảng trống</button>
   <button role="tab" id="t-lib" aria-controls="p-lib" aria-selected="false" tabindex="-1">Thư viện bài <span class="tn" id="tn"></span></button>
+  <button role="tab" id="t-tbl" aria-controls="p-tbl" aria-selected="false" tabindex="-1">Bảng tổng hợp</button>
   <button role="tab" id="t-src" aria-controls="p-src" aria-selected="false" tabindex="-1">Nguồn &amp; ghi chú</button>
 </div></nav>
 <main id="app">
@@ -226,6 +263,35 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     </details>
   </aside>
   <div class="libmain"><p class="stat" id="stat" aria-live="polite"></p><div id="board"></div></div>
+</div></section>
+<section class="panel lib" role="tabpanel" id="p-tbl" aria-labelledby="t-tbl" hidden><div class="libwrap">
+  <aside class="side" aria-label="Bộ lọc bảng tổng hợp">
+    <p class="sh">Mối quan hệ trong mô hình</p>
+    <div class="chips" id="tchips" role="group" aria-label="Chọn mối quan hệ"></div>
+    <label class="ck"><input type="checkbox" id="tsup"> Gồm cả bài làm căn cứ</label>
+    <details class="flt" id="tflt"><summary>Lọc theo biến và bộ lọc khác</summary>
+      <p class="sh">Mối quan hệ bất kỳ</p>
+      <label class="sl" for="tfrom">Từ biến</label><select id="tfrom"></select>
+      <label class="sl" for="tto">Tới biến</label><select id="tto"></select>
+      <span class="seg" role="group" aria-label="Kiểu đường" id="tpath"><button data-v="" aria-pressed="true">Nối thẳng</button><button data-v="1" aria-pressed="false">Qua trung gian</button></span>
+      <p class="sh">Tìm</p>
+      <input type="search" id="tq" placeholder="Tác giả, tên bài, biến…" aria-label="Tìm trong bảng">
+      <p class="sh">Hạng tạp chí</p>
+      <span class="seg" role="group" aria-label="Hạng tạp chí" id="tqr"><button data-v="" aria-pressed="true">Mọi hạng</button><button data-v="hi" aria-pressed="false">Q1/Q2</button><button data-v="lo" aria-pressed="false">Q3/Q4</button></span>
+      <p class="sh">Đối tượng khảo sát</p>
+      <span class="seg" role="group" aria-label="Đối tượng khảo sát" id="tad"><button data-v="" aria-pressed="true">Tất cả</button><button data-v="nv" aria-pressed="false">Nhân viên</button><button data-v="uv" aria-pressed="false">Ứng viên</button></span>
+      <p class="sh">Bản PDF</p>
+      <span class="seg" role="group" aria-label="Bản PDF" id="tpdf"><button data-v="" aria-pressed="true">Mọi bài</button><button data-v="1" aria-pressed="false">Có PDF mở</button></span>
+      <p class="sh">Sắp xếp</p>
+      <select id="tsort" aria-label="Sắp xếp bảng"><option value="g">Theo nhóm giả thuyết</option><option value="y">Năm, mới nhất trước</option><option value="q">Hạng Q1 → Q4</option><option value="a">Tác giả A–Z</option></select>
+      <button class="reset" id="treset" type="button">Xoá mọi bộ lọc</button>
+    </details>
+  </aside>
+  <div class="libmain">
+    <div class="tbar"><p class="stat" id="tstat" aria-live="polite"></p><a class="xl" href="data/tong_hop_176_bai.xlsx" target="_blank" rel="noopener">Tải bản Excel</a></div>
+    <p class="lnote">Mỗi bài một dòng. Cột “Mô hình kiểm định” ghi các quan hệ do chính bài đó kiểm định; quan hệ đang lọc in đỏ. Cột “Giả thuyết”: nhãn đen là bài kiểm định giả thuyết đó, nhãn viền đứt là bài làm căn cứ gián tiếp; bấm nhãn để lọc. Hạng có dấu * cần kiểm tra trên scimagojr.com.</p>
+    <div class="tbl tt"><table id="ttab"><thead><tr><th scope="col">STT</th><th scope="col">Nghiên cứu</th><th scope="col">Tên bài · tạp chí</th><th scope="col">Hạng</th><th scope="col">Mô hình kiểm định</th><th scope="col">Giả thuyết</th><th scope="col">PDF mở</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </div>
 </div></section>
 <section class="wrap panel" role="tabpanel" id="p-src" aria-labelledby="t-src" hidden><div class="pm" id="src"></div></section>
 </main>
@@ -421,7 +487,7 @@ function applyDV(){LN=DATA.lanes.FIN;for(const c of C)[c.d,c.s,c.p,c.ps]=c.A.FIN
  chips.innerHTML=`<button data-l="" aria-pressed="${!F.lane}"><b>Tất cả</b><span class="c">${C.length}</span></button>`+LN.map(l=>`<button data-l="${l.k}" aria-pressed="${F.lane===l.k}" title="${esc(l.t)}">${/^[HD]/.test(l.k)?`<b>${l.k}</b>`:''}<span>${esc(l.c)}</span><span class="c">${C.filter(c=>c.d.includes(l.k)).length}</span></button>`).join('')}
 new ResizeObserver(()=>{const fg=document.getElementById('pmfig'),w=fg.clientWidth;if(w&&(!fg.firstChild||(w>=760)!==drawnW)){drawnW=w>=760;fg.innerHTML=drawFinal(w)}}).observe(document.getElementById('pmfig'));
 document.getElementById('app').addEventListener('click',e=>{const b=e.target.closest('.panel .hyp button[data-l],.panel .dp button[data-l],#src button[data-l]');if(b)setLane(b.dataset.l,1)});
-const TABS={model:'mo-hinh',deep:'tong-hop',gap:'khoang-trong',lib:'thu-vien',src:'nguon'},RM=matchMedia('(prefers-reduced-motion:reduce)');
+const TABS={model:'mo-hinh',deep:'tong-hop',gap:'khoang-trong',lib:'thu-vien',tbl:'bang-tong-hop',src:'nguon'},RM=matchMedia('(prefers-reduced-motion:reduce)');
 let TAB='model';
 function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
 function showTab(t,opt={}){TAB=t;
@@ -474,9 +540,63 @@ function renderSrc(){const lo=C.filter(isLo).length,B=[
  <li>${DATA.nEb} bài EB gốc, ${DATA.nLib} bài nền và ${DATA.nNew} bài mới bổ sung.</li>
  <li>Bảng thẻ chỉ giữ các bài nằm trên đường của mô hình đã chốt: đã lược ${DATA.nCorpus-C.length} mô hình không nằm trên đường nào. Số liệu khoảng trống (G1, G2) vẫn tính trên toàn bộ kho ${DATA.nCorpus} mô hình.</li></ul>
  <div class="tbl" style="margin-top:10px"><table><thead><tr><th scope="col">Đợt</th><th scope="col">Trên board</th><th scope="col">Nội dung</th></tr></thead><tbody>${B.map(([n,t])=>`<tr><td class="num">Đợt ${n}</td><td class="num">${DATA['nB'+n]} bài</td><td>${t}</td></tr>`).join('')}</tbody></table></div></div>`}
+// ---- summary table tab ----
+const FN={EB:'EB / thương hiệu nội bộ',FIT:'P-O fit / tương hợp giá trị',OI:'OI / đồng nhất tổ chức',OCB:'OCB / hành vi công dân',UPB:'UPB',CWB:'Hành vi lệch chuẩn (CWB)',LEAD:'Lãnh đạo, LMX',CSR:'CSR',HRM:'Thực hành nhân sự, HPWS',PC:'Hỗ trợ tổ chức, hợp đồng tâm lý',JS:'Hài lòng công việc',COM:'Cam kết, trung thành',RET:'Giữ chân, ý định nghỉ việc',ENG:'Gắn kết công việc',PJ:'P-J fit, needs–supplies fit',PERF:'Kết quả công việc',BRAND:'Hành vi vì thương hiệu',REP:'Uy tín, hình ảnh bên ngoài',ADV:'Truyền miệng, đại sứ thương hiệu',APPLY:'Thu hút ứng viên',COMM:'Truyền thông, giao tiếp',X:'Biến khác'};
+const FO=['EB','FIT','OI','OCB','UPB'];
+const fm=(c,x)=>{const f=c.v[x][1];return FN[f]?f:'X'};
+const T={k:'',sup:false,from:'',to:'',path:'',q:'',r:'',a:'',p:'',sort:'g'};
+const tcap=c=>c.cap.replace(/, (\d{4}\w?)$/,' ($1)');
+const ttl=c=>c.tt||(/^Kết quả:/.test(c.t)?'':c.t);
+function tFwd(c,st){const fw=new Set(st);for(let k=0;k<8;k++)for(const[a,b] of c.e)if(fw.has(a))fw.add(b);return fw}
+function tRel(c){const X=T.from,Y=T.to;if(!X&&!Y)return null;const H=new Set();
+ if(!T.path){for(const[a,b] of c.e)if((!X||fm(c,a)===X)&&(!Y||fm(c,b)===Y))H.add(a+'>'+b);return H}
+ const S=Object.keys(c.v).filter(x=>!X||fm(c,x)===X),fw=tFwd(c,S),bw=new Set(Object.keys(c.v).filter(x=>!Y||fm(c,x)===Y));
+ for(let k=0;k<8;k++)for(const[a,b] of c.e)if(bw.has(b))bw.add(a);
+ for(const[a,b] of c.e)if(fw.has(a)&&bw.has(b)&&!(Y&&fm(c,a)===Y&&X!==Y))H.add(a+'>'+b);return H}
+function tMatch(c){if(T.k&&!(c.d.includes(T.k)||(T.sup&&c.s.includes(T.k))))return false;
+ if(T.from||T.to){const H=tRel(c);if(!H.size)return false;if(T.path&&T.from&&T.to&&!c.e.some(([a,b])=>H.has(a+'>'+b)&&fm(c,b)===T.to))return false}
+ return(!T.a||c.a===T.a)&&(!T.p||!!c.oa)&&(!T.r||(T.r==='lo')===isLo(c))&&(!T.q||(c.cap+' '+c.t+' '+(c.tt||'')+' '+c.j+' '+Object.values(c.v).map(v=>v[0]).join(' ')).toLowerCase().includes(T.q))}
+function tHl(c){const H=tRel(c)||new Set();if(T.k){const ln=LN.find(l=>l.k===T.k);hlEdges(c,ln,!c.d.includes(T.k)).forEach(x=>H.add(x))}return H}
+function tModel(c){const H=tHl(c),g=new Map();for(const[a,b] of c.e){if(!g.has(a))g.set(a,[]);g.get(a).push(b)}
+ const nm=x=>esc(c.v[x][0]);
+ return`<ul>${[...g].map(([a,bs])=>`<li>${nm(a)} → ${bs.map(b=>H.has(a+'>'+b)?`<mark>${nm(b)}</mark>`:nm(b)).join(', ')}</li>`).join('')}</ul>${c.m.length?`<p class="md">Điều tiết: ${c.m.map(m=>`${nm(m[0])} (${nm(m[1])} → ${nm(m[2])})`).join('; ')}</p>`:''}`}
+function tHyp(c){const K=LN.map(l=>l.k);const d=K.filter(k=>c.d.includes(k)),s=K.filter(k=>c.s.includes(k)&&!c.d.includes(k));
+ return`<div class="hb">${d.map(k=>`<button type="button" data-l="${k}" title="Kiểm định ${esc(LN.find(l=>l.k===k).t)}">${k}</button>`).join('')}${s.map(k=>`<button type="button" class="s" data-l="${k}" title="Làm căn cứ cho ${esc(LN.find(l=>l.k===k).t)}">${k}</button>`).join('')}</div>`}
+function tRow(c,n){const t=ttl(c);
+ return`<tr><td class="num stt">${n}</td><td data-h="Nghiên cứu"><span class="cap"><a href="https://doi.org/${esc(c.doi)}" target="_blank" rel="noopener">${esc(tcap(c))}</a></span><span class="au">${esc(AUD[c.a]||'')}</span></td>
+ <td data-h="Tên bài · tạp chí">${t?esc(t):'<span class="no">(xem DOI)</span>'}<span class="jn">${esc(c.j)}</span></td>
+ <td data-h="Hạng"><span class="qb${isLo(c)?' lo':''}">${esc(c.Q)}</span></td><td data-h="Mô hình kiểm định">${tModel(c)}</td><td data-h="Giả thuyết">${tHyp(c)}</td>
+ <td data-h="PDF mở">${c.oa?`<a class="pdf" href="${esc(c.oa)}" target="_blank" rel="noopener">Tải PDF</a>`:'<span class="no">—</span>'}</td></tr>`}
+const LI=k=>{const i=LN.findIndex(l=>l.k===k);return i<0?99:i};
+function renderT(){const R=C.filter(tMatch),srt={g:(x,y)=>LI(x.p)-LI(y.p)||y.y-x.y||x.cap.localeCompare(y.cap),y:(x,y)=>y.y-x.y||x.cap.localeCompare(y.cap),q:(x,y)=>byQ(x,y),a:(x,y)=>x.cap.localeCompare(y.cap,'vi')}[T.sort];
+ R.sort(srt);const grp=T.sort==='g'&&!T.k;let h='',last=null,n=0;
+ for(const c of R){if(grp&&c.p!==last){last=c.p;const ln=LN.find(l=>l.k===c.p),m=R.filter(x=>x.p===c.p).length;h+=`<tr class="gh"><td colspan="7">${ln?esc(ln.k+' · '+ln.t):'Khác'}<span class="n">${m} bài</span></td></tr>`}h+=tRow(c,++n)}
+ document.getElementById('tbody').innerHTML=h||'<tr><td colspan="7" class="no">Không có bài nào khớp bộ lọc.</td></tr>';
+ const on=T.k||T.from||T.to||T.q||T.a||T.r||T.p,rel=[T.k&&(T.k+' · '+LN.find(l=>l.k===T.k).c),(T.from||T.to)&&`${T.from?FN[T.from]:'mọi biến'} → ${T.to?FN[T.to]:'mọi biến'}${T.path?' (kể cả qua trung gian)':''}`].filter(Boolean).join(' và ');
+ document.getElementById('tstat').innerHTML=`Đang hiện <b>${R.length}</b> / ${C.length} bài${rel?' · quan hệ: '+esc(rel):''}${on&&!rel?' · đang lọc':''}`}
+const tchips=document.getElementById('tchips');
+function tChips(){tchips.innerHTML=`<button data-l="" aria-pressed="${!T.k}"><b>Tất cả</b><span class="c">${C.length}</span></button>`+LN.map(l=>`<button data-l="${l.k}" aria-pressed="${T.k===l.k}" title="${esc(l.t)}"><b>${l.k}</b><span>${esc(l.c)}</span><span class="c">${C.filter(c=>c.d.includes(l.k)||(T.sup&&c.s.includes(l.k))).length}</span></button>`).join('')}
+function tSel(){const used=new Set();for(const c of C)for(const x in c.v)used.add(fm(c,x));
+ const ks=FO.concat(Object.keys(FN).filter(k=>!FO.includes(k)&&k!=='X'&&used.has(k)).sort((a,b)=>FN[a].localeCompare(FN[b],'vi')),['X']);
+ const o=`<option value="">Mọi biến</option><optgroup label="Biến trong mô hình">${FO.map(k=>`<option value="${k}">${esc(FN[k])}</option>`).join('')}</optgroup><optgroup label="Biến khác">${ks.slice(5).map(k=>`<option value="${k}">${esc(FN[k])}</option>`).join('')}</optgroup>`;
+ document.getElementById('tfrom').innerHTML=o;document.getElementById('tto').innerHTML=o}
+function tLane(k){T.k=k;tChips();renderT()}
+tchips.onclick=e=>{const b=e.target.closest('button');if(b)tLane(b.dataset.l)};
+document.getElementById('tbody').onclick=e=>{const b=e.target.closest('.hb button');if(b){tLane(b.dataset.l);document.getElementById('p-tbl').scrollIntoView({block:'start'})}};
+document.getElementById('tsup').onchange=e=>{T.sup=e.target.checked;tChips();renderT()};
+document.getElementById('tfrom').onchange=e=>{T.from=e.target.value;renderT()};
+document.getElementById('tto').onchange=e=>{T.to=e.target.value;renderT()};
+document.getElementById('tsort').onchange=e=>{T.sort=e.target.value;renderT()};
+document.getElementById('tq').oninput=e=>{T.q=e.target.value.trim().toLowerCase();renderT()};
+const tsegs={tpath:'path',tqr:'r',tad:'a',tpdf:'p'};
+for(const id in tsegs)document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;T[tsegs[id]]=b.dataset.v;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);renderT()};
+document.getElementById('treset').onclick=()=>{Object.assign(T,{k:'',sup:false,from:'',to:'',path:'',q:'',r:'',a:'',p:'',sort:'g'});
+ for(const id of['tsup'])document.getElementById(id).checked=false;for(const id of['tfrom','tto','tsort'])document.getElementById(id).selectedIndex=0;document.getElementById('tq').value='';
+ for(const id in tsegs)for(const x of document.getElementById(id).children)x.setAttribute('aria-pressed',x.dataset.v==='');tChips();renderT()};
+{const tf=document.getElementById('tflt'),sy=()=>{if(wide.matches)tf.open=true};wide.addEventListener('change',sy);sy()}
 function heads(){const lo=C.filter(isLo).length;document.getElementById('tn').textContent=`(${C.length})`;
  document.getElementById('hstat').innerHTML=`<b>${C.length}</b> bài làm căn cứ · <b>${C.length-lo}</b> Q1/Q2 · <b>${lo}</b> Q3/Q4 · <b>${DATA.nMed}</b> bài có chuỗi qua P-O fit hoặc OI · <b>${DATA.nOA}</b> bài có PDF mở`}
-applyDV();render();renderFinal();renderDeep();renderSrc();heads();
+applyDV();render();renderFinal();renderDeep();renderSrc();heads();tSel();tChips();renderT();
 addEventListener('hashchange',fromHash);fromHash();
 }
 </script>

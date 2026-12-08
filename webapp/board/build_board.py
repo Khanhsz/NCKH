@@ -76,6 +76,10 @@ for ln in open(os.path.join(D,'oa_links.tsv')):
   if '\t' in ln:
     k,u=ln.rstrip('\n').split('\t',1); OA[k.strip().lower()]=u.strip()
 for c in cards: c['oa']=OA.get(c['doi'].lower(),'')
+# Real titles for the background-library cards (their t holds a results summary), from OpenAlex.
+LT={k.lower():v for k,v in json.load(open(os.path.join(D,'lib_titles.json'))).items()}
+for c in cards:
+  if c['lib']==1 and c['doi'].lower() in LT: c['tt']=LT[c['doi'].lower()]
 # Same first author and year: add a, b in DOI order.
 from collections import defaultdict
 _cg=defaultdict(list)
