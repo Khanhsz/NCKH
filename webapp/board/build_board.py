@@ -199,6 +199,22 @@ for c in cards:
   c['med']=chains(c)
   for k in ('ch','m1','m2','dual'): c.pop(k,None)
 data=dict(cards=cards,lanes=LNS,pm=PM,nAll=len(cards),nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6),nB7=sum(1 for c in cards if c.get('b')==7),nB8=sum(1 for c in cards if c.get('b')==8),nB9=sum(1 for c in cards if c.get('b')==9),nB10=sum(1 for c in cards if c.get('b')==10),nB11=sum(1 for c in cards if c.get('b')==11),nB12=sum(1 for c in cards if c.get('b')==12),nMed=sum(1 for c in cards if c['med']),nOA=sum(1 for c in cards if c['oa']),nCorpus=GAP['nCorpus'])
+# Summary table as CSV (UTF-8 with BOM so Excel opens Vietnamese correctly), same order as the board's table tab.
+import csv
+_ord={l['k']:i for i,l in enumerate(FINL)};_aud={'nv':'Nhân viên','uv':'Ứng viên','dn':'Doanh nghiệp'}
+def _model(c):
+  g={}
+  for a,b in c['e']: g.setdefault(a,[]).append(c['v'][b][0])
+  t='; '.join(f"{c['v'][a][0]} → {', '.join(bs)}" for a,bs in g.items())
+  if c['m']: t+='. Điều tiết: '+'; '.join(f"{c['v'][m[0]][0]} ({c['v'][m[1]][0]} → {c['v'][m[2]][0]})" for m in c['m'])
+  return t
+_rows=sorted(cards,key=lambda c:(_ord.get(c['A']['FIN'][2],99),-c['y'],c['cap']))
+os.makedirs(os.path.join(D,'..','data'),exist_ok=True)
+with open(os.path.join(D,'..','data','tong_hop_bai_board.csv'),'w',newline='',encoding='utf-8-sig') as f:
+  w=csv.writer(f);w.writerow(['STT','Nhóm chính','Nghiên cứu','Năm','Tên bài','Tạp chí','Hạng','Mô hình kiểm định','Giả thuyết kiểm định','Giả thuyết làm căn cứ','Đối tượng','DOI','PDF mở'])
+  for n,c in enumerate(_rows,1):
+    d,su=c['A']['FIN'][0],[k for k in c['A']['FIN'][1] if k not in c['A']['FIN'][0]]
+    w.writerow([n,c['A']['FIN'][2],re.sub(r', (\d{4}\w?)$',r' (\1)',c['cap']),c['y'],c.get('tt') or ('' if c['t'].startswith('Kết quả:') else c['t']),c['j'],c['Q'],_model(c),', '.join(d),', '.join(su),_aud.get(c['a'],''),'https://doi.org/'+c['doi'],c['oa']])
 out=open(os.path.join(D,'board.src.html')).read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))
 open(os.path.join(D,'..','board.html'),'w').write(out)
 for l in FINL:
