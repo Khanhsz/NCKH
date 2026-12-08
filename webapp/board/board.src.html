@@ -99,6 +99,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .rel ul{margin:2px 0 0;padding-left:18px;display:grid;gap:2px}
 .rel .md{color:var(--mute);margin:4px 0 0}
 .hs{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.med{margin:8px 0 0;font-size:13.5px;line-height:1.45}.med b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.med span{display:block}.med span+span{margin-top:2px}.med em{font-style:normal;font-weight:600;color:light-dark(#2b6cb0,#8bbcef)}
+.lnote .lk{font:inherit;background:none;border:0;padding:0;color:var(--red);text-decoration:underline;cursor:pointer}
+
 .hs button{font:inherit;font-size:12.5px;min-height:30px;padding:0 9px;border-radius:999px;cursor:pointer;border:1px solid var(--red);background:var(--red);color:#fff}
 .hs button.s{background:transparent;color:var(--red);border-style:dashed}
 .meta{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -213,6 +216,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <span class="seg" role="group" aria-label="Đối tượng khảo sát" id="aud"><button data-v="" aria-pressed="true">Tất cả</button><button data-v="nv" aria-pressed="false">Nhân viên</button><button data-v="uv" aria-pressed="false">Ứng viên</button></span>
       <p class="sh">Hạng tạp chí</p>
       <span class="seg" role="group" aria-label="Hạng tạp chí" id="qr"><button data-v="" aria-pressed="true">Mọi hạng</button><button data-v="hi" aria-pressed="false">Q1/Q2</button><button data-v="lo" aria-pressed="false">Q3/Q4</button></span>
+      <p class="sh">Quan hệ trung gian</p>
+      <span class="seg" role="group" aria-label="Quan hệ trung gian" id="med"><button data-v="" aria-pressed="true">Mọi bài</button><button data-v="1" aria-pressed="false">Qua P-O fit / OI</button></span>
       <p class="sh">Bản PDF</p>
       <span class="seg" role="group" aria-label="Bản PDF" id="pdf"><button data-v="" aria-pressed="true">Mọi bài</button><button data-v="1" aria-pressed="false">Có PDF mở</button></span>
       <button class="reset" id="reset" type="button">Xoá mọi bộ lọc</button>
@@ -270,22 +275,25 @@ function draw(md,W,H){const cols=layers(md),nl=cols.length,maxn=Math.max(...cols
  return`<svg viewBox="0 ${y0.toFixed(1)} ${W} ${(y1-y0).toFixed(1)}" width="${W}" height="${(y1-y0).toFixed(0)}" role="img" aria-label="${esc(md.e.map(([a,b])=>md.v[a][0]+' → '+md.v[b][0]).join('; '))}"><defs>${mk('ak','var(--ink)')}${mk('ar','var(--red)')}${mk('am','#2b6cb0')}</defs>${s}${lab}</svg>`}
 function relText(md){const g=new Map();for(const[a,b] of md.e){if(!g.has(a))g.set(a,[]);g.get(a).push(md.v[b][0])}
  return [...g].map(([a,bs])=>`<li>${esc(md.v[a][0])} → ${esc(bs.join(', '))}</li>`).join('')}
+const sl=s=>s.replace(/\s*\([^)]*\)/g,'');
+function medText(c){if(!c.med.length)return'';
+ return`<p class="med"><b>Trung gian qua P-O fit / OI</b>${c.med.map(p=>`<span>${p.map((x,i)=>{const t=esc(sl(c.v[x][0]));return i&&i<p.length-1?`<em>${t}</em>`:t}).join(' → ')}</span>`).join('')}</p>`}
 function card(c,ln,sup){const tags=LN.filter(l=>/^[HD]/.test(l.k)&&(c.d.includes(l.k)||c.s.includes(l.k))).map(l=>`<button class="${c.d.includes(l.k)?'':'s'}" data-l="${l.k}" title="${esc(l.t)}">${l.k} · ${c.d.includes(l.k)?'kiểm định':'căn cứ'}</button>`).join('');
  const ex=[c.a?AUD[c.a]:'',c.lib===1?'bài nền':c.lib===2?'<span class="new">mới bổ sung · đợt '+c.b+'</span>':'bài EB gốc'].filter(Boolean).join(' · ');
  return`<article class="card${sup?' sup':''}" data-i="${c.i}" data-l="${ln?ln.k:''}"><div class="fig"></div>
  <div class="ch"><span class="qb${isLo(c)?' lo':''}" title="Hạng tạp chí${c.Q.includes('*')?', cần kiểm tra trên scimagojr.com':''}">${esc(c.Q)}</span>${c.q==='t'?'<span class="warn">chỉ có tóm tắt</span>':''}<p class="cap">${esc(c.cap)}</p></div>
- ${tags?`<div class="hs">${tags}</div>`:''}<p class="meta">${esc(c.j)} · <a href="https://doi.org/${esc(c.doi)}">DOI</a> · ${c.oa?`<a class="pdf" href="${esc(c.oa)}" target="_blank" rel="noopener">Tải PDF (bản mở)</a>`:'<span class="nopdf" title="Không có bản truy cập mở hợp pháp: mượn qua thư viện FTU hoặc xin tác giả">chưa có bản PDF mở</span>'}</p>
+ ${tags?`<div class="hs">${tags}</div>`:''}${medText(c)}<p class="meta">${esc(c.j)} · <a href="https://doi.org/${esc(c.doi)}">DOI</a> · ${c.oa?`<a class="pdf" href="${esc(c.oa)}" target="_blank" rel="noopener">Tải PDF (bản mở)</a>`:'<span class="nopdf" title="Không có bản truy cập mở hợp pháp: mượn qua thư viện FTU hoặc xin tác giả">chưa có bản PDF mở</span>'}</p>
  <details class="more"><summary>Chi tiết</summary><p class="ttl">${esc(c.t)}</p><div class="rel"><b>Nghiên cứu mối quan hệ</b><ul>${relText(c)}</ul>${c.m.length?`<p class="md">Điều tiết: ${c.m.map(m=>`${esc(c.v[m[0]][0])} (${esc(c.v[m[1]][0])} → ${esc(c.v[m[2]][0])})`).join('; ')}</p>`:''}</div><p class="meta">${ex}</p></details></article>`}
-const match=c=>(!F.a||c.a===F.a)&&(!F.p||!!c.oa)&&(!F.r||(F.r==='lo')===isLo(c))&&(!F.q||(c.cap+' '+c.t+' '+Object.values(c.v).map(v=>v[0]).join(' ')).toLowerCase().includes(F.q));
+const match=c=>(!F.a||c.a===F.a)&&(!F.m||c.med.length>0)&&(!F.p||!!c.oa)&&(!F.r||(F.r==='lo')===isLo(c))&&(!F.q||(c.cap+' '+c.t+' '+Object.values(c.v).map(v=>v[0]).join(' ')).toLowerCase().includes(F.q));
 function render(){const bd=document.getElementById('board');let h='',shown=new Set();
  for(const ln of LN){if(F.lane&&F.lane!==ln.k)continue;
   const dir=C.filter(c=>match(c)&&(F.lane?c.d.includes(ln.k):c.p===ln.k&&!c.ps)),sup=C.filter(c=>match(c)&&(F.lane?c.s.includes(ln.k)&&!c.d.includes(ln.k):c.p===ln.k&&c.ps));
-  if(!dir.length&&!sup.length&&!F.lane)continue;dir.sort(byQ);sup.sort(byQ);dir.concat(sup).forEach(c=>shown.add(c.i));
+  if(!dir.length&&!sup.length&&!F.lane){const n=C.filter(c=>match(c)&&c.d.includes(ln.k)).length;if(n)h+=`<section class="lane" id="${ln.k.toLowerCase()}"><div class="lh"><h2 class="tag">${ln.k} · ${esc(ln.t)}</h2></div><p class="lnote">${n} bài kiểm định đường này đều có chuỗi trung gian nên đã được xếp vào nhóm H7–H9. <button class="lk" data-l="${ln.k}" type="button">Xem ${n} bài</button></p></section>`;continue}dir.sort(byQ);sup.sort(byQ);dir.concat(sup).forEach(c=>shown.add(c.i));
   const nD=C.filter(c=>c.d.includes(ln.k)).length,nS=C.filter(c=>c.s.includes(ln.k)&&!c.d.includes(ln.k)).length;
-  h+=`<section class="lane" id="${ln.k.toLowerCase()}"><div class="lh"><h2 class="tag">${/^[HD]/.test(ln.k)?ln.k+' · ':''}${esc(ln.t)}</h2><span class="n">${/^[HD]/.test(ln.k)?`${nD} bài kiểm định · ${nS} bài làm căn cứ`:`${nD} bài`}</span></div>${ln.n?`<p class="lnote">${ln.n}</p>`:''}${!F.lane&&/^[HD]/.test(ln.k)?'<p class="lnote">Đang xếp mỗi bài vào nhóm đầu tiên nó thuộc về. Bấm tên nhóm trong danh sách “Mối quan hệ” để xem đủ mọi bài của nhóm này.</p>':''}
+  h+=`<section class="lane" id="${ln.k.toLowerCase()}"><div class="lh"><h2 class="tag">${/^[HD]/.test(ln.k)?ln.k+' · ':''}${esc(ln.t)}</h2><span class="n">${/^[HD]/.test(ln.k)?`${nD} bài kiểm định · ${nS} bài làm căn cứ`:`${nD} bài`}</span></div>${ln.n?`<p class="lnote">${ln.n}</p>`:''}${!F.lane&&/^[HD]/.test(ln.k)?'<p class="lnote">Đang xếp mỗi bài vào một nhóm: bài có chuỗi trung gian (qua P-O fit hoặc OI) vào nhóm H9, H7, H8 trước; bài còn lại vào nhóm đầu tiên nó thuộc về. Bấm tên nhóm trong danh sách “Mối quan hệ” để xem đủ mọi bài của nhóm này.</p>':''}
   <div class="grid">${dir.map(c=>card(c,ln,0)).join('')}${sup.map(c=>card(c,ln,1)).join('')}</div>${!dir.length&&!sup.length?'<p class="empty">Không có bài nào khớp bộ lọc.</p>':''}</section>`}
  bd.innerHTML=h||'<p class="empty">Không có bài nào khớp bộ lọc. Thử bỏ bớt từ khóa.</p>';
- document.getElementById('stat').textContent=`Đang hiện ${shown.size} / ${C.length} bài${F.lane||F.q||F.a||F.r||F.p?' · đang lọc':''}`;figs()}
+ document.getElementById('stat').textContent=`Đang hiện ${shown.size} / ${C.length} bài${F.lane||F.q||F.a||F.r||F.p||F.m?' · đang lọc':''}`;figs()}
 let lastW=0;
 function figs(){if(document.getElementById('p-lib').hidden)return;const f=document.querySelector('.card .fig');if(!f)return;const W=Math.floor(f.clientWidth);if(!W)return;lastW=W;
  for(const el of document.querySelectorAll('.card')){const c=C[+el.dataset.i],ln=LN.find(l=>l.k===el.dataset.l);el.querySelector('.fig').innerHTML=draw(c,W,hlEdges(c,ln,el.classList.contains('sup')))}}
@@ -428,11 +436,11 @@ tabs.onkeydown=e=>{const K=Object.keys(TABS),i=K.indexOf(TAB),d={ArrowRight:1,Ar
 function setLane(k,go){F.lane=k;for(const b of chips.children)b.setAttribute('aria-pressed',b.dataset.l===k);render();
  if(go||TAB==='lib')showTab('lib',{scroll:!!go||scrollY>document.querySelector('.tabbar').offsetTop})}
 chips.onclick=e=>{const b=e.target.closest('button');if(b)setLane(b.dataset.l,0)};
-document.getElementById('board').onclick=e=>{const b=e.target.closest('.hs button');if(b)setLane(b.dataset.l,1)};
+document.getElementById('board').onclick=e=>{const b=e.target.closest('.hs button,.lnote button[data-l]');if(b)setLane(b.dataset.l,1)};
 document.getElementById('q').oninput=e=>{F.q=e.target.value.trim().toLowerCase();render()};
-const segs={pdf:'p',qr:'r',aud:'a'};
+const segs={pdf:'p',qr:'r',aud:'a',med:'m'};
 for(const id in segs)document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;F[segs[id]]=b.dataset.v;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);render()};
-document.getElementById('reset').onclick=()=>{F.q=F.a=F.r=F.p='';document.getElementById('q').value='';for(const id in segs)for(const x of document.getElementById(id).children)x.setAttribute('aria-pressed',x.dataset.v==='');setLane('',0)};
+document.getElementById('reset').onclick=()=>{F.q=F.a=F.r=F.p=F.m='';document.getElementById('q').value='';for(const id in segs)for(const x of document.getElementById(id).children)x.setAttribute('aria-pressed',x.dataset.v==='');setLane('',0)};
 const flt=document.getElementById('flt'),wide=matchMedia('(min-width:861px)'),syncF=()=>{if(wide.matches)flt.open=true};wide.addEventListener('change',syncF);syncF();
 const fromHash=()=>{const h=(location.hash||'').slice(1).toLowerCase(),t=Object.keys(TABS).find(k=>TABS[k]===h),l=LN.find(x=>x.k.toLowerCase()===h.split('-').pop());
  if(t){if(t==='lib'&&F.lane)setLane('',0);showTab(t,{hash:false,scroll:false});return}
@@ -448,13 +456,15 @@ function renderSrc(){const lo=C.filter(isLo).length,B=[
  [8,'17 bài Q1/Q2 cho OI → OCB, OI → UPB, P-O fit → OI và thương hiệu nội bộ → hành vi công dân, gồm bốn phân tích gộp.'],
  [9,'5 bài Q1 cho mặt tối: Effelsberg et al. (2014); Kong (2016); Chen et al. (2024); Story &amp; Neves (2025); Tsai (2024).'],
  [10,'11 bài Q3/Q4, hoặc hạng giữa Q2 và Q3 chưa xác nhận, cho các đường còn mỏng: P-O fit → UPB và hành vi lệch chuẩn (Umama et al., 2025a; Yang &amp; Huang, 2022), EB → OCB (Halim et al., 2023; Ashrafi et al., 2023; Edwin et al., 2026; Gulati et al., 2023; Dechawatanapaisal, 2019), EB → P-O fit (Chawla, 2020), EB → OI (Kashyap &amp; Chaudhary, 2019), P-O fit → OI và OCB (Yaniv et al., 2010; Rahgozar et al., 2013). Mọi hạng ở đợt này đều gắn * và cần kiểm tra.'],
- [11,'7 bài tìm lại tháng 12/2026, trộn Q1–Q4: OI → UPB (Zeng et al., 2024; Umama et al., 2025b; Santalla-Banderali et al., 2025), P-O fit → OI (Li &amp; Chang, 2026; Lorenz, 2025), chuỗi fit → OI → OCB (Babic et al., 2024) và nhóm hai mặt (Noubli et al., 2026: CSR nội bộ vừa giảm vừa tăng UPB qua hai đường).']];
+ [11,'7 bài tìm lại tháng 12/2026, trộn Q1–Q4: OI → UPB (Zeng et al., 2024; Umama et al., 2025b; Santalla-Banderali et al., 2025), P-O fit → OI (Li &amp; Chang, 2026; Lorenz, 2025), chuỗi fit → OI → OCB (Babic et al., 2024) và nhóm hai mặt (Noubli et al., 2026: CSR nội bộ vừa giảm vừa tăng UPB qua hai đường).'],
+ [12,'20 bài kiểm định quan hệ trung gian, không chỉ quan hệ đơn: qua P-O fit hoặc tương hợp giá trị (Hu et al., 2018: thương hiệu nội bộ → tương hợp giá trị → ý định làm việc; Ruiz-Palomino &amp; Martínez-Cañas, 2013; Aubouin-Bonnaventure et al., 2022; Afsar &amp; Badir, 2016; Farzaneh et al., 2014; Oo et al., 2018), qua OI tới OCB (Zhao et al., 2020, phân tích gộp; He et al., 2019; Jones, 2010; van Dick et al., 2019; Li &amp; Chen, 2023; Freire et al., 2022; Hameli &amp; Yaşlıoğlu, 2025; Freire &amp; Pieta, 2022; Çek &amp; Eyüpoğlu, 2019; El-Kassar et al., 2017; Demir, 2015; Cho &amp; Treadway, 2010), qua OI tới UPB (Kalshoven et al., 2016; Koçak, 2022) và chuỗi nối tiếp EB → hài lòng → OI → trung thành → giữ chân (Aman Ullah et al., 2025). Chỉ nhắc trong ghi chú, không có thẻ: Aksoy Kürü (2020, BERJ: lãnh đạo đạo đức → P-O fit → OI, chưa rõ hạng Q), Ergün &amp; Tatar (2018: EB → P-O fit → OCB, OI) và Kazemi Gorji (2020: thương hiệu nội bộ → P-O fit → hành vi phản công dân) chưa có hạng Q; Wu et al. (2025, Journal of the Knowledge Economy: CSR → OCB qua niềm tin, OI và gắn kết theo chuỗi nối tiếp) chưa có tóm tắt để chép đúng thứ tự các biến.']];
  document.getElementById('src').innerHTML=`<div class="pmhead"><h2 class="tag" id="sh">Nguồn &amp; ghi chú</h2><span class="lab">${C.length} bài trên board · ${C.length-lo} Q1/Q2 · ${lo} Q3/Q4</span></div><div class="src">
  <h3>Cách đọc thẻ</h3><ul>
  <li>Hình được vẽ lại theo tên biến và đường tác động của từng bài, không phải ảnh chụp hình gốc. Mũi tên đỏ là đúng mối quan hệ của nhóm đang xem; chữ đỏ dưới hình là tác giả, năm.</li>
  <li>Mô hình chép từ tóm tắt trên OpenAlex. Thẻ ghi “chỉ có tóm tắt” là bài có tóm tắt ngắn, cần đối chiếu hình trong bài gốc trước khi trích dẫn.</li>
  <li>Hạng Q theo hiểu biết hiện có; dấu * là tạp chí cần kiểm tra trên scimagojr.com. Huy hiệu nâu là bài Q3/Q4. Trong mỗi nhóm, thẻ xếp theo hạng Q1 → Q4 rồi theo năm.</li>
  <li>Thẻ viền liền là bài kiểm định đường đó; viền đứt là bài làm căn cứ. Số bài trên mỗi mũi tên của mô hình đề xuất đếm các bài có đường đi từ biến đầu tới biến cuối trong mô hình của chính bài đó (nối thẳng hoặc qua biến trung gian); bài chỉ dùng fit làm biến điều tiết được tính là căn cứ, không tính là kiểm định.</li>
+ <li>Dòng “Trung gian qua P-O fit / OI” liệt kê tối đa ba chuỗi trong mô hình của chính bài đó có P-O fit (hoặc tương hợp giá trị) hay OI đứng giữa biến đầu và biến cuối; biến trung gian in xanh. Bộ lọc “Qua P-O fit / OI” chỉ giữ các bài có chuỗi này.</li>
  <li>Bài khái niệm không có mô hình nên không có thẻ; vài bài định tính hoặc tổng hợp được vẽ theo chủ đề chính và đều gắn “chỉ có tóm tắt”.</li>
  <li>Ký hiệu đường theo PROCESS Model 6 (Hayes): a1, a2, d21, b1, b2, c′.</li></ul>
  <h3>Bản PDF</h3><ul>
@@ -465,7 +475,7 @@ function renderSrc(){const lo=C.filter(isLo).length,B=[
  <li>Bảng thẻ chỉ giữ các bài nằm trên đường của mô hình đã chốt: đã lược ${DATA.nCorpus-C.length} mô hình không nằm trên đường nào. Số liệu khoảng trống (G1, G2) vẫn tính trên toàn bộ kho ${DATA.nCorpus} mô hình.</li></ul>
  <div class="tbl" style="margin-top:10px"><table><thead><tr><th scope="col">Đợt</th><th scope="col">Trên board</th><th scope="col">Nội dung</th></tr></thead><tbody>${B.map(([n,t])=>`<tr><td class="num">Đợt ${n}</td><td class="num">${DATA['nB'+n]} bài</td><td>${t}</td></tr>`).join('')}</tbody></table></div></div>`}
 function heads(){const lo=C.filter(isLo).length;document.getElementById('tn').textContent=`(${C.length})`;
- document.getElementById('hstat').innerHTML=`<b>${C.length}</b> bài làm căn cứ · <b>${C.length-lo}</b> Q1/Q2 · <b>${lo}</b> Q3/Q4 · <b>${DATA.nOA}</b> bài có PDF mở`}
+ document.getElementById('hstat').innerHTML=`<b>${C.length}</b> bài làm căn cứ · <b>${C.length-lo}</b> Q1/Q2 · <b>${lo}</b> Q3/Q4 · <b>${DATA.nMed}</b> bài có chuỗi qua P-O fit hoặc OI · <b>${DATA.nOA}</b> bài có PDF mở`}
 applyDV();render();renderFinal();renderDeep();renderSrc();heads();
 addEventListener('hashchange',fromHash);fromHash();
 }

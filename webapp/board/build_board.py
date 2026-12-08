@@ -26,6 +26,8 @@ N9=len(B)
 exec(open(os.path.join(D,'extra10_models.py')).read())
 N10=len(B)
 exec(open(os.path.join(D,'extra11_models.py')).read())
+N11=len(B)
+exec(open(os.path.join(D,'extra12_models.py')).read())
 DVS=['FIN']
 OUT=['OCB','UPB']
 POS=['EB','CSR','HRM','PC']  # positive organizational antecedents (EB and close analogues)
@@ -67,7 +69,7 @@ for x in L:
   Q=pe[2].split(',')[0].strip()+('*' if (',' in pe[2]) else '')
   cards.append(dict(cap=cap(x['k'],pe[3]),y=pe[3],t='Kết quả: '+pe[9],j=pe[1],Q=Q,doi=pe[4],a='nv',q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=1))
 for bi,x in enumerate(B):
-  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5 if bi<N5 else 6 if bi<N6 else 7 if bi<N7 else 8 if bi<N8 else 9 if bi<N9 else 10 if bi<N10 else 11))
+  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5 if bi<N5 else 6 if bi<N6 else 7 if bi<N7 else 8 if bi<N8 else 9 if bi<N9 else 10 if bi<N10 else 11 if bi<N11 else 12))
 # Legal open-access copies only (publisher / repository links from OpenAlex); closed papers get none.
 OA={}
 for ln in open(os.path.join(D,'oa_links.tsv')):
@@ -120,7 +122,9 @@ for c in cards:
     if fam(c,m[0])=='FIT' and fam(c,m[2]) in OUT: s.append('H4a' if fam(c,m[2])=='OCB' else 'H4b')
   if reach(c['v'],c['e'],['FIT'],['CWB']): s.append('H4b')
   s=sorted(set(x for x in s if x not in d))
-  if d: p,ps=sorted(d,key=ORD.index)[0],0
+  mk=[k for k in ('H9','H7','H8') if k in d]
+  if mk: p,ps=mk[0],0
+  elif d: p,ps=sorted(d,key=ORD.index)[0],0
   elif s: p,ps=s[0],1
   else: p,ps=None,0
   c['A']={'FIN':[d,s,p,ps]}
@@ -171,9 +175,26 @@ NN=dict(H1=f"EB → P-O fit: {QB(PM['H1'])} ({PM['h1uv']} bài trên ứng viên
  D=f"Căn cứ cho khung hai mặt. {P0(PM['both'])} bài đo cả OCB và UPB trong cùng mô hình, như Wang et al. (2022: lãnh đạo trao quyền → OCB và UPB). {P0(PM['posU'])} bài cho thấy thực tiễn tổ chức tích cực (HPWS, CSR, hỗ trợ tổ chức, HRM) có thể dẫn tới UPB; Story & Neves (2025) cho kết quả ngược lại.")
 for l in FINL:
   if NN.get(l['k']): l['n']=NN[l['k']]
+def chains(c):
+  # every source -> ... -> sink path with at least one variable in between, in the paper's own model
+  out={};inn=set()
+  for a,b in c['e']: out.setdefault(a,[]).append(b);inn.add(b)
+  res=[]
+  def go(path):
+    nx=[b for b in out.get(path[-1],[]) if b not in path]
+    if not nx:
+      if len(path)>=3: res.append(path)
+      return
+    for b in nx: go(path+[b])
+  for r in [x for x in c['v'] if x in out and x not in inn]: go([r])
+  # keep chains whose mediator is one of the locked model's mediators (P-O fit / value congruence, OI)
+  res=[p for p in res if any(fam(c,x) in ('FIT','OI') for x in p[1:-1])]
+  key=lambda p:(-sum(fam(c,x) in ('FIT','OI') for x in p[1:-1]),-(fam(c,p[-1]) in OUT),-(fam(c,p[0])=='EB'),-len(p))
+  return sorted(res,key=key)[:3]
 for c in cards:
+  c['med']=chains(c)
   for k in ('ch','m1','m2','dual'): c.pop(k,None)
-data=dict(cards=cards,lanes=LNS,pm=PM,nAll=len(cards),nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6),nB7=sum(1 for c in cards if c.get('b')==7),nB8=sum(1 for c in cards if c.get('b')==8),nB9=sum(1 for c in cards if c.get('b')==9),nB10=sum(1 for c in cards if c.get('b')==10),nB11=sum(1 for c in cards if c.get('b')==11),nOA=sum(1 for c in cards if c['oa']),nCorpus=GAP['nCorpus'])
+data=dict(cards=cards,lanes=LNS,pm=PM,nAll=len(cards),nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6),nB7=sum(1 for c in cards if c.get('b')==7),nB8=sum(1 for c in cards if c.get('b')==8),nB9=sum(1 for c in cards if c.get('b')==9),nB10=sum(1 for c in cards if c.get('b')==10),nB11=sum(1 for c in cards if c.get('b')==11),nB12=sum(1 for c in cards if c.get('b')==12),nMed=sum(1 for c in cards if c['med']),nOA=sum(1 for c in cards if c['oa']),nCorpus=GAP['nCorpus'])
 out=open(os.path.join(D,'board.src.html')).read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))
 open(os.path.join(D,'..','board.html'),'w').write(out)
 for l in FINL:
