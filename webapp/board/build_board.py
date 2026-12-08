@@ -24,6 +24,8 @@ N8=len(B)
 exec(open(os.path.join(D,'extra9_models.py')).read())
 N9=len(B)
 exec(open(os.path.join(D,'extra10_models.py')).read())
+N10=len(B)
+exec(open(os.path.join(D,'extra11_models.py')).read())
 DVS=['FIN']
 OUT=['OCB','UPB']
 POS=['EB','CSR','HRM','PC']  # positive organizational antecedents (EB and close analogues)
@@ -65,7 +67,20 @@ for x in L:
   Q=pe[2].split(',')[0].strip()+('*' if (',' in pe[2]) else '')
   cards.append(dict(cap=cap(x['k'],pe[3]),y=pe[3],t='Kết quả: '+pe[9],j=pe[1],Q=Q,doi=pe[4],a='nv',q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=1))
 for bi,x in enumerate(B):
-  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5 if bi<N5 else 6 if bi<N6 else 7 if bi<N7 else 8 if bi<N8 else 9 if bi<N9 else 10))
+  cards.append(dict(cap=cap(x['a'],x['y']),y=x['y'],t=x['t'],j=x['j'],Q=x['Q'],doi=x['doi'],a=x['aud'],q=x['q'],v={c:list(t) for c,t in x['v'].items()},e=x['e'],m=x['m'],h=None,hs=x['h'],lib=2,b=2 if bi<N2 else 3 if bi<N3 else 4 if bi<N4 else 5 if bi<N5 else 6 if bi<N6 else 7 if bi<N7 else 8 if bi<N8 else 9 if bi<N9 else 10 if bi<N10 else 11))
+# Legal open-access copies only (publisher / repository links from OpenAlex); closed papers get none.
+OA={}
+for ln in open(os.path.join(D,'oa_links.tsv')):
+  if '\t' in ln:
+    k,u=ln.rstrip('\n').split('\t',1); OA[k.strip().lower()]=u.strip()
+for c in cards: c['oa']=OA.get(c['doi'].lower(),'')
+# Same first author and year: add a, b in DOI order.
+from collections import defaultdict
+_cg=defaultdict(list)
+for c in cards: _cg[c['cap']].append(c)
+for k,g in _cg.items():
+  if len(g)>1:
+    for n,c in enumerate(sorted(g,key=lambda c:c['doi'])): c['cap']=k+'abcdefgh'[n]
 cards.sort(key=lambda c:(-c['y'],c['cap']))
 from collections import Counter
 _dc=Counter(c['cap'] for c in cards);_seen=Counter()
@@ -145,7 +160,7 @@ NN=dict(H1=f"EB → P-O fit: {QB(PM['H1'])} ({PM['h1uv']} bài trên ứng viên
  H2=f"{QB(PM['ebOI'])} · EB → OI, có Vo et al. (2025, Việt Nam), Bravo et al. (2021, ngân hàng Tây Ban Nha) và Buil et al. (2016: truyền thông và đào tạo thương hiệu nội bộ → OI).",
  H3=f"{QB(PM['poOI'])} · P-O fit → OI. Nền lý thuyết: Cable & DeRue (2002) và Edwards & Cable (2009), đều trên JAP. Straatmann et al. (2020): OI trung gian hoàn toàn P-O fit → cam kết. Chưa bài nào ở Việt Nam.",
  H4a=f"{QB(PM['po']['OCB'])} · P-O fit → OCB, gồm Cheema et al. (2019: phù hợp định hướng môi trường → OCB vì môi trường).",
- H4b=f"P-O fit → UPB: {QB(PM['po']['UPB'])}. Chưa có bài Q1/Q2. Umama et al. (2025, Q4*) cho thấy fit khuếch đại UPB nhưng đặt OI trước fit (OI → fit → UPB), ngược thứ tự của đề tài. Gần nhất ở Q1: Tsai (2024), P-O fit nối lãnh đạo đạo đức với hành vi phi đạo đức nói chung. Hai bài về P-O fit và hành vi lệch chuẩn nằm ở phần căn cứ: Yang & Huang (2022, Q3*) và Johan & Anom (2022, Q2*). Lee & Jeon (2018, tạp chí Hàn Quốc KCI) chưa có hạng Q. Đây là đường mới nhất của đề tài.",
+ H4b=f"P-O fit → UPB: {QB(PM['po']['UPB'])}. Chưa có bài Q1/Q2. Umama et al. (2025a, Q4*) cho thấy fit khuếch đại UPB nhưng đặt OI trước fit (OI → fit → UPB), ngược thứ tự của đề tài. Gần nhất ở Q1: Tsai (2024), P-O fit nối lãnh đạo đạo đức với hành vi phi đạo đức nói chung. Hai bài về P-O fit và hành vi lệch chuẩn nằm ở phần căn cứ: Yang & Huang (2022, Q3*) và Johan & Anom (2022, Q2*). Lee & Jeon (2018, tạp chí Hàn Quốc KCI) chưa có hạng Q. Đây là đường mới nhất của đề tài.",
  H5a=f"{QB(PM['oi']['OCB'])} · OI → OCB, gồm hai phân tích gộp (Peng & Kim, 2020; Sidorenkov et al., 2022). Đường vững.",
  H5b=f"{QB(PM['oi']['UPB'])} · OI → UPB, gồm ba phân tích gộp: Dadaboyev et al. (2023, r = 0,188), Li (2023, khác nhau theo văn hoá) và Liu et al. (2026, 410 nghiên cứu). Đường vững nhưng hệ số chênh theo bối cảnh.",
  H6a=f"{QB(PM['eb']['OCB'])} · EB → OCB trực tiếp, gồm hai phân tích gộp về thương hiệu nội bộ → hành vi công dân với thương hiệu (Afshardoost et al., 2021; Chhibber et al., 2024). Hành vi công dân với thương hiệu là dạng OCB hướng vào thương hiệu, không trùng hẳn với OCB.",
@@ -158,7 +173,7 @@ for l in FINL:
   if NN.get(l['k']): l['n']=NN[l['k']]
 for c in cards:
   for k in ('ch','m1','m2','dual'): c.pop(k,None)
-data=dict(cards=cards,lanes=LNS,pm=PM,nAll=len(cards),nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6),nB7=sum(1 for c in cards if c.get('b')==7),nB8=sum(1 for c in cards if c.get('b')==8),nB9=sum(1 for c in cards if c.get('b')==9),nB10=sum(1 for c in cards if c.get('b')==10),nCorpus=GAP['nCorpus'])
+data=dict(cards=cards,lanes=LNS,pm=PM,nAll=len(cards),nEb=sum(1 for c in cards if not c['lib']),nLib=sum(1 for c in cards if c['lib']==1),nNew=sum(1 for c in cards if c['lib']==2),nB2=sum(1 for c in cards if c.get('b')==2),nB3=sum(1 for c in cards if c.get('b')==3),nB4=sum(1 for c in cards if c.get('b')==4),nB5=sum(1 for c in cards if c.get('b')==5),nB6=sum(1 for c in cards if c.get('b')==6),nB7=sum(1 for c in cards if c.get('b')==7),nB8=sum(1 for c in cards if c.get('b')==8),nB9=sum(1 for c in cards if c.get('b')==9),nB10=sum(1 for c in cards if c.get('b')==10),nB11=sum(1 for c in cards if c.get('b')==11),nOA=sum(1 for c in cards if c['oa']),nCorpus=GAP['nCorpus'])
 out=open(os.path.join(D,'board.src.html')).read().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')))
 open(os.path.join(D,'..','board.html'),'w').write(out)
 for l in FINL:
