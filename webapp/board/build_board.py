@@ -160,7 +160,7 @@ P0=lambda L:len(L)
 def LO(L):return sum(1 for i in L if re.search(r'Q[34]',cards[i]['Q']))
 def QB(L):
   k=LO(L);return f'{len(L)} bài ({len(L)-k} Q1/Q2, {k} Q3/Q4)' if k else f'{len(L)} bài Q1/Q2'
-NN=dict(H1=f"EB → P-O fit: {QB(PM['H1'])} ({PM['h1uv']} bài trên ứng viên). Bonkoski et al. (2026): chỉ chiều biểu tượng và cảm xúc – xã hội của EB dự báo P-O fit. Phần lớn dừng ở thu hút hoặc giữ chân; chưa bài nào ở ngân hàng Việt Nam.",
+NN=dict(H1=f"EB → P-O fit: {QB(PM['H1'])} ({PM['h1uv']} bài trên ứng viên). Bonkoski et al. (2026): trong 5 chiều EB, môi trường làm việc lành mạnh, cân bằng công việc – cuộc sống và đạo đức – CSR dự báo P-O fit; lương thưởng và đào tạo thì không. Phần lớn dừng ở thu hút hoặc giữ chân; chưa bài nào ở ngân hàng Việt Nam.",
  H2=f"{QB(PM['ebOI'])} · EB → OI, có Vo et al. (2025, Việt Nam), Bravo et al. (2021, ngân hàng Tây Ban Nha) và Buil et al. (2016: truyền thông và đào tạo thương hiệu nội bộ → OI).",
  H3=f"{QB(PM['poOI'])} · P-O fit → OI. Nền lý thuyết: Cable & DeRue (2002) và Edwards & Cable (2009), đều trên JAP. Straatmann et al. (2020): OI trung gian hoàn toàn P-O fit → cam kết. Chưa bài nào ở Việt Nam.",
  H4a=f"{QB(PM['po']['OCB'])} · P-O fit → OCB, gồm Cheema et al. (2019: phù hợp định hướng môi trường → OCB vì môi trường).",
@@ -171,7 +171,7 @@ NN=dict(H1=f"EB → P-O fit: {QB(PM['H1'])} ({PM['h1uv']} bài trên ứng viên
  H6b=f"{QB(PM['eb']['UPB'])} · EB → UPB (Tran Huy et al., 2026, Việt Nam). Bằng chứng gián tiếp: các thực tiễn tổ chức tích cực khác như HPWS, CSR, hỗ trợ tổ chức cũng dẫn tới UPB ({P0(PM['posU'])} bài, xem nhóm D).",
  H7=f"EB → P-O fit → OCB: {P0(PM['m1']['OCB'])} bài, → UPB: {P0(PM['m1']['UPB'])} bài. Thẻ dưới đây gồm các chuỗi EB → P-O fit → đầu ra khác và các chuỗi tương tự với tiền tố khác (CSR, lãnh đạo) đi qua P-O fit tới OCB hoặc hành vi phi đạo đức.",
  H8=f"EB → OI → OCB: {P0(PM['m2']['OCB'])} bài, → UPB: {P0(PM['m2']['UPB'])} bài. Thẻ dưới đây gồm các chuỗi EB → OI → đầu ra khác và các chuỗi CSR, HRM, hỗ trợ tổ chức → OI → OCB hoặc UPB.",
- H9=f"Trọn chuỗi EB → P-O fit → OI → OCB: {P0(PM['full']['OCB'])} bài, → UPB: {P0(PM['full']['UPB'])} bài. {P0(PM['ser'])} bài có chuỗi fit → OI → đầu ra; chỉ Rai & Nandy (2021) có EB đứng trước (tới ý định ở lại). Đây là khoảng trống chính.",
+ H9=f"Trọn chuỗi EB → P-O fit → OI → OCB: {P0(PM['full']['OCB'])} bài, → UPB: {P0(PM['full']['UPB'])} bài. {P0(PM['ser'])} bài có chuỗi fit → OI → đầu ra; chỉ Rai & Nandy (2021) và Bonkoski et al. (2026) có EB đứng trước, đều tới ý định ở lại. Đây là khoảng trống chính.",
  D=f"Căn cứ cho khung hai mặt. {P0(PM['both'])} bài đo cả OCB và UPB trong cùng mô hình, như Wang et al. (2022: lãnh đạo trao quyền → OCB và UPB). {P0(PM['posU'])} bài cho thấy thực tiễn tổ chức tích cực (HPWS, CSR, hỗ trợ tổ chức, HRM) có thể dẫn tới UPB; Story & Neves (2025) cho kết quả ngược lại.")
 for l in FINL:
   if NN.get(l['k']): l['n']=NN[l['k']]
